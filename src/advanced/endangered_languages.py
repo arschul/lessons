@@ -1,0 +1,696 @@
+"""Endangered Languages — why do languages disappear, and can they be brought back? — Advanced (B2+/C1) TOEFL lesson.
+
+Builds:
+  advanced/Endangered_Languages_Student_Pack.pdf
+  advanced/Endangered_Languages_Teacher_Guide.pdf
+
+Run from the repo root:  python3 src/advanced/endangered_languages.py
+"""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from lesson_kit import (header, sec, part, L, kcard, nlist, stage, build,
+                        ws, ex, wordbox, tbl, note, kgrid, pair)
+
+LEVEL, PILL = "Advanced", "B2+ / C1"
+
+# ═════════════════════════════ LESSON CONTENT ═══════════════════════════════
+
+SLUG = "Endangered_Languages"
+TOPIC = FOOT_TOPIC = "Endangered Languages"
+GUIDE_KIND = "Teacher's Guide"
+LEDE = "Advanced TOEFL lesson — why do languages disappear, and can they be brought back?"
+
+INTERVIEW = [
+    "How many languages do you speak or understand? How did you learn them?",
+    "Do your grandparents use any words or expressions that younger people don't use? Give an example.",
+    "Some people say the world would be simpler if everyone spoke one language. Do you agree? Why?",
+    "Should schools teach local or Indigenous languages, even if few people speak them? Why or why not?",
+    "If you could learn any language in the world, which would you choose? Why?",
+]
+SHORT_QS = "1, 3 and 5"
+
+VOCAB = [
+    ("endangered", "c"), ("extinct", "h"), ("fluent", "a"), ("heritage", "j"), ("revive", "e"), ("dominant", "f"),
+    ("assimilate", "b"), ("bilingual", "i"), ("preserve", "d"), ("generation", "g"),
+]
+DEFS = {
+    "a": "able to speak a language easily and well",
+    "b": "to become part of a larger group and take on its culture",
+    "c": "at risk of disappearing completely",
+    "d": "to keep something safe so that it continues to exist",
+    "e": "to bring something back into use",
+    "f": "more powerful or more widely used than others",
+    "g": "all the people born and living at about the same time",
+    "h": "no longer existing",
+    "i": "able to speak two languages",
+    "j": "the traditions, language and culture passed down from earlier generations",
+}
+EX0 = ("dialect", "a form of a language spoken in one region")
+BOX = ["endangered", "extinct", "fluent", "heritage", "revive", "dominant", "assimilate", "bilingual", "preserve",
+       "generation"]
+STRUCK = "bilingual"
+EX2B = "Example: Many children in Wales grow up <b>bilingual</b>, speaking both Welsh and English."
+PARA = (
+    "Linguists estimate that around forty percent of the world's languages are {1}. A language usually begins to "
+    "disappear when one {2} of parents stops passing it on to their children. Often, families move to cities and "
+    "{3} into a larger culture, where a more {4} language, like English or Spanish, is needed for school and work. "
+    "When the last speaker dies, the language becomes {5}. But the story doesn't always end there. Communities often "
+    "record elderly speakers to {6} their stories and songs, and Hebrew shows that it is even possible to {7} a "
+    "language that was no longer spoken at home. Today, many young people are proud of their {8} and work hard to "
+    "become {9} in the language of their grandparents."
+)
+PARA_KEY = ["endangered", "generation", "assimilate", "dominant", "extinct", "preserve", "revive", "heritage",
+            "fluent"]
+KEY2B_WHY = ('6 vs 7: <i>preserve</i> = keep safe (recordings of stories); <i>revive</i> = bring back into use (a '
+             'language "no longer spoken"). 4: <i>a more ___ language</i> needs an adjective (dominant).')
+PRON = ("<i>heritage</i> /ˈhɛrɪtɪdʒ/, <i>assimilate</i> /əˈsɪməˌleɪt/, <i>endangered</i> /ɪnˈdeɪndʒərd/, "
+        "<i>bilingual</i> /baɪˈlɪŋɡwəl/")
+CLUE = ("Point out the clues that decide each gap: <i>one ___ of parents</i> needs a noun for people of the same age "
+        "(generation); <i>become ___ in the language</i> needs an adjective (fluent).")
+
+PRE_Q = "Before you listen. Why do you think some languages disappear? Write two ideas."
+NOTE_ORDER = ("The lecture follows the order of the rows below: first the scale of the problem, then how languages "
+              "die, the causes, what is lost, three ways of reviving them, technology and the conclusion.")
+PRONOUN = "he"
+EX_ROW = ("Example:<br>The scale", "many languages in danger", "~7,000 languages; ~40% endangered; up to half lost "
+          "by 2100")
+FRAME_ROWS = ["How languages die", "Main causes", "What is lost", "Revival 1: Hebrew", "Revival 2: language nests",
+              "Revival 3: schools and law", "Role of technology", "Professor's conclusion"]
+QS = [
+    ("What is the lecture mainly about?",
+     ["Why English is becoming the world's main language",
+      "How the Hebrew language was created",
+      "How languages die, why it matters, and how some have been revived",
+      "Why children learn languages faster than adults"]),
+    ("About what percentage of the world's languages are endangered?",
+     ["About 40%", "About 10%", "About 75%", "About 90%"]),
+    ("According to the professor, how do most languages die?",
+     ["Their speakers suddenly die in wars or disasters.",
+      "Linguists stop studying them.",
+      "Their grammar becomes too simple.",
+      "Parents stop passing them on to their children."]),
+    ("Why does the professor mention the wooden sign in Welsh schools?",
+     ["To show how schools once punished children for speaking a minority language",
+      "To describe a traditional Welsh craft",
+      "To argue that Welsh schools are too strict today",
+      "To explain how children learned to write"]),
+    ("What does the professor say about Manx?",
+     ["It was revived by Ben-Yehuda.",
+      "Its last native speaker died in 1974, but he had been recorded.",
+      "It has never been written down.",
+      "It is now spoken by nine million people."]),
+    ("According to the professor, what was unusual about the revival of Hebrew?",
+     ["It was paid for by the United Nations.",
+      "It took only five years.",
+      "The language had not been used in everyday life for centuries.",
+      "It was learned mainly through apps."]),
+    ("What is a language nest?",
+     ["A program that surrounds young children with the language all day",
+      "A dictionary of endangered words",
+      "A university course for linguists",
+      "A website where elders post recordings"]),
+    ("What can be inferred about Welsh?",
+     ["Its number of speakers is falling quickly among children.",
+      "It has completely replaced English in Wales.",
+      "Schools have helped it most among younger people.",
+      "It became extinct in the nineteenth century."]),
+    ("What is the professor's view of technology in language revival?",
+     ["It is the most important tool.",
+      "It is useful for visibility, but it can't replace speaking with family.",
+      "It harms minority languages.",
+      "It works only for Hawaiian and Navajo."]),
+    ("What is the professor's main conclusion?",
+     ["Endangered languages die naturally and can't be saved.",
+      "Recording a language is enough to keep it alive.",
+      "Governments should choose one national language.",
+      "A language survives only if people use it at home and with their children."]),
+]
+KEY_3D = ["c", "a", "d", "a", "b", "c", "a", "c", "b", "d"]
+WHY_3D = [
+    ("Main idea", "a, b and d are not the topic; Hebrew is only one example."),
+    ("Detail", "Of about 7,000 languages, about forty percent are endangered."),
+    ("Detail", "Language shift: parents raise children in the dominant language; he rejects a."),
+    ("Purpose", "Pupils caught speaking Welsh had to wear the sign as a punishment."),
+    ("Detail", "Ned Maddrell, the last native speaker, died in 1974; linguists had recorded him."),
+    ("Detail", "It had not been anyone's everyday language for centuries; a, b and d are not mentioned."),
+    ("Detail", "Language nests surround young children with the language all day, taught by elders."),
+    ("Inference", "About 18% speak Welsh, and the proportion is highest among school-age children."),
+    ("Attitude", '"Technology can\'t replace speaking with family, but it makes the language visible."'),
+    ("Main idea", '"Recording a language preserves it; only speaking it keeps it alive." b is the opposite.'),
+]
+MAIN_IDEA = ("Languages die when communities stop passing them on, usually because of economic or political pressure, "
+             "but they can be revived if people use them at home and with their children.")
+FRAME_KEY = [
+    ["How languages die", "Language shift", "Parents switch to the dominant language; no child learners = serious "
+     "danger"],
+    ["Main causes", "Opportunity + political pressure", "Schools, jobs, cities; forced assimilation; sign in 19th-c. "
+     "Welsh schools"],
+    ["What is lost", "Knowledge, not just words", "Plants, animals, weather; Manx: Ned Maddrell d. 1974, recorded"],
+    ["Revival 1: Hebrew", "A complete revival", "Ben-Yehuda, late 1800s; new words; now ~9 million speakers"],
+    ["Revival 2: language nests", "Immerse young children", "Māori, NZ, 1982; Hawaiian: under 50 child speakers → "
+     "thousands in schools"],
+    ["Revival 3: schools and law", "Status + education", "Wales: equal status, Welsh-medium schools; 2021: ~18%, "
+     "highest in children"],
+    ["Role of technology", "Visible and cool, but limited", "Apps (Hawaiian, Navajo), videos, music; can't replace "
+     "family"],
+    ["Conclusion", "Pressure, not nature, kills languages", "Revival needs use at home; recording preserves, speaking "
+     "keeps alive"],
+]
+
+SPEAK_TITLE = "Ministry meeting"
+SUMMARY_COVER = ("how languages die, why it matters, two ways communities have revived languages, and the "
+                 "professor's conclusion.")
+HOW_TITLE = "How the meeting works"
+HOW_STEPS = [
+    "Read the situation below. Your teacher gives you ONE card.",
+    "<b>Advisers:</b> read your card and plan a 1-minute pitch (4 min). <b>Minister:</b> plan your questions.",
+    "Each adviser pitches for 1 minute. Use your strengths and answer the criticism before anyone else says it.",
+    "Open discussion: the Minister asks hard questions and advisers respond to each other.",
+    "The Minister chooses ONE main plan and explains the decision in 30 seconds.",
+]
+EX_PITCH = ("Example opening: Children <b>who hear the language from birth</b> become native speakers. Hawaiian, "
+            "<b>which had fewer than fifty child speakers in the 1980s</b>, shows that this works.")
+SITUATION = ("The government has $10 million over five years to save a regional language spoken by about 2,000 "
+             "people, most of them over 60. Half of the money must go to ONE main plan.")
+CARD_LABELS = ("Your strengths", "Expect criticism")
+CARDS = [
+    ("Adviser", "Language nests for under-fives",
+     "children who hear the language from birth become native speakers; the model worked for Māori and Hawaiian.",
+     "results take a generation, and there are few elders left to teach."),
+    ("Adviser", "Recording the elders",
+     "if elders die before they are recorded, words, stories and songs are lost forever, so this is urgent.",
+     "recordings preserve a language, but they don't create any new speakers."),
+    ("Adviser", "Bilingual public schools",
+     "every child in the region would study in both languages, which gives the language status and future teachers.",
+     "it is expensive, and some parents worry that their children's English will suffer."),
+    ("Adviser", "Apps and media",
+     "a learning app, a TV channel and music make the language visible and cool for teenagers.",
+     "many people download an app and never use it, and screens can't replace family."),
+    ("Adviser", "Jobs and official status",
+     "if the language is needed for government jobs and appears on signs, families will have a reason to use it.",
+     "it may feel forced and could create resentment among people who don't speak it."),
+]
+CHAIR = ("Chair", "Minister of Culture",
+         "give each adviser 1 minute, then ask hard questions: How many new speakers will this create? How soon? What "
+         "happens after five years?",
+         "At the end, choose ONE main plan and explain your decision in 30 seconds.")
+USEFUL = ("A plan that… / The children, who…, … / The key point is that… / I see your point, but… / "
+          "In the long term, …")
+STAGE4 = [
+    'Meeting set-up (3 min): groups of up to six. Read the five "How the meeting works" steps and the example opening '
+    "aloud. Hand out the role cards: five advisers (Language nests, Recording the elders, Bilingual schools, Apps "
+    "and media, Jobs and official status) and one Minister of Culture. With smaller groups, leave out Apps and media "
+    "first, then Jobs and official status.",
+    "Prep (4 min): advisers read their card and prepare a 1-minute pitch. The Minister prepares questions.",
+    "Meeting (8 min): each adviser pitches (1 min), then open discussion. The Minister must choose one main plan and "
+    "justify it in 30 seconds.",
+    "Feedback (2 min): each Minister announces the decision and the deciding reason.",
+]
+
+GRAM_TITLE = "Relative clauses"
+GRAM_SHORT = "Relative clauses"
+DISC_PROMPT = "Discovery. Underline the relative clause in each sentence. Does it have commas?"
+DISC_EX = "Example: Manx is a language <b>that was almost lost</b>. (no commas)"
+DISCOVERY = [
+    "A language that no children are learning is in serious danger.",
+    "Children whose parents spoke a minority language were often punished at school for using it.",
+    "Ned Maddrell, who died in 1974, was the last native speaker of Manx.",
+    "Hebrew, which had not been used in daily life for centuries, is now spoken by around nine million people.",
+    "Programs called language nests surround young children with the language all day.",
+    "Communities trying to save their languages now use apps and social media.",
+]
+GT_HEAD = ["Type", "Form and example"]
+GT_ROWS = [
+    ["Defining (no commas)", "says which one: <b>that / who / which / whose</b>"],
+    ["Non-defining (commas)", "adds extra information: <b>who / which / whose</b>, never <i>that</i>"],
+    ["<b>where / when</b>", "<i>the village <b>where</b> she grew up</i>; <i>the year <b>when</b> it died</i>"],
+    ["Reduced with <b>-ing</b> (active)", "<i>people (who are) <b>trying</b> to save it</i>"],
+    ["Reduced with past participle (passive)", "<i>a program (which is) <b>called</b> a language nest</i>"],
+]
+PARTB_PROMPT = "Combine each pair, using the word or method in brackets. Add commas where needed."
+PARTB_EX = "Example: Manx is spoken again. It nearly died. <i>(which)</i> → <b>Manx, which nearly died, is spoken again.</b>"
+PARTB = [
+    "Ned Maddrell died in 1974. He was the last native speaker of Manx. <i>(who)</i>",
+    "Many children learn Welsh at school. Their parents don't speak it. <i>(whose)</i>",
+    "This is the village. My grandmother grew up there. <i>(where)</i>",
+    "Some volunteers live in the village. They teach the language. <i>(reduce: -ing)</i>",
+    "Some words were borrowed from Spanish. They aren't used now. <i>(reduce: past participle)</i>",
+    "Hawaiian was nearly lost in the 1980s. It is now taught in many schools. <i>(which)</i>",
+]
+BUILD_EX = ("Example: that / the language / is dying / children don't learn → <b>The language that children don't "
+            "learn is dying.</b>")
+BUILD = [
+    "my grandmother, / who / still speaks Manx, / is ninety",
+    "whose / the man / parents spoke Welsh / taught me",
+    "where / this is / the school / I learned Welsh",
+    "called / a program / language nests / started in 1982",
+    "living / people / in the city / often lose their language",
+]
+KEY_5A = [
+    "<i>that no children are learning</i> (defining)",
+    "<i>whose parents spoke a minority language</i> (defining)",
+    "<i>, who died in 1974,</i> (non-defining)",
+    "<i>, which had not been used…,</i> (non-defining)",
+    "<i>called language nests</i> (reduced: past participle)",
+    "<i>trying to save their languages</i> (reduced: -ing)",
+]
+KEY_5B = [
+    "Ned Maddrell, who died in 1974, was the last native speaker of Manx.",
+    "Many children whose parents don't speak Welsh learn it at school.",
+    "This is the village where my grandmother grew up.",
+    "Volunteers living in the village teach the language.",
+    "Some words borrowed from Spanish aren't used now.",
+    "Hawaiian, which was nearly lost in the 1980s, is now taught in many schools.",
+]
+KEY_5C = [
+    "My grandmother, who still speaks Manx, is ninety.",
+    "The man whose parents spoke Welsh taught me.",
+    "This is the school where I learned Welsh.",
+    "A program called language nests started in 1982.",
+    "People living in the city often lose their language.",
+]
+STAGE5 = [
+    "Discovery (5 min): students underline the relative clauses in the six lecture extracts in Part A and note which "
+    "have commas.",
+    "Concept check (3 min): write <i>My brother who lives in Cardiff speaks Welsh</i> and <i>My brother, who lives in "
+    'Cardiff, speaks Welsh</i>. Ask "Which speaker has more than one brother?" (the first: the clause says which '
+    "one). Then show how sentences 5 and 6 are shortened: <i>programs (which are) called…, communities (that are) "
+    "trying…</i>. Remind students that <i>that</i> never follows a comma.",
+    "Controlled practice (7 min): pairs combine the six pairs of sentences in Part B, using the word or method in "
+    "brackets.",
+]
+
+PROF = ("Professor Mendes",
+        "Some governments spend large amounts of money to save languages that only a few thousand people speak, for "
+        "example by printing official documents and road signs in those languages. Critics argue that the money would "
+        "be better spent teaching everyone a major world language. Should governments spend public money to save "
+        "endangered languages? Why or why not?")
+POST1 = ("Elena",
+         "Yes. A language carries a culture, its history and its knowledge of the local environment. Once it's gone, "
+         "it's gone forever, so even a small community deserves support. The cost is tiny compared with other "
+         "government spending.")
+POST2 = ("Jamal",
+         "I'm not convinced. Young people need English, Spanish or Chinese to compete for jobs. If a community really "
+         "wants to keep its language, it should organize that itself rather than relying on taxpayers.")
+MODEL_POST = (
+    "Elena and Jamal both raise valid concerns, but they assume that people must choose between a local language and "
+    "a global one. In fact, children who grow up bilingual often learn a third language more easily. Wales, where "
+    "many children study in Welsh, still produces students who are fluent in English. So the most effective "
+    "spending, in my view, is not on road signs, which few people read closely, but on bilingual schools that "
+    "protect a community's heritage while preparing children for the global job market. Admittedly, bilingual "
+    "education costs more at first. However, a policy that gives young people two languages instead of one seems "
+    "like a good investment for any country."
+)
+MODEL_WHY = ("Why it scores well: a new idea (bilingual schools, not a choice between languages) instead of simply "
+             "choosing Elena or Jamal; six relative clauses (<i>who grow up…, where many children…, who are fluent…, "
+             "which few people read…, that protect…, that gives…</i>); a concession (<i>Admittedly… However</i>); "
+             "lesson terms (<i>bilingual, fluent, heritage</i>).")
+
+EMAIL = ("You recently downloaded a free app that teaches an endangered language, and you would like it to improve. "
+         "Write an email to the app's founder, Ms. Kealoha. In your email:",
+         ["explain why you started learning the language",
+          "describe one thing you like about the app",
+          "suggest one feature that would help learners like you"],
+         "Ms. Kealoha, Founder")
+
+TOPIC_ROW = "Endangered languages: why do languages disappear, and can they be brought back?"
+GRAMMAR_ROW = ("Relative clauses: defining and non-defining (<i>that, who, which, whose, where</i>), and reduced "
+               "clauses with <i>-ing</i> and past participles")
+AIMS = ("By the end of the lesson, students can take structured notes on a 4-minute linguistics lecture, summarize it "
+        "in 60 seconds, use 10 topic words with correct collocations, add precise information with defining, "
+        "non-defining and reduced relative clauses, and write a 100+ word academic discussion post in 10 minutes.")
+PREP_EXTRA = ""
+REPEAT_WATCH = "the short pauses at the commas around non-defining clauses"
+HW_SETUP = ("Elicit polite language for suggestions (<i>It would be really helpful if…</i>) and one feature that "
+            "helps people learn a language.")
+
+LECTURE_TITLE = "When Languages Fall Silent"
+SPEAKER = "Professor (male), introductory linguistics class."
+LECTURE_START = "All right, good morning."
+SECOND_HALF = ("revival: Hebrew, language nests and Welsh", "So can a language come back?")
+LECTURE = [
+    "All right, good morning. There are roughly seven thousand languages spoken in the world today. Here's a striking "
+    "fact: about forty percent of them are endangered, and many have fewer than a thousand speakers. Linguists "
+    "estimate that up to half of today's languages could disappear by the end of this century. So today I want to "
+    "look at how languages die, why it matters, and whether they can be brought back.",
+    "Languages rarely die because every speaker suddenly disappears. They die through a process called language "
+    "shift. Parents who speak a minority language decide, often for good reasons, to raise their children in the "
+    "dominant language of the country. A language that no children are learning is in serious danger. Once the "
+    "youngest fluent speakers are grandparents, the language usually has only a few decades left.",
+    "Why do families shift? Usually it's about opportunity. The dominant language is the language of schools, jobs "
+    "and cities. But there's a darker history, too. In many countries, governments tried to force minority groups "
+    "to assimilate. Children whose parents spoke a minority language were often punished at school for using it. In "
+    "nineteenth-century Wales, pupils caught speaking Welsh in some schools had to wear a wooden sign around their "
+    "necks.",
+    "Why does it matter? Because a language isn't just a set of words. It holds knowledge. Many Indigenous languages "
+    "contain detailed names for local plants, animals and weather patterns, knowledge that took centuries to build. "
+    "When a language dies, much of that knowledge disappears with it. Take Manx, the language of the Isle of Man. "
+    "Ned Maddrell, who died in 1974, was the last native speaker of Manx. Fortunately, linguists had recorded him.",
+    "So can a language come back? The most famous case is Hebrew. For centuries, Hebrew was used for religion and "
+    "writing, but it wasn't anyone's everyday language. In the late nineteenth century, Eliezer Ben-Yehuda and others "
+    "began using it at home and creating words for modern life. Hebrew, which had not been used in daily life for "
+    "centuries, is now spoken by around nine million people.",
+    "Most communities don't have the resources of a nation, so they've developed other methods. One of the most "
+    "successful is the language nest. Programs called language nests surround young children with the language all "
+    "day. They are usually taught by fluent elders. The first ones were opened by Māori communities in New Zealand in 1982. "
+    "Hawaiians copied the model in the 1980s, at a time when fewer than fifty children could speak Hawaiian. Today, "
+    "thousands of students have studied in Hawaiian-language schools.",
+    "A third approach uses schools and the law. Wales passed laws giving Welsh equal status with English in public "
+    "life, and today many children are taught entirely in Welsh. In the 2021 census, around eighteen percent of "
+    "people in Wales said they could speak Welsh, and the proportion was highest among school-age children.",
+    "Finally, technology. Communities trying to save their languages now use apps and social media. Hawaiian and "
+    "Navajo are both available on major language-learning apps, and young speakers post videos and music in "
+    "languages their grandparents were told to abandon. Technology can't replace speaking with family, but it makes "
+    "the language visible and, for many teenagers, cool.",
+    "So, what's the lesson? Languages don't die naturally, like living things; they die when people stop passing them "
+    "on, usually because of economic or political pressure. And they can come back, but only when a community "
+    "decides to use the language at home and with its children. Recording a language preserves it; only speaking it "
+    "keeps it alive.",
+]
+SUMMARY_MODEL = (
+    "The lecture was about endangered languages. About forty percent of the world's seven thousand languages are in "
+    "danger. Languages usually die through language shift, when parents stop passing them on, often because of "
+    "economic pressure or because governments forced minorities to assimilate. When a language dies, knowledge about "
+    "plants, animals and the environment can be lost. The professor then described revivals. Hebrew came back into "
+    "daily life and is now spoken by around nine million people. Language nests in New Zealand and Hawaii surround "
+    "young children with the language, and Wales uses schools and the law. Technology helps too. He concluded that a "
+    "language survives only if people speak it at home."
+)
+REPEAT = [
+    "Languages don't die naturally.",
+    "Children are the key to survival.",
+    "A language is more than a set of words.",
+    "About forty percent of the world's languages are endangered.",
+    "Ned Maddrell, who died in 1974, was the last native speaker of Manx.",
+    "Programs called language nests surround young children with the language all day.",
+    "Recording a language preserves it, but only speaking it keeps it alive.",
+]
+
+# ═════════════════════════════ STUDENT PACK ═════════════════════════════════
+
+G = '<b>{}.</b> _____________'
+para = PARA
+for i in range(1, 10):
+    para = para.replace("{%d}" % i, G.format(i))
+
+
+def mc(q, opts):
+    o = "<br>".join(f"{l}. {t}" for l, t in zip("abcd", opts))
+    return f'{q}<div class="opts">{o}</div>'
+
+
+def bullets(items):
+    return '<ul style="margin:2pt 0 0;padding-left:14pt">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+# 1 — Interview warm-up
+ws1 = ws(
+    header(TOPIC, "Student Pack", PILL, LEDE, fields=True),
+    sec(1, "Interview warm-up", "Speaking · Pairs"),
+    "<p>Answer each question for about 45 seconds. No preparation time. After speaking, write a few key "
+    "words or a short answer in the space.</p>",
+    nlist([q + L(3) for q in INTERVIEW]),
+    '<p style="margin-top:8pt"><b>While your partner speaks, write:</b></p>',
+    "<p>One strong phrase they used:</p>", L(1),
+    "<p>One moment they hesitated or repeated themselves:</p>", L(1),
+    first=True,
+)
+
+# 2 — Topic vocabulary
+ws2 = ws(
+    sec(2, "Topic vocabulary", "Vocabulary · Reading"),
+    part("A", "Match each word (1–10) to its definition (a–j). Number 0 is an example."),
+    ex(f"Example: 0. {EX0[0]} → <b>k</b> ({EX0[1]})"),
+    pair(tbl(["#", "Word", "Answer"], [[f"{i}.", w, ""] for i, (w, _) in enumerate(VOCAB, 1)],
+             cls="tall", widths=["14%", "62%", "24%"], numcol=True),
+         tbl(["", "Definition"], [[k, v] for k, v in DEFS.items()]
+             + [[("k", "ex"), (EX0[1], "ex")]],
+             cls="tall", widths=["12%", "88%"], numcol=True)),
+    part("B", "Complete the paragraph with the words from Part A."),
+    wordbox(BOX, struck={STRUCK}),
+    ex(EX2B),
+    f'<p style="text-align:justify;line-height:2.35">{para}</p>',
+)
+
+# 3 — Academic lecture (notes) + questions
+ws3 = ws(
+    sec(3, "Academic lecture", "Listening · Note-taking"),
+    part("A", PRE_Q),
+    nlist([L(1), L(1)]),
+    part("B", "First listening. Write the main idea of the lecture in one sentence."),
+    L(2),
+    part("C", "Second listening. Complete the note frame."),
+    note("How to take notes", [
+        NOTE_ORDER,
+        "In <b>Claim</b>, write the professor's main point for that section in 2–5 words.",
+        f"In <b>Evidence / example</b>, write one fact, name, number or example {PRONOUN} gives to support it.",
+        "Write notes, not sentences. Abbreviations and symbols (↑, ↓, →, =, ~) are fine.",
+    ]),
+    tbl(["Section", "Claim", "Evidence / example"],
+        [[(EX_ROW[0], "ex"), (EX_ROW[1], "ex"), (EX_ROW[2], "ex")]] + [[r, "", ""] for r in FRAME_ROWS],
+        cls="tall frame", widths=["22%", "31%", "47%"]),
+)
+ws3q = ws(
+    sec(3, "Academic lecture — questions", "Listening"),
+    part("D", "Use your notes only. Circle the best answer (a, b, c or d)."),
+    nlist([mc(q, o) for q, o in QS], cls="two"),
+)
+
+# 4 — Summary + group speaking task
+cards_html = "".join(
+    f'<div class="card"><div class="role">{r.upper()}</div><div class="cn">{n}</div>'
+    f"<p><b>{CARD_LABELS[0]}:</b> {s}</p><p><b>{CARD_LABELS[1]}:</b> {c}</p></div>"
+    for r, n, s, c in CARDS
+) + (f'<div class="card solid"><div class="role">{CHAIR[0].upper()}</div><div class="cn">{CHAIR[1]}</div>'
+     f"<p><b>Your job:</b> {CHAIR[2]}</p><p>{CHAIR[3]}</p></div>")
+ws4 = ws(
+    sec(4, SPEAK_TITLE, "Speaking · Groups"),
+    part("A", "60-second summary."),
+    f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
+    part("B", "Role cards."),
+    note(HOW_TITLE, HOW_STEPS),
+    ex(EX_PITCH),
+    f'<div class="bar"><b>The situation.</b> {SITUATION}</div>',
+    '<p class="muted small">✂ Cut along the dashed lines. One card per student.</p>',
+    f'<div class="cards">{cards_html}</div>',
+    '<div class="note" style="margin-top:8pt"><div class="nt small" style="letter-spacing:2pt">USEFUL LANGUAGE</div>'
+    f'<span class="serif" style="font-style:italic">{USEFUL}</span></div>',
+)
+
+# 5 — Grammar
+ws5 = ws(
+    sec(5, GRAM_TITLE, "Grammar"),
+    part("A", DISC_PROMPT),
+    ex(DISC_EX),
+    nlist(DISCOVERY, cls="tight"),
+    tbl(GT_HEAD, GT_ROWS, cls="compact", widths=["50%", "50%"]),
+    part("B", PARTB_PROMPT),
+    globals().get("PARTB_DATA", ""),  # optional data table for Part B
+    ex(PARTB_EX),
+    # gap-fill items (PARTB_LINES = False) are answered in the gaps, so they need no extra line
+    nlist([c + (L(1, short=True) if globals().get("PARTB_LINES", True) else "") for c in PARTB]),
+    part("C", "Build a Sentence. Put the chunks in the correct order. Add punctuation."),
+    note("How to build a sentence", [
+        "Use every chunk once. Add no new words.",
+        "Find the subject and main verb first, then place the other chunks.",
+        "Start with a capital letter and end with a period.",
+    ], inline=True),
+    ex(BUILD_EX),
+    nlist([b + L(1, short=True) for b in BUILD]),
+)
+
+# 6 — Academic Discussion post
+ws6 = ws(
+    sec(6, "Academic Discussion post", "Writing · 10 min"),
+    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 5 and two "
+    "words from Worksheet 2.</p>",
+    f'<div class="bar"><b>{PROF[0]}:</b> {PROF[1]}</div>',
+    f'<div class="bar soft"><b>{POST1[0]}:</b> {POST1[1]}</div>',
+    f'<div class="bar soft"><b>{POST2[0]}:</b> {POST2[1]}</div>',
+    '<p style="margin-top:8pt"><b>Your response:</b></p>', L(13),
+    part("✓", "Peer review checklist. Tick each box for your partner's post."),
+    '<div class="checks"><div>' + "<br>".join("☐ " + c for c in [
+        "States a clear position early",
+        f"Adds a new idea, not a repeat of {POST1[0]} or {POST2[0]}",
+        "Supports it with a reason and a specific example",
+        "Uses at least two structures from Worksheet 5 (underline them)",
+    ]) + "</div><div>" + "<br>".join("☐ " + c for c in [
+        "Answers the other students' points, not only the professor",
+        "Uses at least two words from Worksheet 2",
+        "100 words or more",
+    ]) + "</div></div>",
+    '<p style="margin-top:8pt">One thing your partner did well:</p>', L(1),
+    "<p>One thing to improve:</p>", L(1),
+)
+
+# 7 — Homework
+ws7 = ws(
+    sec(7, "Homework — Write an Email", "About 120 words"),
+    f'<div class="bar">{EMAIL[0]}{bullets(EMAIL[1])}</div>',
+    "<p>Use a polite, formal register, at least one structure from Worksheet 5 and two words from Worksheet 2.</p>",
+    f'<p style="margin-top:6pt"><b>To:</b> <span class="inline-line">{EMAIL[2]}</span>'
+    '&nbsp;&nbsp;&nbsp;&nbsp;<b>Subject:</b> <span class="inline-line" style="min-width:170pt">&nbsp;</span></p>',
+    L(22),
+)
+
+STUDENT = [ws1, ws2, ws3, ws3q, ws4, ws5, ws6, ws7]
+
+# ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
+
+overview = ws(
+    header(TOPIC, GUIDE_KIND, "Teacher",
+           "Lesson plan, answer keys and scripts for the Advanced TOEFL lesson pack.", outline=True),
+    sec("i", "Lesson overview", "2h15"),
+    tbl(["Item", "Detail"], [
+        ["Level", "B2+ / C1"],
+        ["Total time", "75 min + 15 min break + 60 min"],
+        ["Topic", TOPIC_ROW],
+        ["Skills", "Speaking, vocabulary, listening, grammar, writing"],
+        ["Grammar focus", GRAMMAR_ROW],
+        ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
+         "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
+    ], widths=["24%", "76%"]),
+    f"<p><b>Aims.</b> {AIMS}</p>",
+    "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
+    "Audio), a timer, and phones for optional self-recording.</p>",
+    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 4), and "
+    f"read Script A aloud once to rehearse the pace. {PREP_EXTRA}</p>",
+    sec("ii", "Teacher plan", "7 stages"),
+    "<p>Seven stages: four before the break (75 min) and three after (60 min). Every stage reuses the lecture "
+    "content, so vocabulary and ideas recycle across all skills.</p>",
+    tbl(["#", "Stage", "Time", "Skill", "Interaction", "Material"], [
+        ["1", "Interview warm-up", "10 min", "Speaking", "Pairs", "Worksheet 1"],
+        ["2", "Topic vocabulary", "15 min", "Vocabulary, reading", "Individual, then pairs", "Worksheet 2"],
+        ["3", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 3, Script A"],
+        ["4", f"Summary + {SPEAK_TITLE.lower()}", "25 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 4"],
+        ["—", "Break", "15 min", "—", "—", "—"],
+        ["5", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 5"],
+        ["6", "Academic Discussion post", "30 min", "Writing", "Individual, pairs, whole class", "Worksheet 6"],
+        ["7", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
+         "Script C, Worksheet 7"],
+    ], widths=["5%", "27%", "10%", "17%", "23%", "18%"]),
+    first=True,
+)
+
+steps = ws(
+    '<div class="block">Block 1 (75 min)</div>',
+    stage("Stage 1 — Interview warm-up (10 min)", [
+        'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
+        "preparation time, about 45 seconds per answer.",
+        'A asks B questions 1–5 on Worksheet 1, then they swap. Keep time and call "switch" every 45 seconds. '
+        f"With a short class, use questions {SHORT_QS} only.",
+        "After each answer, the speaker jots down a few key words in the space; the listener notes one strong "
+        "phrase and one moment of hesitation.",
+        "Feedback (2 min): ask two or three students for the strongest phrase they heard. Board useful language "
+        "for later.",
+    ]),
+    stage("Stage 2 — Topic vocabulary (15 min)", [
+        f"Students match the 10 words to their definitions alone (5 min). Item 0 (<i>{EX0[0]}</i> — k) is the example.",
+        f"Pairs compare. Check answers, drill pronunciation of {PRON} (3 min).",
+        f"Students complete the Part B paragraph with the words from Part A, alone (5 min). <i>{STRUCK}</i> is "
+        "used in the example and struck out in the box.",
+        f"Quick check (2 min). {CLUE}",
+    ]),
+    stage("Stage 3 — Academic lecture (25 min)", [
+        "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
+        "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
+        "sentence (Part B).",
+        'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
+        "so students see the length of a note.",
+        "Second listening, notes (6 min): read or play it again. Students complete the note frame (Part C).",
+        "Questions (7 min): students answer the 10 questions in Part D from their notes only. No third listening.",
+        "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
+        "with the key, focusing on <i>why</i> distractors are wrong.",
+    ]),
+    stage(f"Stage 4 — Summary + {SPEAK_TITLE.lower()} (25 min)", [
+        "60-second summary (8 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "partner, timed, and swap. If phones are allowed, they record themselves.",
+    ] + STAGE4),
+    # keep the Block 2 heading on the same page as Stage 5
+    '<div style="page-break-inside:avoid">'
+    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (60 min)</div>',
+    stage(f"Stage 5 — {GRAM_TITLE} (20 min)", STAGE5 + [
+        'Build a Sentence (5 min): go through the three "How to build a sentence" steps and the example, then '
+        "students reorder the five scrambled sentences in Part C, a direct copy of the TOEFL task format. "
+        "Fastest pair writes answers on the board.",
+    ]),
+    "</div>",
+    stage("Stage 6 — Academic Discussion post (30 min)", [
+        "Task intro (3 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
+        f"repeat of {POST1[0]}'s or {POST2[0]}'s post.",
+        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 5 structures and two "
+        "Worksheet 2 words.",
+        "Peer review (7 min): swap papers. Partners use the checklist and underline every Worksheet 5 structure "
+        "they find.",
+        "Class upgrade (10 min): copy two or three anonymous sentences onto the board and improve them together. "
+        "Then show the model answer from the key.",
+    ]),
+    stage("Stage 7 — Listen and Repeat + homework set-up (10 min)", [
+        "Read the seven sentences in Script C aloud, one at a time. Students repeat exactly, chorally first, then "
+        f"two or three individuals per sentence (6 min). Sentences get longer, so watch for dropped words and {REPEAT_WATCH}.",
+        f"Homework set-up (4 min): go through the email task on Worksheet 7. {HW_SETUP}",
+    ]),
+    "<p><b>Homework.</b> Worksheet 7, Write an Email (about 120 words).</p>",
+)
+
+# ── Answer Key ──
+key_2a = nlist([f"{w.split(' (')[0]} — {k}" for w, k in VOCAB])
+key_2b = nlist(PARA_KEY) + f'<div class="why">{KEY2B_WHY}</div>'
+frame_key = tbl(["Section", "Claim", "Evidence / example"],
+                [[f"{EX_ROW[0].replace('Example:<br>', '')} <i>(example)</i>", EX_ROW[1], EX_ROW[2]]] + FRAME_KEY,
+                widths=["20%", "30%", "50%"])
+key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
+             [[str(i), f"<b>{a}</b>", t, w] for i, (a, (t, w)) in enumerate(zip(KEY_3D, WHY_3D), 1)],
+             widths=["5%", "7%", "13%", "75%"])
+answer_key = ws(
+    header(TOPIC, "Answer Key", "Answer Key",
+           "Answers for Worksheets 2, 3, 5 and 6. Worksheets 1, 4 and 7 are open tasks with no fixed answers.",
+           outline=True),
+    kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
+    kcard("3B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
+    kcard("3C", "Listening — note frame (sample)", frame_key),
+    kcard("3D", "Listening — questions", key_3d),
+    kgrid(kcard("5A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("5C", "Build a Sentence", nlist(KEY_5C))),
+    kcard("5B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
+    kcard("6", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
+          f'<p class="serif">{MODEL_POST}</p><div class="why">{MODEL_WHY}</div>'),
+)
+
+# ── Scripts ──
+scripts = ws(
+    header(TOPIC, "Scripts", "Teacher",
+           "Teacher-read scripts. Read Script A aloud at a natural pace; it runs about 4 minutes.", outline=True),
+    sec("A", f'Lecture: "{LECTURE_TITLE}"', f"About {round(sum(len(p.split()) for p in LECTURE), -1)} words"),
+    f'<p class="serif muted" style="font-style:italic">{SPEAKER}</p>',
+    "".join(f'<p class="serif">{p}</p>' for p in LECTURE),
+    '<div style="page-break-inside:avoid">',
+    sec("B", "Model 60-second summary", f"About {round(len(SUMMARY_MODEL.split()), -1)} words"),
+    f'<p class="serif">{SUMMARY_MODEL}</p></div>',
+    sec("C", "Listen and Repeat", "7 sentences"),
+    "<p>Read each sentence once at natural speed. Students repeat it exactly.</p>",
+    nlist(REPEAT, cls="tight"),
+    sec("♪", "Audio", "Teacher-read"),
+    "<p>Read Script A and Script C aloud yourself: a live voice is easier to follow and lets you keep eye "
+    "contact. If you prefer a recorded voice, play them through the browser's built-in text-to-speech.</p>",
+    tbl(["Track", "Where it starts", "Length"], [
+        ["Script A, full lecture", f'"{LECTURE_START}"', "About 4 min"],
+        [f"Script A, second half ({SECOND_HALF[0]})", f'"{SECOND_HALF[1]}"', "About 2 min"],
+        ["Script C, Listen and Repeat", "Sentence 1", "About 1.5 min with gaps"],
+    ], widths=["46%", "34%", "20%"]),
+    "<p><b>Pace.</b> Aim for TOEFL lecture pace, a little slower than conversation. Pause briefly at each "
+    "paragraph break. In Script C, leave 5 seconds after each sentence, 7–8 seconds for sentences 6 and 7.</p>",
+    '<p><b>Text-to-speech backup.</b> In Edge, select Script A and right-click → Read aloud selection, with a '
+    '"Microsoft … Online (Natural)" US English voice at 0.95× speed. Test it on the classroom speakers first.</p>',
+    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 3, to match test conditions.</p>",
+)
+
+TEACHER = [overview, steps, answer_key, scripts]
+
+if __name__ == "__main__":
+    out = ROOT / "advanced"
+    build(STUDENT, out / f"{SLUG}_Student_Pack.pdf", LEVEL, FOOT_TOPIC)
+    build(TEACHER, out / f"{SLUG}_Teacher_Guide.pdf", LEVEL, FOOT_TOPIC)
+    print("built", out)
