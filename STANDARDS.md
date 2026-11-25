@@ -1,6 +1,6 @@
 # Lesson Hub — Standards
 
-A **lesson** is a complete, ready-to-teach class built on one topic. Every lesson ships as two A4 print PDFs, a **Student Pack** and a **Teacher's Guide**, built from one Python source with `src/lesson_kit.py`, and gets two cards on `index.html`.
+A **lesson** is a complete, ready-to-teach class built on one topic. Every lesson ships as two A4 print PDFs, a **Student Pack** and a **Teacher's Guide**, built from one Python source with `src/lesson_kit.py`, and gets one card on `index.html`.
 
 Model lesson: `src/advanced/urban_heat_islands.py` (Advanced, B2+/C1, TOEFL iBT task types). Match its structure, tone and finish.
 
@@ -81,5 +81,5 @@ Taken from the Review Hub PDFs (`arschul/reviews`, e.g. `inter-1/Inter_1_Test_1_
 ## Publishing
 
 1. PDFs and source at the paths above.
-2. `index.html`: each level is a `class-section` (badge, title, file count). Each lesson gets a violet **Student Pack** card and a gold `key-card` **Teacher's Guide** card, each with a one-line meta and Open / ↓ buttons. New levels go before `<!-- LEVELS:end -->`. Edit with Python string replacement, assert each anchor is unique (`src.count(old) == 1`), then check that the HTML tags are balanced.
+2. `index.html`: each level is a `class-section` (badge, title, file count). Each lesson gets ONE `lesson-card` with the topic, a one-line meta and two button rows: a violet **Student Pack** button and a gold **Teacher's Guide** button (`btn-guide`), each opening the PDF, with a ↓ download button beside it. The level's count shows lessons, not files. New levels go before `<!-- LEVELS:end -->`. Edit with Python string replacement, assert each anchor is unique (`src.count(old) == 1`), then check that the HTML tags are balanced.
 3. Push. Verify by comparing blob SHAs through the GitHub API.
