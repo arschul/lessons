@@ -2,7 +2,7 @@
 
 A **lesson** is a complete, ready-to-teach class built on one topic. Every lesson ships as two A4 print PDFs, a **Student Pack** and a **Teacher's Guide**, built from one Python source with `src/lesson_kit.py`, and gets one card on `index.html`.
 
-Model lesson: `src/advanced/urban_heat_islands.py` (Advanced, B2+/C1, TOEFL iBT task types). Match its structure, tone and finish.
+Model lesson: `src/advanced/urban_heat_islands.py` (Advanced, B2+/C1, TOEFL iBT task types plus an IELTS Academic Reading worksheet). Match its structure, tone and finish.
 
 ## Files
 
@@ -55,6 +55,12 @@ Taken from the Review Hub PDFs (`arschul/reviews`, e.g. `inter-1/Inter_1_Test_1_
 - Answer lines under every open question.
 - Homework, if any, is the last worksheet.
 - No answers and no scripts.
+
+## Reading worksheet (Advanced)
+
+- Worksheet 3, after Topic vocabulary: an IELTS Academic passage (about 600–700 words, paragraphs A–F, a different angle from the lecture) on one page, and 13 questions on the next.
+- Three IELTS task types: True / False / Not Given in every lesson, plus two that rotate across lessons (matching headings, matching information, matching features, sentence, summary, table or flow-chart completion, multiple choice, short answer). IELTS wording and word limits; an example (0) for each task.
+- Answer Key card 3 gives each answer with the paragraph and quoted evidence, and why the other answers are wrong.
 
 ## Teacher's Guide
 

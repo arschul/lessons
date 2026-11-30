@@ -1,4 +1,4 @@
-"""The Printing Press — how did Gutenberg's machine change the way ideas spread? — Advanced (B2+/C1) TOEFL lesson.
+"""The Printing Press — how did Gutenberg's machine change the way ideas spread? — Advanced (B2+/C1) TOEFL + IELTS reading lesson.
 
 Builds:
   advanced/Printing_Press_Student_Pack.pdf
@@ -167,7 +167,7 @@ SUMMARY_COVER = ("what books were like before the press, what Gutenberg actually
 HOW_TITLE = "How the meeting works"
 HOW_STEPS = [
     "Read the situation below. Your teacher gives you ONE card.",
-    "<b>Curators:</b> read your card and plan a 1-minute pitch (4 min). <b>Director:</b> plan your questions.",
+    "<b>Curators:</b> read your card and plan a 1-minute pitch (2 min). <b>Director:</b> plan your questions.",
     "Each curator pitches for 1 minute. Use your strengths and answer the criticism before anyone else says it.",
     "Open discussion: the Director asks hard questions and curators respond to each other.",
     "The Director chooses FOUR objects and the centerpiece, and explains the decision in 30 seconds.",
@@ -202,14 +202,14 @@ CHAIR = ("Chair", "Museum Director",
 USEFUL = ("Before this object existed, … / By the time…, … had already… / What makes it special is… / "
           "I see your point, but… / Above all, …")
 STAGE4 = [
-    'Meeting set-up (3 min): groups of up to six. Read the five "How the meeting works" steps and the example opening '
+    'Meeting set-up (2 min): groups of up to six. Read the five "How the meeting works" steps and the example opening '
     "aloud. Hand out the role cards: five curators (Gutenberg Bible, Diamond Sutra, Luther's 95 Theses, 1920s radio, "
     "early smartphone) and one Museum Director. With smaller groups, leave out the radio first, then the smartphone, "
     "and ask the Director to choose three objects instead of four.",
-    "Prep (4 min): curators read their card and prepare a 1-minute pitch. The Director prepares questions.",
-    "Meeting (8 min): each curator pitches (1 min), then open discussion. The Director must choose four objects and "
+    "Prep (2 min): curators read their card and prepare a 1-minute pitch. The Director prepares questions.",
+    "Meeting (7 min): each curator pitches (1 min), then open discussion. The Director must choose four objects and "
     "the centerpiece, and justify the choice in 30 seconds.",
-    "Feedback (2 min): each Director announces the choice and the deciding reason.",
+    "Feedback (1 min): each Director announces the choice and the deciding reason.",
 ]
 
 GRAM_TITLE = "Narrative tenses"
@@ -392,6 +392,276 @@ REPEAT = [
     "By combining existing ideas, he made knowledge cheap, fast and widespread.",
 ]
 
+# ── Reading passage (Worksheet 3) ──
+def I(q, a, p, quote, why):
+    return {"q": q, "a": a, "p": p, "quote": quote, "why": why}
+
+
+READ_TITLE = "Before and After the Press"
+READ_SUB = "How books were made, sold and read in late medieval Europe"
+READ = [
+    ("A", "Long before printing reached Europe, books were already big business. In the thirteenth and fourteenth "
+          "centuries, the growth of universities in cities such as Paris and Bologna created a steady demand for "
+          "textbooks. Monasteries, which had copied books by hand for centuries, could no longer keep up, and "
+          "professional scribes working in city workshops took over much of the trade. Students who could not afford "
+          "to buy a complete book could rent it in sections, copy each one, and return it, a system that allowed one "
+          "approved copy to be reproduced many times. Universities appointed officials to check that the rented "
+          "copies were accurate." " The result was a busy market in which books were bought, sold, rented and copied under official rules."),
+    ("B", "Another change made printing possible in the first place: the arrival of paper. Parchment, made from "
+          "animal skin, was strong but expensive; a single large book could require the skins of dozens of animals. "
+          "Paper, invented in China, reached Europe through the Islamic world, and by the thirteenth century paper "
+          "mills were operating in Spain and Italy. The Italian town of Fabriano became famous for paper of high "
+          "quality. Without a cheap writing surface, a machine that could print hundreds of pages a day would have "
+          "had little purpose, since the cost of materials would have kept books expensive." " Paper was also easier to produce in large quantities, since it was made from old linen rags rather "
+          "than from animals."),
+    ("C", "When printing arrived in the 1450s, it did not replace handwritten books overnight. For several decades, "
+          "scribes and printers worked side by side, and some wealthy collectors refused to own printed books at "
+          "all, considering them inferior. Early printed books were even designed to look like manuscripts, with "
+          "spaces left for colored letters and decoration to be added by hand. Only gradually did readers come to "
+          "accept that a printed book could be just as valuable as one copied by a skilled scribe. Some scribes, "
+          "meanwhile, found new work preparing texts for the printers."),
+    ("D", "By 1500, Venice had become one of the most important printing centers in Europe. There, the printer Aldus "
+          "Manutius introduced a number of innovations that shaped the modern book. In 1501 he began publishing "
+          "classical texts in a small format that could be carried easily, using a new sloping typeface that saved "
+          "space on the page; this style is still known today as italic. His books were cheaper than large editions "
+          "and were designed for private reading rather than study at a desk. Other printers soon copied both the "
+          "format and the typeface." " Aldus also printed many Greek texts, which helped scholars across Europe study ancient authors."),
+    ("E", "The economic effects of printing were significant. A study by the economist Jeremiah Dittmar, published "
+          "in 2011, compared European cities that had adopted printing by 1500 with similar cities that had not. He "
+          "found that cities with early printing presses grew considerably faster in the following century. Dittmar "
+          "suggested that printing helped spread practical knowledge, such as accounting methods and commercial "
+          "mathematics, which made merchants more efficient. Printed manuals on these subjects were among the most "
+          "popular books of the period." " Not all historians accept that printing alone caused this growth, but the pattern is striking."),
+    ("F", "Not everyone welcomed the new technology. Some scholars complained that printers produced books "
+          "carelessly, spreading errors much faster than any scribe could. Religious and political authorities, "
+          "meanwhile, soon realized that printed texts were harder to control than manuscripts, because hundreds of "
+          "copies could be in circulation before anyone in power had read them. Lists of forbidden books began to "
+          "appear in the sixteenth century, and in many places printers needed official permission before "
+          "publishing. The press created a world of more readers, but also a world of new rules about what they "
+          "were allowed to read."),
+]
+RTASKS = [
+    {"type": "tfng",
+     "ex": ("Universities increased the demand for books in medieval Europe.", "TRUE"),
+     "items": [
+         I("Parchment was cheaper to produce than paper.", "FALSE", "B", "Parchment, made from animal skin, was strong "
+           "but expensive", "Parchment was the expensive option; paper was the cheap writing surface."),
+         I("Paper from Fabriano was exported to England.", "NOT GIVEN", "B",
+           "The Italian town of Fabriano became famous for paper of high quality",
+           "We learn Fabriano's paper was famous, but nothing about where it was sold."),
+         I("In the fifteenth century, some wealthy collectors preferred handwritten books.", "TRUE", "C",
+           "some wealthy collectors refused to own printed books at all",
+           "Refusing printed books means preferring manuscripts. The 1450s are in the fifteenth century."),
+         I("Aldus Manutius designed his small books mainly for use in universities.", "FALSE", "D",
+           "designed for private reading rather than study at a desk",
+           "The passage says the opposite: private reading, not study."),
+         I("The first list of forbidden books was produced in Venice.", "NOT GIVEN", "F",
+           "Lists of forbidden books began to appear in the sixteenth century",
+           "We know when the lists appeared, not where. Venice appears only in D."),
+     ]},
+    {"type": "matchinfo",
+     "ex": ("a description of how students got textbooks without buying them", "A"),
+     "items": [
+         I("an explanation of why a cheaper material was necessary for printing", "B", "B",
+           "Without a cheap writing surface, a machine that could print hundreds of pages a day would have had little "
+           "purpose", "D mentions cheaper <i>books</i>, but not the material they were printed on."),
+         I("an example of early printed books imitating older ones", "C", "C",
+           "Early printed books were even designed to look like manuscripts",
+           "D describes new designs, not printed books copying manuscripts."),
+         I("a reference to a style of lettering still used today", "D", "D", "this style is still known today as italic",
+           "No other paragraph mentions typefaces."),
+         I("evidence that printing benefited trade", "E", "E", "made merchants more efficient",
+           "A mentions <i>big business</i> before printing; E gives evidence of printing's effect."),
+     ]},
+    {"type": "summary",
+     "title": "The press and its critics",
+     "box": [("A", "grew"), ("B", "carelessly"), ("C", "control"), ("D", "permission"), ("E", "forbidden"),
+             ("F", "shrank"), ("G", "carefully"), ("H", "translate"), ("I", "money"), ("J", "popular")],
+     "ex": "A",
+     "text": "Printing brought economic benefits: according to one study, cities with early presses {0} faster than "
+             "similar cities. However, some scholars complained that printers worked {1}, so mistakes spread "
+             "quickly. Authorities found printed texts more difficult to {2} than manuscripts, and in many places "
+             "printers needed official {3} before publishing. Lists of {4} books appeared in the sixteenth century.",
+     "items": [
+         I("", "B", "F", "printers produced books carelessly",
+           "<i>Carefully</i> (G) is the opposite; careless work explains why mistakes spread."),
+         I("", "C", "F", "printed texts were harder to control than manuscripts",
+           "<i>Translate</i> (H) is not mentioned anywhere in the passage."),
+         I("", "D", "F", "printers needed official permission before publishing",
+           "<i>Money</i> (I) does not follow <i>official</i>; the passage says permission."),
+         I("", "E", "F", "Lists of forbidden books began to appear",
+           "<i>Popular</i> (J) appears in E, about manuals, not about these lists."),
+     ]},
+]
+
+# ── Academic Reading (IELTS Academic task types) ──────────────────────────────
+RTYPE_NAMES = {
+    "tfng": "True / False / Not Given", "headings": "Matching headings",
+    "matchinfo": "Matching information", "features": "Matching features",
+    "sentcomp": "Sentence completion", "summary": "Summary completion",
+    "mc": "Multiple choice", "short": "Short-answer questions",
+    "table": "Table completion", "flow": "Flow-chart completion",
+}
+ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
+BLANK = '<span class="inline-line" style="min-width:{}pt">&nbsp;</span>'
+
+
+def _gap(n, w=70):
+    return f"<b>{n}</b> " + BLANK.format(w)
+
+
+def _exgap(a):
+    return f'<span class="serif" style="font-style:italic;color:#8a8a8a">(0) <b>{a}</b></span>'
+
+
+def _fill(text, start, ex_ans=None, w=70):
+    """Replace {0} with the example answer and {1}, {2}… with numbered gaps (local index → question number)."""
+    if ex_ans is not None:
+        text = text.replace("{0}", _exgap(ex_ans))
+    for k in range(1, 21):  # each table cell / flow step holds only some of the gaps
+        text = text.replace("{%d}" % k, _gap(start + k - 1, w))
+    return text
+
+
+def _rows(items, start, ans_w=60):
+    """Numbered statements, each followed by an answer blank."""
+    return nlist([f'{it["q"]} &nbsp;' + BLANK.format(ans_w) for it in items], start=start, cls="tight")
+
+
+TFNG_NOTE = ('<div class="note" style="padding:4pt 9pt"><b>TRUE</b> if the statement agrees with the information'
+             ' &nbsp;·&nbsp; <b>FALSE</b> if the statement contradicts the information &nbsp;·&nbsp; '
+             '<b>NOT GIVEN</b> if there is no information on this</div>')
+
+
+def rtask_html(t, start, letter):
+    n = len(t["items"])
+    end = start + n - 1
+    q = f"Questions {start}–{end}"
+    ty, items = t["type"], t["items"]
+    if ty == "tfng":
+        return (part(letter, f"{q}. Do the following statements agree with the information given in the passage? "
+                             "Write TRUE, FALSE or NOT GIVEN.")
+                + TFNG_NOTE + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start))
+    if ty == "headings":
+        exl, exi = t["ex"]
+        heads = "".join(
+            f'<div><b style="display:inline-block;width:20pt;color:#8a8a8a">{ROMAN[i]}</b>'
+            + (f"<s>{h}</s>" if i == exi else h) + "</div>" for i, h in enumerate(t["list"]))
+        paras = ", ".join(it["q"] for it in items)
+        return (part(letter, f"{q}. The passage has paragraphs {READ[0][0]}–{READ[-1][0]}. Choose the correct heading "
+                             f"for paragraphs {items[0]['q']}–{items[-1]['q']} from the list below. Write the correct "
+                             f"number, i–{ROMAN[len(t['list']) - 1]}. You will not use every heading.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of headings</div>{heads}</div>'
+                + ex(f"Example: Paragraph {exl} → <b>{ROMAN[exi]}</b>")
+                + nlist([f"Paragraph {it['q']} &nbsp;" + BLANK.format(50) for it in items], start=start, cls="tight"))
+    if ty == "matchinfo":
+        return (part(letter, f"{q}. Which paragraph contains the following information? Write the correct letter, "
+                             f"{READ[0][0]}–{READ[-1][0]}. You may use any letter more than once.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "features":
+        ppl = "".join(f'<div><b style="display:inline-block;width:14pt">{l}</b>{p}</div>' for l, p in t["people"])
+        last = t["people"][-1][0]
+        return (part(letter, f"{q}. Look at the following statements and the list of people below. Match each "
+                             f"statement with the correct person, A–{last}. You may use any letter more than once.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of people</div>{ppl}</div>'
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "sentcomp":
+        return (part(letter, f"{q}. Complete the sentences below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0].replace('___', '<b>' + t['ex'][1] + '</b>')}")
+                + nlist([it["q"].replace("___", BLANK.format(80)) for it in items], start=start, cls="tight"))
+    if ty == "summary":
+        box = [f"{l}\u00a0{w}" for l, w in t["box"]]
+        exl = t["ex"]
+        struck = {f"{l}\u00a0{w}" for l, w in t["box"] if l == exl}
+        return (part(letter, f"{q}. Complete the summary using the list of words, A–{t['box'][-1][0]}, below. Write "
+                             "the correct letter. You will not use every word.")
+                + wordbox(box, struck=struck)
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 3pt">{t["title"]}</div>'
+                + f'<p style="text-align:justify;line-height:2.1">{_fill(t["text"], start, exl, 34)}</p>')
+    if ty == "mc":
+        def mcq(qq, opts):
+            return ('<div style="display:inline-block;width:100%">' + qq + '<div class="opts">'
+                    + "<br>".join(f"{l} &nbsp;{o}" for l, o in zip("ABCD", opts)) + "</div></div>")
+        eq, eo, ea = t["ex"]
+        return (part(letter, f"{q}. Choose the correct letter, A, B, C or D.")
+                + ex(f"Example: 0. {eq} → <b>{ea}</b> ({eo['ABCD'.index(ea)]})")
+                + nlist([mcq(it["q"], it["opts"]) for it in items], start=start, cls="two"))
+    if ty == "short":
+        return (part(letter, f"{q}. Answer the questions below. Choose NO MORE THAN {t.get('limit', 'THREE WORDS AND/OR A NUMBER')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>")
+                + nlist([f'{it["q"]}<br>' + BLANK.format(150) for it in items], start=start, cls="tight"))
+    if ty == "table":
+        rows = [[(_fill(c, start, t["ex"]) if j else c) for j, c in enumerate(r)] for r in t["rows"]]
+        return (part(letter, f"{q}. Complete the table below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} from "
+                             "the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 0">{t["title"]}</div>'
+                + tbl(t["head"], rows, widths=t.get("widths")))
+    if ty == "flow":
+        boxes = '<div style="text-align:center;color:#8a8a8a;line-height:1">↓</div>'.join(
+            f'<div style="border:0.7pt solid #9a9a9a;border-radius:4pt;padding:4pt 8pt;margin:0 50pt">'
+            f'{_fill(s, start, t["ex"])}</div>' for s in t["steps"])
+        return (part(letter, f"{q}. Complete the flow-chart below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 4pt">{t["title"]}</div>' + boxes)
+    raise ValueError(ty)
+
+
+_rs = []
+_n = 1
+for _i, _t in enumerate(RTASKS):
+    _rs.append(rtask_html(_t, _n, "ABC"[_i]))
+    _t["start"] = _n
+    _n += len(_t["items"])
+assert _n == 14, f"reading must have 13 questions, has {_n - 1}"
+
+ws_read = ws(
+    sec(3, "Academic reading", "Reading · 20 min"),
+    "<p>You should spend about <b>20 minutes</b> on <b>Questions 1–13</b>, which are based on the passage below. "
+    "The questions are on the next page.</p>",
+    f'<div class="serif" style="font-weight:bold;font-size:12pt;text-align:center;margin:8pt 0 1pt">{READ_TITLE}</div>',
+    f'<div class="muted" style="text-align:center;font-style:italic;margin-bottom:6pt">{READ_SUB}</div>',
+    "".join(f'<div style="display:flex;margin:0 0 5pt"><b style="flex:0 0 14pt;font-size:9pt">{l}</b>'
+            f'<div style="flex:1;text-align:justify">{p}</div></div>' for l, p in READ),
+)
+ws_readq = ws(sec(3, "Academic reading — questions", "Reading"), *_rs)
+ws_readq = ws_readq.replace('<span class="n">', '<span class="n" style="flex:0 0 19pt">')
+
+READ_TYPES = ", ".join(RTYPE_NAMES[t["type"]] for t in RTASKS)
+
+
+def _key_table():
+    cg = "".join(f'<col style="width:{w}">' for w in ["4%", "13%", "41%", "42%"])
+    th = "".join(f"<th>{h}</th>" for h in ["#", "Ans.", "Evidence (paragraph: text)", "Why other answers are wrong"])
+    trs = []
+    for t in RTASKS:
+        trs.append(f'<tr><td colspan="4" style="background:#f6f6f6"><b>Questions {t["start"]}–'
+                   f'{t["start"] + len(t["items"]) - 1} · {RTYPE_NAMES[t["type"]]}</b></td></tr>')
+        for k, it in enumerate(t["items"]):
+            trs.append(f'<tr style="page-break-inside:avoid"><td class="n">{t["start"] + k}</td><td><b>{it["a"]}</b></td>'
+                       f'<td><b>{it["p"]}</b>: “{it["quote"]}”</td><td>{it["why"]}</td></tr>')
+    return (f'<table class="t compact"><colgroup>{cg}</colgroup><thead><tr>{th}</tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table>')
+
+
+key_read = _key_table()
+# the reading key is long: let it run on to the next page instead of leaving a gap
+READ_KEYCARD = kcard("3", "Reading — answers and evidence", key_read).replace(
+    '<div class="kcard ', '<div style="page-break-inside:auto" class="kcard ', 1)
+
+READ_STAGE = [
+    "Lead-in and gist (2 min): students cover the questions page, read the title and the first sentence of each "
+    "paragraph, and tell a partner in one sentence what the passage is about.",
+    f"Timed task (20 min): exam conditions, no dictionaries. Questions 1–13 use three IELTS Academic task types: "
+    f"{READ_TYPES}. Before the timer starts, remind students that <b>FALSE</b> means the passage says the "
+    "opposite, while <b>NOT GIVEN</b> means it says nothing either way; and that completion answers must be "
+    "copied from the passage, spelled correctly and within the word limit. Each task has an example (0).",
+    "Check (3 min): read out the answers. Students mark their own work, then go through only the items most "
+    "of the class missed, using the evidence and the explanations in the key.",
+]
+
+
 # ═════════════════════════════ STUDENT PACK ═════════════════════════════════
 
 G = '<b>{}.</b> _____________'
@@ -440,7 +710,7 @@ ws2 = ws(
 
 # 3 — Academic lecture (notes) + questions
 ws3 = ws(
-    sec(3, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note-taking"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
@@ -457,7 +727,7 @@ ws3 = ws(
         cls="tall frame", widths=["22%", "31%", "47%"]),
 )
 ws3q = ws(
-    sec(3, "Academic lecture — questions", "Listening"),
+    sec(4, "Academic lecture — questions", "Listening"),
     part("D", "Use your notes only. Circle the best answer (a, b, c or d)."),
     nlist([mc(q, o) for q, o in QS], cls="two"),
 )
@@ -470,7 +740,7 @@ cards_html = "".join(
 ) + (f'<div class="card solid"><div class="role">{CHAIR[0].upper()}</div><div class="cn">{CHAIR[1]}</div>'
      f"<p><b>Your job:</b> {CHAIR[2]}</p><p>{CHAIR[3]}</p></div>")
 ws4 = ws(
-    sec(4, SPEAK_TITLE, "Speaking · Groups"),
+    sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
     f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
@@ -485,7 +755,7 @@ ws4 = ws(
 
 # 5 — Grammar
 ws5 = ws(
-    sec(5, GRAM_TITLE, "Grammar"),
+    sec(6, GRAM_TITLE, "Grammar"),
     part("A", DISC_PROMPT),
     ex(DISC_EX),
     nlist(DISCOVERY, cls="tight"),
@@ -507,8 +777,8 @@ ws5 = ws(
 
 # 6 — Academic Discussion post
 ws6 = ws(
-    sec(6, "Academic Discussion post", "Writing · 10 min"),
-    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 5 and two "
+    sec(7, "Academic Discussion post", "Writing · 10 min"),
+    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 6 and two "
     "words from Worksheet 2.</p>",
     f'<div class="bar"><b>{PROF[0]}:</b> {PROF[1]}</div>',
     f'<div class="bar soft"><b>{POST1[0]}:</b> {POST1[1]}</div>',
@@ -519,7 +789,7 @@ ws6 = ws(
         "States a clear position early",
         f"Adds a new idea, not a repeat of {POST1[0]} or {POST2[0]}",
         "Supports it with a reason and a specific example",
-        "Uses at least two structures from Worksheet 5 (underline them)",
+        "Uses at least two structures from Worksheet 6 (underline them)",
     ]) + "</div><div>" + "<br>".join("☐ " + c for c in [
         "Answers the other students' points, not only the professor",
         "Uses at least two words from Worksheet 2",
@@ -531,15 +801,15 @@ ws6 = ws(
 
 # 7 — Homework
 ws7 = ws(
-    sec(7, "Homework — Write an Email", "About 120 words"),
+    sec(8, "Homework — Write an Email", "About 120 words"),
     f'<div class="bar">{EMAIL[0]}{bullets(EMAIL[1])}</div>',
-    "<p>Use a polite, formal register, at least one structure from Worksheet 5 and two words from Worksheet 2.</p>",
+    "<p>Use a polite, formal register, at least one structure from Worksheet 6 and two words from Worksheet 2.</p>",
     f'<p style="margin-top:6pt"><b>To:</b> <span class="inline-line">{EMAIL[2]}</span>'
     '&nbsp;&nbsp;&nbsp;&nbsp;<b>Subject:</b> <span class="inline-line" style="min-width:170pt">&nbsp;</span></p>',
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws3, ws3q, ws4, ws5, ws6, ws7]
+STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -549,46 +819,47 @@ overview = ws(
     sec("i", "Lesson overview", "2h15"),
     tbl(["Item", "Detail"], [
         ["Level", "B2+ / C1"],
-        ["Total time", "75 min + 15 min break + 60 min"],
+        ["Total time", "85 min + 15 min break + 50 min"],
         ["Topic", TOPIC_ROW],
-        ["Skills", "Speaking, vocabulary, listening, grammar, writing"],
+        ["Skills", "Speaking, vocabulary, reading, listening, grammar, writing"],
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
     "Audio), a timer, and phones for optional self-recording.</p>",
-    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 4), and "
+    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 5), and "
     f"read Script A aloud once to rehearse the pace. {PREP_EXTRA}</p>",
-    sec("ii", "Teacher plan", "7 stages"),
-    "<p>Seven stages: four before the break (75 min) and three after (60 min). Every stage reuses the lecture "
-    "content, so vocabulary and ideas recycle across all skills.</p>",
+    sec("ii", "Teacher plan", "8 stages"),
+    "<p>Eight stages: five before the break (85 min) and three after (50 min). The reading and the lecture "
+    "share the topic, so vocabulary and ideas recycle across all skills.</p>",
     tbl(["#", "Stage", "Time", "Skill", "Interaction", "Material"], [
-        ["1", "Interview warm-up", "10 min", "Speaking", "Pairs", "Worksheet 1"],
+        ["1", "Interview warm-up", "5 min", "Speaking", "Pairs", "Worksheet 1"],
         ["2", "Topic vocabulary", "15 min", "Vocabulary, reading", "Individual, then pairs", "Worksheet 2"],
-        ["3", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 3, Script A"],
-        ["4", f"Summary + {SPEAK_TITLE.lower()}", "25 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 4"],
+        ["3", "Academic reading", "25 min", "Reading (IELTS)", "Individual, then whole class", "Worksheet 3"],
+        ["4", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 4, Script A"],
+        ["5", f"Summary + {SPEAK_TITLE.lower()}", "15 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 5"],
         ["—", "Break", "15 min", "—", "—", "—"],
-        ["5", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 5"],
-        ["6", "Academic Discussion post", "30 min", "Writing", "Individual, pairs, whole class", "Worksheet 6"],
-        ["7", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
-         "Script C, Worksheet 7"],
+        ["6", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 6"],
+        ["7", "Academic Discussion post", "20 min", "Writing", "Individual, pairs, whole class", "Worksheet 7"],
+        ["8", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
+         "Script C, Worksheet 8"],
     ], widths=["5%", "27%", "10%", "17%", "23%", "18%"]),
     first=True,
 )
 
 steps = ws(
-    '<div class="block">Block 1 (75 min)</div>',
-    stage("Stage 1 — Interview warm-up (10 min)", [
+    '<div class="block">Block 1 (85 min)</div>',
+    stage("Stage 1 — Interview warm-up (5 min)", [
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
-        'A asks B questions 1–5 on Worksheet 1, then they swap. Keep time and call "switch" every 45 seconds. '
-        f"With a short class, use questions {SHORT_QS} only.",
+        'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
+        'call "switch" every 45 seconds.',
         "After each answer, the speaker jots down a few key words in the space; the listener notes one strong "
         "phrase and one moment of hesitation.",
-        "Feedback (2 min): ask two or three students for the strongest phrase they heard. Board useful language "
-        "for later.",
+        "Feedback (1 min): ask two students for the strongest phrase they heard. Board useful language for later.",
     ]),
     stage("Stage 2 — Topic vocabulary (15 min)", [
         f"Students match the 10 words to their definitions alone (5 min). Item 0 (<i>{EX0[0]}</i> — k) is the example.",
@@ -597,7 +868,8 @@ steps = ws(
         "used in the example and struck out in the box.",
         f"Quick check (2 min). {CLUE}",
     ]),
-    stage("Stage 3 — Academic lecture (25 min)", [
+    stage("Stage 3 — Academic reading (25 min)", READ_STAGE),
+    stage("Stage 4 — Academic lecture (25 min)", [
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
@@ -608,35 +880,35 @@ steps = ws(
         "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
-    stage(f"Stage 4 — Summary + {SPEAK_TITLE.lower()} (25 min)", [
-        "60-second summary (8 min): 1 minute to plan from notes, then students summarize the lecture to a "
-        "partner, timed, and swap. If phones are allowed, they record themselves.",
+    stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
+        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "partner, timed, and swap.",
     ] + STAGE4),
-    # keep the Block 2 heading on the same page as Stage 5
+    # keep the Block 2 heading on the same page as Stage 6
     '<div style="page-break-inside:avoid">'
-    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (60 min)</div>',
-    stage(f"Stage 5 — {GRAM_TITLE} (20 min)", STAGE5 + [
+    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (50 min)</div>',
+    stage(f"Stage 6 — {GRAM_TITLE} (20 min)", STAGE5 + [
         'Build a Sentence (5 min): go through the three "How to build a sentence" steps and the example, then '
         "students reorder the five scrambled sentences in Part C, a direct copy of the TOEFL task format. "
         "Fastest pair writes answers on the board.",
     ]),
     "</div>",
-    stage("Stage 6 — Academic Discussion post (30 min)", [
-        "Task intro (3 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
+    stage("Stage 7 — Academic Discussion post (20 min)", [
+        "Task intro (2 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
         f"repeat of {POST1[0]}'s or {POST2[0]}'s post.",
-        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 5 structures and two "
+        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 6 structures and two "
         "Worksheet 2 words.",
-        "Peer review (7 min): swap papers. Partners use the checklist and underline every Worksheet 5 structure "
+        "Peer review (4 min): swap papers. Partners use the checklist and underline every Worksheet 6 structure "
         "they find.",
-        "Class upgrade (10 min): copy two or three anonymous sentences onto the board and improve them together. "
-        "Then show the model answer from the key.",
+        "Class upgrade (4 min): copy two anonymous sentences onto the board and improve them together. Then show "
+        "the model answer from the key.",
     ]),
-    stage("Stage 7 — Listen and Repeat + homework set-up (10 min)", [
+    stage("Stage 8 — Listen and Repeat + homework set-up (10 min)", [
         "Read the seven sentences in Script C aloud, one at a time. Students repeat exactly, chorally first, then "
         f"two or three individuals per sentence (6 min). Sentences get longer, so watch for dropped words and {REPEAT_WATCH}.",
-        f"Homework set-up (4 min): go through the email task on Worksheet 7. {HW_SETUP}",
+        f"Homework set-up (4 min): go through the email task on Worksheet 8. {HW_SETUP}",
     ]),
-    "<p><b>Homework.</b> Worksheet 7, Write an Email (about 120 words).</p>",
+    "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
 )
 
 # ── Answer Key ──
@@ -650,15 +922,16 @@ key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              widths=["5%", "7%", "13%", "75%"])
 answer_key = ws(
     header(TOPIC, "Answer Key", "Answer Key",
-           "Answers for Worksheets 2, 3, 5 and 6. Worksheets 1, 4 and 7 are open tasks with no fixed answers.",
+           "Answers for Worksheets 2, 3, 4, 6 and 7. Worksheets 1, 5 and 8 are open tasks with no fixed answers.",
            outline=True),
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
-    kcard("3B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("3C", "Listening — note frame (sample)", frame_key),
-    kcard("3D", "Listening — questions", key_3d),
-    kgrid(kcard("5A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("5C", "Build a Sentence", nlist(KEY_5C))),
-    kcard("5B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
-    kcard("6", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
+    READ_KEYCARD,
+    kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
+    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4D", "Listening — questions", key_3d),
+    kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
+    kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
+    kcard("7", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
           f'<p class="serif">{MODEL_POST}</p><div class="why">{MODEL_WHY}</div>'),
 )
 
@@ -687,7 +960,7 @@ scripts = ws(
     "paragraph break. In Script C, leave 5 seconds after each sentence, 7–8 seconds for sentences 6 and 7.</p>",
     '<p><b>Text-to-speech backup.</b> In Edge, select Script A and right-click → Read aloud selection, with a '
     '"Microsoft … Online (Natural)" US English voice at 0.95× speed. Test it on the classroom speakers first.</p>',
-    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 3, to match test conditions.</p>",
+    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 4, to match test conditions.</p>",
 )
 
 TEACHER = [overview, steps, answer_key, scripts]

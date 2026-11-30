@@ -1,4 +1,4 @@
-"""Extreme Jobs, Hobbies and Sports — Advanced (B2+/C1) TOEFL lesson.
+"""Extreme Jobs, Hobbies and Sports — Advanced (B2+/C1) TOEFL + IELTS reading lesson.
 Why do some people crave adventure and risk?
 
 Builds:
@@ -101,7 +101,7 @@ frame_rows = [["Who seeks sensation most", "", ""], ["Reason 1: the brain", "", 
 ex_row = [("Example:<br>Definition", "ex"), ("need for new, varied, intense experiences", "ex"),
           ("Zuckerman (US psych.), 1960s; high scorers → bored easily", "ex")]
 ws3 = ws(
-    sec(3, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note-taking"),
     part("A", "Before you listen. Why do you think some people enjoy danger? Write two ideas."),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
@@ -175,7 +175,7 @@ def mc(q, opts):
 
 
 ws3q = ws(
-    sec(3, "Academic lecture — questions", "Listening"),
+    sec(4, "Academic lecture — questions", "Listening"),
     part("D", "Use your notes only. Circle the best answer (a, b, c or d)."),
     nlist([mc(q, o) for q, o in QS], cls="two"),
 )
@@ -213,7 +213,7 @@ cards_html = "".join(
      "help early? Is it fair to local residents? How will we enforce it?</p>"
      "<p>At the end, choose ONE policy and explain your decision in 30 seconds.</p></div>")
 ws4 = ws(
-    sec(4, "Town council debate", "Speaking · Groups"),
+    sec(5, "Town council debate", "Speaking · Groups"),
     part("A", "60-second summary."),
     "<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: what "
     "sensation seeking is, two reasons some people seek risk, one of the three examples, and the "
@@ -221,7 +221,7 @@ ws4 = ws(
     part("B", "Role cards."),
     note("How the debate works", [
         "Read the situation below. Your teacher gives you ONE card.",
-        "<b>Advocates:</b> read your card and plan a 1-minute pitch (4 min). <b>Chair:</b> plan your questions.",
+        "<b>Advocates:</b> read your card and plan a 1-minute pitch (2 min). <b>Chair:</b> plan your questions.",
         "Each advocate pitches for 1 minute. Use your strengths and answer the criticism before anyone else says it.",
         "Open discussion: the Chair asks hard questions and advocates respond to each other.",
         "The Chair chooses ONE policy and explains the decision in 30 seconds.",
@@ -264,7 +264,7 @@ BUILD = [
     "that's / why / they / under pressure / stay calm",
 ]
 ws5 = ws(
-    sec(5, "Speculating about causes and motives", "Grammar"),
+    sec(6, "Speculating about causes and motives", "Grammar"),
     part("A", "Discovery. Underline the words that show how sure the speaker is, or that explain a cause or motive."),
     ex("Example: Boredom <b>could be</b> part of the reason."),
     nlist(DISCOVERY, cls="tight"),
@@ -290,12 +290,12 @@ ws5 = ws(
 
 # 6 — Academic Discussion post
 CHECKS_L = ["States a clear position early", "Adds a new idea, not a repeat of Sofia or Daniel",
-            "Supports it with a reason and a specific example", "Uses at least two structures from Worksheet 5 (underline them)"]
+            "Supports it with a reason and a specific example", "Uses at least two structures from Worksheet 6 (underline them)"]
 CHECKS_R = ["Uses at least one concession (although / while it's true that…)",
             "Uses at least two words from Worksheet 2", "100 words or more"]
 ws6 = ws(
-    sec(6, "Academic Discussion post", "Writing · 10 min"),
-    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 5 and one "
+    sec(7, "Academic Discussion post", "Writing · 10 min"),
+    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 6 and one "
     "concession.</p>",
     '<div class="bar"><b>Professor Okafor:</b> Many schools organize adventure trips, such as rock climbing, '
     "white-water rafting or long mountain hikes, to help teenagers build confidence and resilience. Other "
@@ -317,20 +317,288 @@ ws6 = ws(
 
 # 7 — Homework
 ws7 = ws(
-    sec(7, "Homework — Write an Email", "About 120 words"),
+    sec(8, "Homework — Write an Email", "About 120 words"),
     '<div class="bar">You signed up for the City Charity Marathon next month, but you injured your knee '
     "during training. Write an email to the race organizer, Ms. Carter. In your email:"
     '<ul style="margin:2pt 0 0;padding-left:14pt">'
     "<li>explain what happened</li>"
     "<li>ask to switch to the 10K race or move your entry to next year</li>"
     "<li>explain why the charity is important to you</li></ul></div>",
-    "<p>Use a polite, formal register, at least one structure from Worksheet 5 and two words from Worksheet 2.</p>",
+    "<p>Use a polite, formal register, at least one structure from Worksheet 6 and two words from Worksheet 2.</p>",
     '<p style="margin-top:6pt"><b>To:</b> <span class="inline-line">Ms. Carter, Race Organizer</span>'
     '&nbsp;&nbsp;&nbsp;&nbsp;<b>Subject:</b> <span class="inline-line" style="min-width:170pt">&nbsp;</span></p>',
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws3, ws3q, ws4, ws5, ws6, ws7]
+# ── Reading passage (Worksheet 3) ──
+def I(q, a, p, quote, why):
+    return {"q": q, "a": a, "p": p, "quote": quote, "why": why}
+
+
+READ_TITLE = "Danger by Design"
+READ_SUB = "How high-risk professions learn to stay alive"
+READ = [
+    ("A", "Commercial fishing regularly appears near the top of US government lists of the most dangerous jobs, "
+          "alongside logging and roofing. Yet the people who do such work rarely describe themselves as "
+          "thrill-seekers. For them, danger is not the point of the job but a condition of it, something to be "
+          "studied, measured and reduced. Over the past century, several high-risk fields have developed "
+          "surprisingly similar tools for doing exactly that, and many of those tools began with a disaster." " The lessons they have learned are now studied by researchers in fields as different as medicine and sport."),
+    ("B", "One of the best-known examples comes from aviation. In 1935, a new bomber being tested by Boeing crashed "
+          "shortly after takeoff, killing two of the crew." " The pilot was among the most experienced test pilots in the US Army. Investigators found no mechanical fault: the experienced "
+          "pilot had simply forgotten to release a locking mechanism on the controls. Newspapers called the aircraft "
+          "too complicated for one person to fly. Rather than abandon it, test pilots wrote a short list of steps to "
+          "be checked before takeoff, landing and taxiing. With the checklist, the plane flew well over a million "
+          "miles without a serious accident, and checklists are now standard in cockpits, operating rooms and on "
+          "oil platforms."),
+    ("C", "Mountain guides face a different problem: the danger often cannot be seen. In avalanche terrain, the snow "
+          "can look stable even when it is about to fail. In 2002, the researcher Ian McCammon studied more than 700 "
+          "avalanche accidents in the United States and found that many victims had the training to recognize the "
+          "warning signs. What led them astray, he argued, were mental shortcuts, such as following a familiar route "
+          "or feeling pressure to keep up with a group. He called these shortcuts heuristic traps, and avalanche "
+          "courses now teach people to notice them in themselves." " The traps are dangerous precisely because they feel like good judgment at the time."),
+    ("D", "A third tool is the habit of reporting near misses. In many industries, events in which nobody was hurt "
+          "used to go unrecorded, yet for every serious accident there are usually dozens of smaller warnings. Since "
+          "1976, American pilots have been able to report their own mistakes to a confidential system run by NASA, "
+          "and those who report quickly are generally protected from punishment. The idea is simple: an "
+          "organization learns more from people who admit errors than from people who hide them. Hospitals and "
+          "railways have since copied the approach." " Analysts read thousands of reports each year and publish warnings when they notice a pattern, such as "
+          "several crews misreading the same instrument."),
+    ("E", "Experts warn, however, that experience can make people careless. The sociologist Diane Vaughan, who "
+          "studied the 1986 Challenger space shuttle disaster, described a process she called the normalization of "
+          "deviance. Engineers had seen damage to a key seal on earlier flights, but because nothing terrible had "
+          "happened, the damage gradually came to seem acceptable. Each success made the next risk look smaller. "
+          "The same pattern, safety specialists say, can be seen in climbers who skip checks on easy routes and in "
+          "drivers who speed every day without consequences." " Vaughan stressed that the engineers were not breaking rules; the drift happened slowly, through a "
+          "series of decisions that each seemed reasonable at the time."),
+    ("F", "None of these tools removes danger entirely, and they are not meant to. A firefighter still enters burning "
+          "buildings; a fishing crew still sails into storms. What the tools change is the kind of risk people "
+          "take. Instead of relying on courage or luck, professionals in these fields rely on routines that make "
+          "mistakes visible before they become fatal. The aim, as safety courses often put it, is not to be "
+          "fearless but to be predictable." " Many professionals describe this as a relief: once the routine is in place, they can concentrate on "
+          "the task itself rather than worrying about what they might have forgotten."),
+]
+RTASKS = [
+    {"type": "tfng",
+     "ex": ("Commercial fishing is considered one of the most dangerous jobs in the United States.", "TRUE"),
+     "items": [
+         I("The 1935 bomber crash was caused by a mechanical problem with the aircraft.", "FALSE", "B",
+           "Investigators found no mechanical fault",
+           "The passage says the opposite: the cause was human error, a locking mechanism left on."),
+         I("After the checklist was introduced, the bomber was produced in large numbers for the military.",
+           "NOT GIVEN", "B", "With the checklist, the plane flew well over a million miles",
+           "We learn the plane flew safely, but nothing about how many were built."),
+         I("According to McCammon, many avalanche victims lacked the training to recognize danger.", "FALSE",
+           "C", "many victims had the training to recognize the warning signs",
+           "The passage says they <i>had</i> the training; shortcuts, not ignorance, misled them."),
+         I("Pilots who quickly report their own mistakes to NASA's system are usually protected from punishment.",
+           "TRUE", "D", "those who report quickly are generally protected from punishment",
+           "A direct paraphrase (<i>generally</i> = <i>usually</i>)."),
+         I("The normalization of deviance is now taught in most engineering degree programs.", "NOT GIVEN", "E",
+           "described a process she called the normalization of deviance",
+           "The idea is explained, but the passage says nothing about university courses. (Avalanche courses in C "
+           "teach heuristic traps, a different idea.)"),
+     ]},
+    {"type": "matchinfo",
+     "ex": ("a contrast between dangerous work and thrill-seeking", "A"),
+     "items": [
+         I("a description of a system that lets people admit errors privately", "D", "D",
+           "report their own mistakes to a confidential system",
+           "<i>Confidential</i> = privately. B also mentions errors, but no reporting system."),
+         I("a claim that repeated success can increase risk", "E", "E", "Each success made the next risk look smaller",
+           "F talks about routines, not success making people careless."),
+         I("a reference to danger that is hidden from view", "C", "C", "the danger often cannot be seen",
+           "A and F mention danger, but never danger that is invisible."),
+         I("the reason a new aircraft was not given up", "B", "B",
+           "Rather than abandon it, test pilots wrote a short list of steps",
+           "Only B discusses the bomber; D is about pilots' reports, not one aircraft."),
+     ]},
+    {"type": "short",
+     "ex": ("In which year did the Boeing test bomber crash?", "1935"),
+     "items": [
+         I("What had the pilot forgotten to release?", "a locking mechanism", "B",
+           "forgotten to release a locking mechanism on the controls",
+           "<i>The controls</i> is where it was, not what he forgot. Accept <i>locking mechanism</i>."),
+         I("How many avalanche accidents did McCammon study?", "more than 700", "C",
+           "studied more than 700 avalanche accidents",
+           "<i>700</i> alone is incomplete: the passage says <i>more than</i>."),
+         I("What did McCammon call the mental shortcuts that misled people?", "heuristic traps", "C",
+           "He called these shortcuts heuristic traps",
+           "<i>Mental shortcuts</i> is the description; the question asks for his name for them."),
+         I("Which space shuttle disaster did Vaughan study?", "Challenger", "E",
+           "studied the 1986 Challenger space shuttle disaster",
+           "Accept <i>the Challenger</i> or <i>1986 Challenger</i>; <i>1986</i> alone does not name it."),
+     ]},
+]
+
+# ── Academic Reading (IELTS Academic task types) ──────────────────────────────
+RTYPE_NAMES = {
+    "tfng": "True / False / Not Given", "headings": "Matching headings",
+    "matchinfo": "Matching information", "features": "Matching features",
+    "sentcomp": "Sentence completion", "summary": "Summary completion",
+    "mc": "Multiple choice", "short": "Short-answer questions",
+    "table": "Table completion", "flow": "Flow-chart completion",
+}
+ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
+BLANK = '<span class="inline-line" style="min-width:{}pt">&nbsp;</span>'
+
+
+def _gap(n, w=70):
+    return f"<b>{n}</b> " + BLANK.format(w)
+
+
+def _exgap(a):
+    return f'<span class="serif" style="font-style:italic;color:#8a8a8a">(0) <b>{a}</b></span>'
+
+
+def _fill(text, start, ex_ans=None, w=70):
+    """Replace {0} with the example answer and {1}, {2}… with numbered gaps (local index → question number)."""
+    if ex_ans is not None:
+        text = text.replace("{0}", _exgap(ex_ans))
+    for k in range(1, 21):  # each table cell / flow step holds only some of the gaps
+        text = text.replace("{%d}" % k, _gap(start + k - 1, w))
+    return text
+
+
+def _rows(items, start, ans_w=60):
+    """Numbered statements, each followed by an answer blank."""
+    return nlist([f'{it["q"]} &nbsp;' + BLANK.format(ans_w) for it in items], start=start, cls="tight")
+
+
+TFNG_NOTE = ('<div class="note" style="padding:4pt 9pt"><b>TRUE</b> if the statement agrees with the information'
+             ' &nbsp;·&nbsp; <b>FALSE</b> if the statement contradicts the information &nbsp;·&nbsp; '
+             '<b>NOT GIVEN</b> if there is no information on this</div>')
+
+
+def rtask_html(t, start, letter):
+    n = len(t["items"])
+    end = start + n - 1
+    q = f"Questions {start}–{end}"
+    ty, items = t["type"], t["items"]
+    if ty == "tfng":
+        return (part(letter, f"{q}. Do the following statements agree with the information given in the passage? "
+                             "Write TRUE, FALSE or NOT GIVEN.")
+                + TFNG_NOTE + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start))
+    if ty == "headings":
+        exl, exi = t["ex"]
+        heads = "".join(
+            f'<div><b style="display:inline-block;width:20pt;color:#8a8a8a">{ROMAN[i]}</b>'
+            + (f"<s>{h}</s>" if i == exi else h) + "</div>" for i, h in enumerate(t["list"]))
+        paras = ", ".join(it["q"] for it in items)
+        return (part(letter, f"{q}. The passage has paragraphs {READ[0][0]}–{READ[-1][0]}. Choose the correct heading "
+                             f"for paragraphs {items[0]['q']}–{items[-1]['q']} from the list below. Write the correct "
+                             f"number, i–{ROMAN[len(t['list']) - 1]}. You will not use every heading.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of headings</div>{heads}</div>'
+                + ex(f"Example: Paragraph {exl} → <b>{ROMAN[exi]}</b>")
+                + nlist([f"Paragraph {it['q']} &nbsp;" + BLANK.format(50) for it in items], start=start, cls="tight"))
+    if ty == "matchinfo":
+        return (part(letter, f"{q}. Which paragraph contains the following information? Write the correct letter, "
+                             f"{READ[0][0]}–{READ[-1][0]}. You may use any letter more than once.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "features":
+        ppl = "".join(f'<div><b style="display:inline-block;width:14pt">{l}</b>{p}</div>' for l, p in t["people"])
+        last = t["people"][-1][0]
+        return (part(letter, f"{q}. Look at the following statements and the list of people below. Match each "
+                             f"statement with the correct person, A–{last}. You may use any letter more than once.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of people</div>{ppl}</div>'
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "sentcomp":
+        return (part(letter, f"{q}. Complete the sentences below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0].replace('___', '<b>' + t['ex'][1] + '</b>')}")
+                + nlist([it["q"].replace("___", BLANK.format(80)) for it in items], start=start, cls="tight"))
+    if ty == "summary":
+        box = [f"{l}\u00a0{w}" for l, w in t["box"]]
+        exl = t["ex"]
+        struck = {f"{l}\u00a0{w}" for l, w in t["box"] if l == exl}
+        return (part(letter, f"{q}. Complete the summary using the list of words, A–{t['box'][-1][0]}, below. Write "
+                             "the correct letter. You will not use every word.")
+                + wordbox(box, struck=struck)
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 3pt">{t["title"]}</div>'
+                + f'<p style="text-align:justify;line-height:2.1">{_fill(t["text"], start, exl, 34)}</p>')
+    if ty == "mc":
+        def mcq(qq, opts):
+            return ('<div style="display:inline-block;width:100%">' + qq + '<div class="opts">'
+                    + "<br>".join(f"{l} &nbsp;{o}" for l, o in zip("ABCD", opts)) + "</div></div>")
+        eq, eo, ea = t["ex"]
+        return (part(letter, f"{q}. Choose the correct letter, A, B, C or D.")
+                + ex(f"Example: 0. {eq} → <b>{ea}</b> ({eo['ABCD'.index(ea)]})")
+                + nlist([mcq(it["q"], it["opts"]) for it in items], start=start, cls="two"))
+    if ty == "short":
+        return (part(letter, f"{q}. Answer the questions below. Choose NO MORE THAN {t.get('limit', 'THREE WORDS AND/OR A NUMBER')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>")
+                + nlist([f'{it["q"]}<br>' + BLANK.format(150) for it in items], start=start, cls="tight"))
+    if ty == "table":
+        rows = [[(_fill(c, start, t["ex"]) if j else c) for j, c in enumerate(r)] for r in t["rows"]]
+        return (part(letter, f"{q}. Complete the table below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} from "
+                             "the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 0">{t["title"]}</div>'
+                + tbl(t["head"], rows, widths=t.get("widths")))
+    if ty == "flow":
+        boxes = '<div style="text-align:center;color:#8a8a8a;line-height:1">↓</div>'.join(
+            f'<div style="border:0.7pt solid #9a9a9a;border-radius:4pt;padding:4pt 8pt;margin:0 50pt">'
+            f'{_fill(s, start, t["ex"])}</div>' for s in t["steps"])
+        return (part(letter, f"{q}. Complete the flow-chart below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 4pt">{t["title"]}</div>' + boxes)
+    raise ValueError(ty)
+
+
+_rs = []
+_n = 1
+for _i, _t in enumerate(RTASKS):
+    _rs.append(rtask_html(_t, _n, "ABC"[_i]))
+    _t["start"] = _n
+    _n += len(_t["items"])
+assert _n == 14, f"reading must have 13 questions, has {_n - 1}"
+
+ws_read = ws(
+    sec(3, "Academic reading", "Reading · 20 min"),
+    "<p>You should spend about <b>20 minutes</b> on <b>Questions 1–13</b>, which are based on the passage below. "
+    "The questions are on the next page.</p>",
+    f'<div class="serif" style="font-weight:bold;font-size:12pt;text-align:center;margin:8pt 0 1pt">{READ_TITLE}</div>',
+    f'<div class="muted" style="text-align:center;font-style:italic;margin-bottom:6pt">{READ_SUB}</div>',
+    "".join(f'<div style="display:flex;margin:0 0 5pt"><b style="flex:0 0 14pt;font-size:9pt">{l}</b>'
+            f'<div style="flex:1;text-align:justify">{p}</div></div>' for l, p in READ),
+)
+ws_readq = ws(sec(3, "Academic reading — questions", "Reading"), *_rs)
+ws_readq = ws_readq.replace('<span class="n">', '<span class="n" style="flex:0 0 19pt">')
+
+READ_TYPES = ", ".join(RTYPE_NAMES[t["type"]] for t in RTASKS)
+
+
+def _key_table():
+    cg = "".join(f'<col style="width:{w}">' for w in ["4%", "13%", "41%", "42%"])
+    th = "".join(f"<th>{h}</th>" for h in ["#", "Ans.", "Evidence (paragraph: text)", "Why other answers are wrong"])
+    trs = []
+    for t in RTASKS:
+        trs.append(f'<tr><td colspan="4" style="background:#f6f6f6"><b>Questions {t["start"]}–'
+                   f'{t["start"] + len(t["items"]) - 1} · {RTYPE_NAMES[t["type"]]}</b></td></tr>')
+        for k, it in enumerate(t["items"]):
+            trs.append(f'<tr style="page-break-inside:avoid"><td class="n">{t["start"] + k}</td><td><b>{it["a"]}</b></td>'
+                       f'<td><b>{it["p"]}</b>: “{it["quote"]}”</td><td>{it["why"]}</td></tr>')
+    return (f'<table class="t compact"><colgroup>{cg}</colgroup><thead><tr>{th}</tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table>')
+
+
+key_read = _key_table()
+# the reading key is long: let it run on to the next page instead of leaving a gap
+READ_KEYCARD = kcard("3", "Reading — answers and evidence", key_read).replace(
+    '<div class="kcard ', '<div style="page-break-inside:auto" class="kcard ', 1)
+
+READ_STAGE = [
+    "Lead-in and gist (2 min): students cover the questions page, read the title and the first sentence of each "
+    "paragraph, and tell a partner in one sentence what the passage is about.",
+    f"Timed task (20 min): exam conditions, no dictionaries. Questions 1–13 use three IELTS Academic task types: "
+    f"{READ_TYPES}. Before the timer starts, remind students that <b>FALSE</b> means the passage says the "
+    "opposite, while <b>NOT GIVEN</b> means it says nothing either way; and that completion answers must be "
+    "copied from the passage, spelled correctly and within the word limit. Each task has an example (0).",
+    "Check (3 min): read out the answers. Students mark their own work, then go through only the items most "
+    "of the class missed, using the evidence and the explanations in the key.",
+]
+
+
+STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -340,13 +608,14 @@ overview = ws(
     sec("i", "Lesson overview", "2h15"),
     tbl(["Item", "Detail"], [
         ["Level", "B2+ / C1"],
-        ["Total time", "75 min + 15 min break + 60 min"],
+        ["Total time", "85 min + 15 min break + 50 min"],
         ["Topic", "Extreme jobs, hobbies and sports: why do some people crave adventure and risk?"],
-        ["Skills", "Speaking, vocabulary, listening, grammar, writing"],
+        ["Skills", "Speaking, vocabulary, reading, listening, grammar, writing"],
         ["Grammar focus", "Speculating about causes and motives: modals of deduction (present and past) and "
                           "cause language (<i>stem from, be driven by, which explains why</i>)"],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
     ], widths=["24%", "76%"]),
     "<p><b>Aims.</b> By the end of the lesson, students can take structured notes on a 4-minute psychology "
     "lecture, summarize it in 60 seconds, use 10 topic words with correct collocations, speculate about "
@@ -354,36 +623,36 @@ overview = ws(
     "post in 10 minutes.</p>",
     "<p><b>Materials.</b> One student pack per student, the lecture audio (see Audio) or Script A to read "
     "aloud, a timer, and phones for optional self-recording.</p>",
-    "<p><b>Prep (10 min).</b> Print one student pack per student, cut up the debate role cards (Worksheet 4), "
+    "<p><b>Prep (10 min).</b> Print one student pack per student, cut up the debate role cards (Worksheet 5), "
     "and test the audio on the classroom speakers.</p>",
-    sec("ii", "Teacher plan", "7 stages"),
-    "<p>Seven stages: four before the break (75 min) and three after (60 min). Every stage reuses the lecture "
-    "content, so vocabulary and ideas recycle across all skills.</p>",
+    sec("ii", "Teacher plan", "8 stages"),
+    "<p>Eight stages: five before the break (85 min) and three after (50 min). The reading and the lecture "
+    "share the topic, so vocabulary and ideas recycle across all skills.</p>",
     tbl(["#", "Stage", "Time", "Skill", "Interaction", "Material"], [
-        ["1", "Interview warm-up", "10 min", "Speaking", "Pairs", "Worksheet 1"],
+        ["1", "Interview warm-up", "5 min", "Speaking", "Pairs", "Worksheet 1"],
         ["2", "Topic vocabulary", "15 min", "Vocabulary, reading", "Individual, then pairs", "Worksheet 2"],
-        ["3", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 3, audio"],
-        ["4", "Summary + town council debate", "25 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 4"],
+        ["3", "Academic reading", "25 min", "Reading (IELTS)", "Individual, then whole class", "Worksheet 3"],
+        ["4", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 4, audio"],
+        ["5", "Summary + town council debate", "15 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 5"],
         ["—", "Break", "15 min", "—", "—", "—"],
-        ["5", "Speculating about causes and motives", "20 min", "Grammar", "Pairs", "Worksheet 5"],
-        ["6", "Academic Discussion post", "30 min", "Writing", "Individual, pairs, whole class", "Worksheet 6"],
-        ["7", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
-         "Script C, Worksheet 7"],
+        ["6", "Speculating about causes and motives", "20 min", "Grammar", "Pairs", "Worksheet 6"],
+        ["7", "Academic Discussion post", "20 min", "Writing", "Individual, pairs, whole class", "Worksheet 7"],
+        ["8", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
+         "Script C, Worksheet 8"],
     ], widths=["5%", "27%", "10%", "17%", "23%", "18%"]),
     first=True,
 )
 
 steps = ws(
-    '<div class="block">Block 1 (75 min)</div>',
-    stage("Stage 1 — Interview warm-up (10 min)", [
+    '<div class="block">Block 1 (85 min)</div>',
+    stage("Stage 1 — Interview warm-up (5 min)", [
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
-        'A asks B questions 1–5 on Worksheet 1, then they swap. Keep time and call "switch" every 45 seconds. '
-        "With a short class, use questions 1, 2 and 5 only.",
+        'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
+        'call "switch" every 45 seconds.',
         "After each answer, the speaker jots down a few key words in the space; the listener notes one strong "
         "phrase and one moment of hesitation.",
-        "Feedback (2 min): ask two or three students for the strongest phrase they heard. Board useful language "
-        "for later.",
+        "Feedback (1 min): ask two students for the strongest phrase they heard. Board useful language for later.",
     ]),
     stage("Stage 2 — Topic vocabulary (15 min)", [
         "Students match the 10 words to their definitions alone (5 min). Item 0 (<i>thrill</i> — k) is the example.",
@@ -394,7 +663,8 @@ steps = ws(
         "Quick check (2 min). Point out the clues that decide each gap: <i>A typical ___ will jump</i> needs a "
         "noun (daredevil); <i>most of these people are not ___</i> needs an adjective (reckless).",
     ]),
-    stage("Stage 3 — Academic lecture (25 min)", [
+    stage("Stage 3 — Academic reading (25 min)", READ_STAGE),
+    stage("Stage 4 — Academic lecture (25 min)", [
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): play the audio once. Students write the main idea in one sentence (Part B).",
         'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
@@ -404,20 +674,20 @@ steps = ws(
         "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
-    stage("Stage 4 — Summary + town council debate (25 min)", [
-        "60-second summary (8 min): 1 minute to plan from notes, then students summarize the lecture to a "
-        "partner, timed, and swap. If phones are allowed, they record themselves.",
-        'Debate set-up (3 min): groups of up to six. Read the five "How the debate works" steps and the example '
+    stage("Stage 5 — Summary + town council debate (15 min)", [
+        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "partner, timed, and swap.",
+        'Debate set-up (2 min): groups of up to six. Read the five "How the debate works" steps and the example '
         "pitch opening aloud. Hand out the role cards: five advocates (Rescue team chief, Tourism board, Extreme "
         "athlete, Insurance company, Local taxpayer) and one Council Chair. With smaller groups, leave out the "
         "Insurance company first, then the Tourism board.",
-        "Prep (4 min): advocates read their card and prepare a 1-minute pitch. The Chair prepares questions.",
-        "Debate (8 min): each advocate pitches (1 min), then open discussion. The Chair must pick one policy and "
+        "Prep (2 min): advocates read their card and prepare a 1-minute pitch. The Chair prepares questions.",
+        "Debate (7 min): each advocate pitches (1 min), then open discussion. The Chair must pick one policy and "
         "justify the decision in 30 seconds.",
-        "Feedback (2 min): each Chair announces the decision and the deciding reason.",
+        "Feedback (1 min): each Chair announces the decision and the deciding reason.",
     ]),
-    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (60 min)</div>',
-    stage("Stage 5 — Speculating about causes and motives (20 min)", [
+    '<div class="block" style="margin-top:10pt;page-break-after:avoid">Break (15 min) · Block 2 (50 min)</div>',
+    stage("Stage 6 — Speculating about causes and motives (20 min)", [
         "Discovery (5 min): students underline the deduction and cause language in the six lecture extracts "
         "in Part A.",
         "Concept check (3 min): draw a line from 0% to 100% on the board and place <i>can't have known</i>, "
@@ -430,24 +700,24 @@ steps = ws(
         "students reorder the five scrambled sentences in Part C, a direct copy of the TOEFL task format. "
         "Fastest pair writes answers on the board.",
     ]),
-    stage("Stage 6 — Academic Discussion post (30 min)", [
-        "Task intro (3 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
+    stage("Stage 7 — Academic Discussion post (20 min)", [
+        "Task intro (2 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
         "repeat of Sofia's or Daniel's post.",
-        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 5 structures and one "
+        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 6 structures and one "
         "concession.",
-        "Peer review (7 min): swap papers. Partners use the checklist and underline every Worksheet 5 structure "
+        "Peer review (4 min): swap papers. Partners use the checklist and underline every Worksheet 6 structure "
         "they find.",
-        "Class upgrade (10 min): copy two or three anonymous sentences onto the board and improve them together. "
-        "Then show the model answer from the key.",
+        "Class upgrade (4 min): copy two anonymous sentences onto the board and improve them together. Then show "
+        "the model answer from the key.",
     ]),
-    stage("Stage 7 — Listen and Repeat + homework set-up (10 min)", [
+    stage("Stage 8 — Listen and Repeat + homework set-up (10 min)", [
         "Read the seven sentences in Script C aloud, one at a time (or play them). Students repeat exactly, "
         "chorally first, then two or three individuals per sentence (6 min). Sentences get longer, so watch for "
         "dropped words and the weak form of <i>have</i> in <i>must have</i> /ˈmʌstəv/.",
-        "Homework set-up (4 min): go through the email task on Worksheet 7. Elicit polite request language "
+        "Homework set-up (4 min): go through the email task on Worksheet 8. Elicit polite request language "
         "(<i>I was wondering if it would be possible to…</i>) and one reason a charity might matter to someone.",
     ]),
-    "<p><b>Homework.</b> Worksheet 7, Write an Email (about 120 words).</p>",
+    "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
 )
 
 # ── Answer Key ──
@@ -525,24 +795,25 @@ model_post = (
     "would not make students safer; it would simply mean that only wealthier teenagers get the chance to "
     "overcome their fears and discover what they are capable of.</p>"
     '<div class="why">Why it scores well: a new idea (fair access) instead of simply choosing Sofia or Daniel; '
-    "four Worksheet 5 structures (<i>may be, probably comes from, stem from, would</i>); one concession "
+    "four Worksheet 6 structures (<i>may be, probably comes from, stem from, would</i>); one concession "
     "(<i>…and that risk is real. However,</i>); three lesson terms (<i>push their limits, calculated risk, "
     "overcome</i>).</div>"
 )
 answer_key = ws(
     header(TOPIC, "Answer Key", "Answer Key",
-           "Answers for Worksheets 2, 3, 5 and 6. Worksheets 1, 4 and 7 are open tasks with no fixed answers.",
+           "Answers for Worksheets 2, 3, 4, 6 and 7. Worksheets 1, 5 and 8 are open tasks with no fixed answers.",
            outline=True),
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
-    kcard("3B", "Listening — main idea (sample)",
+    READ_KEYCARD,
+    kcard("4B", "Listening — main idea (sample)",
           "<p style='margin:0'>Some people crave risk because of sensation seeking, which may be linked to the "
           "brain, to how they perceive danger and to the experience of flow; but motives differ, and most "
           "risk-takers plan carefully.</p>"),
-    kcard("3C", "Listening — note frame (sample)", frame_key),
-    kcard("3D", "Listening — questions", key_3d),
-    kgrid(kcard("5A", "Speculating — discovery", key_5a), kcard("5C", "Build a Sentence", key_5c)),
-    kcard("5B", "Speculating — sample answers (accept any accurate structure)", key_5b),
-    kcard("6", "Model Academic Discussion post (about 135 words)", model_post),
+    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4D", "Listening — questions", key_3d),
+    kgrid(kcard("6A", "Speculating — discovery", key_5a), kcard("6C", "Build a Sentence", key_5c)),
+    kcard("6B", "Speculating — sample answers (accept any accurate structure)", key_5b),
+    kcard("7", "Model Academic Discussion post (about 135 words)", model_post),
 )
 
 # ── Scripts ──
@@ -628,7 +899,7 @@ scripts = ws(
     "1.05× for a challenge. Repeat gap 5 seconds; use 7–8 seconds for sentences 6 and 7.</p>",
     '<p><b>Best voices.</b> In Edge, pick a "Microsoft … Online (Natural)" US English voice. In Chrome, pick '
     '"Google US English". Test the voice on the classroom speakers before the lesson.</p>',
-    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 3, to match test conditions. "
+    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 4, to match test conditions. "
     "Backup: in Edge, select Script A and right-click → Read aloud selection, or read it live.</p>",
 )
 

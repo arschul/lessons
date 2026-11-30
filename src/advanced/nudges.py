@@ -1,4 +1,4 @@
-"""Nudges and Behavioral Economics — how can small changes in design change what we choose? — Advanced (B2+/C1) TOEFL lesson.
+"""Nudges and Behavioral Economics — how can small changes in design change what we choose? — Advanced (B2+/C1) TOEFL + IELTS reading lesson.
 
 Builds:
   advanced/Nudges_Behavioral_Economics_Student_Pack.pdf
@@ -167,7 +167,7 @@ SUMMARY_COVER = ("what a nudge is, why nudges work, one example of a default, on
 HOW_TITLE = "How the design challenge works"
 HOW_STEPS = [
     "Read the situation below. Your teacher gives you ONE card.",
-    "<b>Designers:</b> read your card and plan a 1-minute pitch (4 min). <b>Principal:</b> plan your questions.",
+    "<b>Designers:</b> read your card and plan a 1-minute pitch (2 min). <b>Principal:</b> plan your questions.",
     "Each designer pitches for 1 minute. Use your strengths and answer the criticism before anyone else says it.",
     "Open discussion: the Principal asks hard questions and designers respond to each other.",
     "The Principal chooses ONE nudge to test and explains the decision in 30 seconds.",
@@ -201,14 +201,14 @@ CHAIR = ("Chair", "School Principal",
 USEFUL = ("If we tried…, students would… / The main advantage is… / That would only work if… / I see what you mean, "
           "but… / What if…?")
 STAGE4 = [
-    'Challenge set-up (3 min): groups of up to six. Read the five "How the design challenge works" steps and the '
+    'Challenge set-up (2 min): groups of up to six. Read the five "How the design challenge works" steps and the '
     "example opening aloud. Hand out the role cards: five designers (Placement, Default side dish, Social norm "
     "posters, Smaller plates, Traffic-light labels) and one School Principal. With smaller groups, leave out Smaller "
     "plates first, then Traffic-light labels.",
-    "Prep (4 min): designers read their card and prepare a 1-minute pitch. The Principal prepares questions.",
-    "Challenge (8 min): each designer pitches (1 min), then open discussion. The Principal must choose one nudge and "
+    "Prep (2 min): designers read their card and prepare a 1-minute pitch. The Principal prepares questions.",
+    "Challenge (7 min): each designer pitches (1 min), then open discussion. The Principal must choose one nudge and "
     "justify the choice in 30 seconds.",
-    "Feedback (2 min): each Principal announces the choice and the deciding reason.",
+    "Feedback (1 min): each Principal announces the choice and the deciding reason.",
 ]
 
 GRAM_TITLE = "Second, third and mixed conditionals"
@@ -387,6 +387,285 @@ REPEAT = [
     "Nudges are cheap and respect freedom of choice, but they're not a solution to everything.",
 ]
 
+# ── Reading passage (Worksheet 3) ──
+def I(q, a, p, quote, why, opts=None):
+    d = {"q": q, "a": a, "p": p, "quote": quote, "why": why}
+    if opts:
+        d["opts"] = opts
+    return d
+
+
+READ_TITLE = "Beyond the Nudge"
+READ_SUB = "Critics and allies of behavioral policy"
+READ = [
+    ("A", "When the economist Richard Thaler and the legal scholar Cass Sunstein published <i>Nudge</i> in 2008, they "
+          "offered governments an attractive idea. Instead of banning choices or changing prices, policymakers could "
+          "change the way choices are presented, gently steering people toward decisions that would make their lives "
+          "better." " The authors called this philosophy libertarian paternalism: people remain free to choose, but the "
+          "options are arranged to help them. Within a few years, governments in Britain, the United States, Australia and elsewhere had set up "
+          "special teams to apply these ideas, and Thaler later received the Nobel Prize in economics, in 2017, "
+          "partly for this work. The book sold widely and introduced terms that are now common in policy debates."),
+    ("B", "Sunstein had the chance to test the approach from inside government. Between 2009 and 2012 he led the White "
+          "House office responsible for reviewing federal regulations, where he encouraged agencies to simplify "
+          "forms, set helpful default options and present information more clearly. Supporters praised the low cost "
+          "of such changes; a confusing form, they argued, can be as much of a barrier as a high fee. Critics, "
+          "however, questioned whether officials should decide which choices are good for citizens." " Sunstein replied that some arrangement of choices is unavoidable, so it is better to design it "
+          "carefully than to leave it to chance."),
+    ("C", "Thaler, for his part, began to draw attention to the opposite of a nudge. He used the word sludge for "
+          "designs that make beneficial actions harder, such as long application forms for government support, or "
+          "subscriptions that are easy to start but difficult to cancel. In his view, removing sludge is often just "
+          "as important as adding nudges, and it may be less controversial, since few people defend unnecessary "
+          "paperwork. Some governments have since begun to measure how long their own forms take to complete." " Thaler has suggested that organizations review their processes regularly to find and remove such "
+          "obstacles."),
+    ("D", "Not all behavioral scientists agree that nudging is the best approach. The German psychologist Gerd "
+          "Gigerenzer has argued that nudges treat people as if they cannot learn. He prefers to help people "
+          "understand risks and statistics for themselves, so that they can make good decisions without being "
+          "steered. His colleague Ralph Hertwig has called this alternative approach boosting. A nudge, in Hertwig's "
+          "description, changes the environment; a boost changes the person's skills, and its effects should last "
+          "even when the environment changes again. Teaching people to read food labels, for example, would count "
+          "as a boost." " Gigerenzer has spent years studying how doctors and patients misunderstand medical statistics, which "
+          "convinced him that such skills can be taught."),
+    ("E", "A further debate concerns how large the effects of nudges really are. In 2022, a review that combined the "
+          "results of more than 200 studies reported that nudges had a moderate effect on behavior. Other "
+          "researchers soon pointed out that studies with disappointing results are less likely to be published. "
+          "When they adjusted for this problem, the average effect became much smaller, and in some areas it almost "
+          "disappeared. The exchange was widely discussed and led to calls for larger, more transparent studies." " Supporters of nudging accepted some of the criticism but noted that certain nudges, such as "
+          "defaults, still showed strong effects."),
+    ("F", "None of this means that nudges are useless. Default options for pension savings, for example, have "
+          "produced large and lasting effects in many countries. But the debate has made the field more modest. "
+          "Many researchers now see nudges as one tool among several, to be tested carefully, combined with "
+          "education and, where necessary, with traditional rules and incentives. The question is no longer whether "
+          "nudges work, but when, for whom and at what cost." " Answering those questions will require patient research rather than bold promises."),
+]
+RTASKS = [
+    {"type": "tfng",
+     "ex": ("<i>Nudge</i> was written by an economist and a legal scholar.", "TRUE"),
+     "items": [
+         I("Governments in several countries created teams to apply nudge ideas.", "TRUE", "A",
+           "had set up special teams to apply these ideas",
+           "Britain, the US, Australia and others = several countries."),
+         I("Thaler received the Nobel Prize in the same year <i>Nudge</i> was published.", "FALSE", "A",
+           "received the Nobel Prize in economics, in 2017",
+           "The book came out in 2008 and the prize in 2017."),
+         I("Thaler believes sludge is mostly created deliberately by companies.", "NOT GIVEN", "C",
+           "He used the word sludge for designs that make beneficial actions harder",
+           "Thaler defines sludge and gives examples, but says nothing about whether it is deliberate."),
+         I("According to Hertwig, the effects of a boost should continue after the environment changes.", "TRUE", "D",
+           "its effects should last even when the environment changes again", "A direct paraphrase."),
+         I("The 2022 review combined the results of fewer than 100 studies.", "FALSE", "E",
+           "combined the results of more than 200 studies", "More than 200, not fewer than 100."),
+     ]},
+    {"type": "features",
+     "people": [("A", "Richard Thaler"), ("B", "Cass Sunstein"), ("C", "Gerd Gigerenzer"), ("D", "Ralph Hertwig")],
+     "ex": ("received a major international prize partly for work on nudges", "A"),
+     "items": [
+         I("encouraged simpler government forms while working inside the US government", "B", "B",
+           "he encouraged agencies to simplify forms",
+           "Thaler (A) criticizes long forms as sludge, but only Sunstein worked inside government."),
+         I("criticized nudges for treating people as unable to learn", "C", "D",
+           "nudges treat people as if they cannot learn",
+           "Hertwig (D) named the alternative; the criticism itself is Gigerenzer's."),
+         I("introduced a term for designs that make good choices more difficult", "A", "C",
+           "He used the word sludge for designs that make beneficial actions harder",
+           "Hertwig (D) also introduced a term, <i>boosting</i>, but it means teaching skills."),
+         I("distinguished between changing the environment and changing people's skills", "D", "D",
+           "A nudge, in Hertwig's description, changes the environment; a boost changes the person's skills",
+           "Gigerenzer (C) prefers teaching, but the passage gives this distinction to Hertwig."),
+     ]},
+    {"type": "mc",
+     "ex": ("When was <i>Nudge</i> first published?", ["2002", "2008", "2012", "2017"], "B"),
+     "items": [
+         I("According to paragraph B, supporters of Sunstein's changes argued that", "C", "B",
+           "a confusing form, they argued, can be as much of a barrier as a high fee",
+           "A and B are not argued. D is the critics' concern, not the supporters'.",
+           ["fees should be raised to change behavior.", "regulations should be removed completely.",
+            "a confusing form can stop people as much as a high cost.", "officials should not decide what is good for citizens."]),
+         I("Why may removing sludge be less controversial than adding nudges?", "B", "C",
+           "since few people defend unnecessary paperwork",
+           "A, C and D are not mentioned. Measuring forms (end of C) is a result, not the reason.",
+           ["It costs governments nothing.", "Few people defend unnecessary paperwork.",
+            "It was approved by Congress.", "It increases government income."]),
+         I("What happened when researchers adjusted the 2022 review for unpublished studies?", "D", "E",
+           "the average effect became much smaller",
+           "A is the opposite. B and C are not mentioned; there were calls for new studies, not a withdrawal.",
+           ["The average effect became larger.", "The number of studies doubled.", "The review was withdrawn.",
+            "The average effect became much smaller."]),
+         I("What is the writer's overall view in paragraph F?", "A", "F",
+           "Many researchers now see nudges as one tool among several",
+           "B is contradicted by the first sentence. C and D go further than the passage.",
+           ["Nudges are one useful tool among several.", "Nudges should be abandoned.",
+            "Nudges always work better than rules.", "Education has no effect on behavior."]),
+     ]},
+]
+
+# ── Academic Reading (IELTS Academic task types) ──────────────────────────────
+RTYPE_NAMES = {
+    "tfng": "True / False / Not Given", "headings": "Matching headings",
+    "matchinfo": "Matching information", "features": "Matching features",
+    "sentcomp": "Sentence completion", "summary": "Summary completion",
+    "mc": "Multiple choice", "short": "Short-answer questions",
+    "table": "Table completion", "flow": "Flow-chart completion",
+}
+ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
+BLANK = '<span class="inline-line" style="min-width:{}pt">&nbsp;</span>'
+
+
+def _gap(n, w=70):
+    return f"<b>{n}</b> " + BLANK.format(w)
+
+
+def _exgap(a):
+    return f'<span class="serif" style="font-style:italic;color:#8a8a8a">(0) <b>{a}</b></span>'
+
+
+def _fill(text, start, ex_ans=None, w=70):
+    """Replace {0} with the example answer and {1}, {2}… with numbered gaps (local index → question number)."""
+    if ex_ans is not None:
+        text = text.replace("{0}", _exgap(ex_ans))
+    for k in range(1, 21):  # each table cell / flow step holds only some of the gaps
+        text = text.replace("{%d}" % k, _gap(start + k - 1, w))
+    return text
+
+
+def _rows(items, start, ans_w=60):
+    """Numbered statements, each followed by an answer blank."""
+    return nlist([f'{it["q"]} &nbsp;' + BLANK.format(ans_w) for it in items], start=start, cls="tight")
+
+
+TFNG_NOTE = ('<div class="note" style="padding:4pt 9pt"><b>TRUE</b> if the statement agrees with the information'
+             ' &nbsp;·&nbsp; <b>FALSE</b> if the statement contradicts the information &nbsp;·&nbsp; '
+             '<b>NOT GIVEN</b> if there is no information on this</div>')
+
+
+def rtask_html(t, start, letter):
+    n = len(t["items"])
+    end = start + n - 1
+    q = f"Questions {start}–{end}"
+    ty, items = t["type"], t["items"]
+    if ty == "tfng":
+        return (part(letter, f"{q}. Do the following statements agree with the information given in the passage? "
+                             "Write TRUE, FALSE or NOT GIVEN.")
+                + TFNG_NOTE + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start))
+    if ty == "headings":
+        exl, exi = t["ex"]
+        heads = "".join(
+            f'<div><b style="display:inline-block;width:20pt;color:#8a8a8a">{ROMAN[i]}</b>'
+            + (f"<s>{h}</s>" if i == exi else h) + "</div>" for i, h in enumerate(t["list"]))
+        paras = ", ".join(it["q"] for it in items)
+        return (part(letter, f"{q}. The passage has paragraphs {READ[0][0]}–{READ[-1][0]}. Choose the correct heading "
+                             f"for paragraphs {items[0]['q']}–{items[-1]['q']} from the list below. Write the correct "
+                             f"number, i–{ROMAN[len(t['list']) - 1]}. You will not use every heading.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of headings</div>{heads}</div>'
+                + ex(f"Example: Paragraph {exl} → <b>{ROMAN[exi]}</b>")
+                + nlist([f"Paragraph {it['q']} &nbsp;" + BLANK.format(50) for it in items], start=start, cls="tight"))
+    if ty == "matchinfo":
+        return (part(letter, f"{q}. Which paragraph contains the following information? Write the correct letter, "
+                             f"{READ[0][0]}–{READ[-1][0]}. You may use any letter more than once.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "features":
+        ppl = "".join(f'<div><b style="display:inline-block;width:14pt">{l}</b>{p}</div>' for l, p in t["people"])
+        last = t["people"][-1][0]
+        return (part(letter, f"{q}. Look at the following statements and the list of people below. Match each "
+                             f"statement with the correct person, A–{last}. You may use any letter more than once.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of people</div>{ppl}</div>'
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "sentcomp":
+        return (part(letter, f"{q}. Complete the sentences below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0].replace('___', '<b>' + t['ex'][1] + '</b>')}")
+                + nlist([it["q"].replace("___", BLANK.format(80)) for it in items], start=start, cls="tight"))
+    if ty == "summary":
+        box = [f"{l}\u00a0{w}" for l, w in t["box"]]
+        exl = t["ex"]
+        struck = {f"{l}\u00a0{w}" for l, w in t["box"] if l == exl}
+        return (part(letter, f"{q}. Complete the summary using the list of words, A–{t['box'][-1][0]}, below. Write "
+                             "the correct letter. You will not use every word.")
+                + wordbox(box, struck=struck)
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 3pt">{t["title"]}</div>'
+                + f'<p style="text-align:justify;line-height:2.1">{_fill(t["text"], start, exl, 34)}</p>')
+    if ty == "mc":
+        def mcq(qq, opts):
+            return ('<div style="display:inline-block;width:100%">' + qq + '<div class="opts">'
+                    + "<br>".join(f"{l} &nbsp;{o}" for l, o in zip("ABCD", opts)) + "</div></div>")
+        eq, eo, ea = t["ex"]
+        return (part(letter, f"{q}. Choose the correct letter, A, B, C or D.")
+                + ex(f"Example: 0. {eq} → <b>{ea}</b> ({eo['ABCD'.index(ea)]})")
+                + nlist([mcq(it["q"], it["opts"]) for it in items], start=start, cls="two"))
+    if ty == "short":
+        return (part(letter, f"{q}. Answer the questions below. Choose NO MORE THAN {t.get('limit', 'THREE WORDS AND/OR A NUMBER')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>")
+                + nlist([f'{it["q"]}<br>' + BLANK.format(150) for it in items], start=start, cls="tight"))
+    if ty == "table":
+        rows = [[(_fill(c, start, t["ex"]) if j else c) for j, c in enumerate(r)] for r in t["rows"]]
+        return (part(letter, f"{q}. Complete the table below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} from "
+                             "the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 0">{t["title"]}</div>'
+                + tbl(t["head"], rows, widths=t.get("widths")))
+    if ty == "flow":
+        boxes = '<div style="text-align:center;color:#8a8a8a;line-height:1">↓</div>'.join(
+            f'<div style="border:0.7pt solid #9a9a9a;border-radius:4pt;padding:4pt 8pt;margin:0 50pt">'
+            f'{_fill(s, start, t["ex"])}</div>' for s in t["steps"])
+        return (part(letter, f"{q}. Complete the flow-chart below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 4pt">{t["title"]}</div>' + boxes)
+    raise ValueError(ty)
+
+
+_rs = []
+_n = 1
+for _i, _t in enumerate(RTASKS):
+    _rs.append(rtask_html(_t, _n, "ABC"[_i]))
+    _t["start"] = _n
+    _n += len(_t["items"])
+assert _n == 14, f"reading must have 13 questions, has {_n - 1}"
+
+ws_read = ws(
+    sec(3, "Academic reading", "Reading · 20 min"),
+    "<p>You should spend about <b>20 minutes</b> on <b>Questions 1–13</b>, which are based on the passage below. "
+    "The questions are on the next page.</p>",
+    f'<div class="serif" style="font-weight:bold;font-size:12pt;text-align:center;margin:8pt 0 1pt">{READ_TITLE}</div>',
+    f'<div class="muted" style="text-align:center;font-style:italic;margin-bottom:6pt">{READ_SUB}</div>',
+    "".join(f'<div style="display:flex;margin:0 0 5pt"><b style="flex:0 0 14pt;font-size:9pt">{l}</b>'
+            f'<div style="flex:1;text-align:justify">{p}</div></div>' for l, p in READ),
+)
+ws_readq = ws(sec(3, "Academic reading — questions", "Reading"), *_rs)
+ws_readq = ws_readq.replace('<span class="n">', '<span class="n" style="flex:0 0 19pt">')
+
+READ_TYPES = ", ".join(RTYPE_NAMES[t["type"]] for t in RTASKS)
+
+
+def _key_table():
+    cg = "".join(f'<col style="width:{w}">' for w in ["4%", "13%", "41%", "42%"])
+    th = "".join(f"<th>{h}</th>" for h in ["#", "Ans.", "Evidence (paragraph: text)", "Why other answers are wrong"])
+    trs = []
+    for t in RTASKS:
+        trs.append(f'<tr><td colspan="4" style="background:#f6f6f6"><b>Questions {t["start"]}–'
+                   f'{t["start"] + len(t["items"]) - 1} · {RTYPE_NAMES[t["type"]]}</b></td></tr>')
+        for k, it in enumerate(t["items"]):
+            trs.append(f'<tr style="page-break-inside:avoid"><td class="n">{t["start"] + k}</td><td><b>{it["a"]}</b></td>'
+                       f'<td><b>{it["p"]}</b>: “{it["quote"]}”</td><td>{it["why"]}</td></tr>')
+    return (f'<table class="t compact"><colgroup>{cg}</colgroup><thead><tr>{th}</tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table>')
+
+
+key_read = _key_table()
+# the reading key is long: let it run on to the next page instead of leaving a gap
+READ_KEYCARD = kcard("3", "Reading — answers and evidence", key_read).replace(
+    '<div class="kcard ', '<div style="page-break-inside:auto" class="kcard ', 1)
+
+READ_STAGE = [
+    "Lead-in and gist (2 min): students cover the questions page, read the title and the first sentence of each "
+    "paragraph, and tell a partner in one sentence what the passage is about.",
+    f"Timed task (20 min): exam conditions, no dictionaries. Questions 1–13 use three IELTS Academic task types: "
+    f"{READ_TYPES}. Before the timer starts, remind students that <b>FALSE</b> means the passage says the "
+    "opposite, while <b>NOT GIVEN</b> means it says nothing either way; and that completion answers must be "
+    "copied from the passage, spelled correctly and within the word limit. Each task has an example (0).",
+    "Check (3 min): read out the answers. Students mark their own work, then go through only the items most "
+    "of the class missed, using the evidence and the explanations in the key.",
+]
+
+
 # ═════════════════════════════ STUDENT PACK ═════════════════════════════════
 
 G = '<b>{}.</b> _____________'
@@ -435,7 +714,7 @@ ws2 = ws(
 
 # 3 — Academic lecture (notes) + questions
 ws3 = ws(
-    sec(3, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note-taking"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
@@ -452,7 +731,7 @@ ws3 = ws(
         cls="tall frame", widths=["22%", "31%", "47%"]),
 )
 ws3q = ws(
-    sec(3, "Academic lecture — questions", "Listening"),
+    sec(4, "Academic lecture — questions", "Listening"),
     part("D", "Use your notes only. Circle the best answer (a, b, c or d)."),
     nlist([mc(q, o) for q, o in QS], cls="two"),
 )
@@ -465,7 +744,7 @@ cards_html = "".join(
 ) + (f'<div class="card solid"><div class="role">{CHAIR[0].upper()}</div><div class="cn">{CHAIR[1]}</div>'
      f"<p><b>Your job:</b> {CHAIR[2]}</p><p>{CHAIR[3]}</p></div>")
 ws4 = ws(
-    sec(4, SPEAK_TITLE, "Speaking · Groups"),
+    sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
     f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
@@ -480,7 +759,7 @@ ws4 = ws(
 
 # 5 — Grammar
 ws5 = ws(
-    sec(5, GRAM_TITLE, "Grammar"),
+    sec(6, GRAM_TITLE, "Grammar"),
     part("A", DISC_PROMPT),
     ex(DISC_EX),
     nlist(DISCOVERY, cls="tight"),
@@ -502,8 +781,8 @@ ws5 = ws(
 
 # 6 — Academic Discussion post
 ws6 = ws(
-    sec(6, "Academic Discussion post", "Writing · 10 min"),
-    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 5 and two "
+    sec(7, "Academic Discussion post", "Writing · 10 min"),
+    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 6 and two "
     "words from Worksheet 2.</p>",
     f'<div class="bar"><b>{PROF[0]}:</b> {PROF[1]}</div>',
     f'<div class="bar soft"><b>{POST1[0]}:</b> {POST1[1]}</div>',
@@ -514,7 +793,7 @@ ws6 = ws(
         "States a clear position early",
         f"Adds a new idea, not a repeat of {POST1[0]} or {POST2[0]}",
         "Supports it with a reason and a specific example",
-        "Uses at least two structures from Worksheet 5 (underline them)",
+        "Uses at least two structures from Worksheet 6 (underline them)",
     ]) + "</div><div>" + "<br>".join("☐ " + c for c in [
         "Answers the other students' points, not only the professor",
         "Uses at least two words from Worksheet 2",
@@ -526,15 +805,15 @@ ws6 = ws(
 
 # 7 — Homework
 ws7 = ws(
-    sec(7, "Homework — Write an Email", "About 120 words"),
+    sec(8, "Homework — Write an Email", "About 120 words"),
     f'<div class="bar">{EMAIL[0]}{bullets(EMAIL[1])}</div>',
-    "<p>Use a polite, formal register, at least one structure from Worksheet 5 and two words from Worksheet 2.</p>",
+    "<p>Use a polite, formal register, at least one structure from Worksheet 6 and two words from Worksheet 2.</p>",
     f'<p style="margin-top:6pt"><b>To:</b> <span class="inline-line">{EMAIL[2]}</span>'
     '&nbsp;&nbsp;&nbsp;&nbsp;<b>Subject:</b> <span class="inline-line" style="min-width:170pt">&nbsp;</span></p>',
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws3, ws3q, ws4, ws5, ws6, ws7]
+STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -544,46 +823,47 @@ overview = ws(
     sec("i", "Lesson overview", "2h15"),
     tbl(["Item", "Detail"], [
         ["Level", "B2+ / C1"],
-        ["Total time", "75 min + 15 min break + 60 min"],
+        ["Total time", "85 min + 15 min break + 50 min"],
         ["Topic", TOPIC_ROW],
-        ["Skills", "Speaking, vocabulary, listening, grammar, writing"],
+        ["Skills", "Speaking, vocabulary, reading, listening, grammar, writing"],
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
     "Audio), a timer, and phones for optional self-recording.</p>",
-    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 4), and "
+    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 5), and "
     f"read Script A aloud once to rehearse the pace. {PREP_EXTRA}</p>",
-    sec("ii", "Teacher plan", "7 stages"),
-    "<p>Seven stages: four before the break (75 min) and three after (60 min). Every stage reuses the lecture "
-    "content, so vocabulary and ideas recycle across all skills.</p>",
+    sec("ii", "Teacher plan", "8 stages"),
+    "<p>Eight stages: five before the break (85 min) and three after (50 min). The reading and the lecture "
+    "share the topic, so vocabulary and ideas recycle across all skills.</p>",
     tbl(["#", "Stage", "Time", "Skill", "Interaction", "Material"], [
-        ["1", "Interview warm-up", "10 min", "Speaking", "Pairs", "Worksheet 1"],
+        ["1", "Interview warm-up", "5 min", "Speaking", "Pairs", "Worksheet 1"],
         ["2", "Topic vocabulary", "15 min", "Vocabulary, reading", "Individual, then pairs", "Worksheet 2"],
-        ["3", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 3, Script A"],
-        ["4", f"Summary + {SPEAK_TITLE.lower()}", "25 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 4"],
+        ["3", "Academic reading", "25 min", "Reading (IELTS)", "Individual, then whole class", "Worksheet 3"],
+        ["4", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 4, Script A"],
+        ["5", f"Summary + {SPEAK_TITLE.lower()}", "15 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 5"],
         ["—", "Break", "15 min", "—", "—", "—"],
-        ["5", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 5"],
-        ["6", "Academic Discussion post", "30 min", "Writing", "Individual, pairs, whole class", "Worksheet 6"],
-        ["7", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
-         "Script C, Worksheet 7"],
+        ["6", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 6"],
+        ["7", "Academic Discussion post", "20 min", "Writing", "Individual, pairs, whole class", "Worksheet 7"],
+        ["8", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
+         "Script C, Worksheet 8"],
     ], widths=["5%", "27%", "10%", "17%", "23%", "18%"]),
     first=True,
 )
 
 steps = ws(
-    '<div class="block">Block 1 (75 min)</div>',
-    stage("Stage 1 — Interview warm-up (10 min)", [
+    '<div class="block">Block 1 (85 min)</div>',
+    stage("Stage 1 — Interview warm-up (5 min)", [
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
-        'A asks B questions 1–5 on Worksheet 1, then they swap. Keep time and call "switch" every 45 seconds. '
-        f"With a short class, use questions {SHORT_QS} only.",
+        'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
+        'call "switch" every 45 seconds.',
         "After each answer, the speaker jots down a few key words in the space; the listener notes one strong "
         "phrase and one moment of hesitation.",
-        "Feedback (2 min): ask two or three students for the strongest phrase they heard. Board useful language "
-        "for later.",
+        "Feedback (1 min): ask two students for the strongest phrase they heard. Board useful language for later.",
     ]),
     stage("Stage 2 — Topic vocabulary (15 min)", [
         f"Students match the 10 words to their definitions alone (5 min). Item 0 (<i>{EX0[0]}</i> — k) is the example.",
@@ -592,7 +872,8 @@ steps = ws(
         "used in the example and struck out in the box.",
         f"Quick check (2 min). {CLUE}",
     ]),
-    stage("Stage 3 — Academic lecture (25 min)", [
+    stage("Stage 3 — Academic reading (25 min)", READ_STAGE),
+    stage("Stage 4 — Academic lecture (25 min)", [
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
@@ -603,35 +884,35 @@ steps = ws(
         "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
-    stage(f"Stage 4 — Summary + {SPEAK_TITLE.lower()} (25 min)", [
-        "60-second summary (8 min): 1 minute to plan from notes, then students summarize the lecture to a "
-        "partner, timed, and swap. If phones are allowed, they record themselves.",
+    stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
+        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "partner, timed, and swap.",
     ] + STAGE4),
-    # keep the Block 2 heading on the same page as Stage 5
+    # keep the Block 2 heading on the same page as Stage 6
     '<div style="page-break-inside:avoid">'
-    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (60 min)</div>',
-    stage(f"Stage 5 — {GRAM_TITLE} (20 min)", STAGE5 + [
+    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (50 min)</div>',
+    stage(f"Stage 6 — {GRAM_TITLE} (20 min)", STAGE5 + [
         'Build a Sentence (5 min): go through the three "How to build a sentence" steps and the example, then '
         "students reorder the five scrambled sentences in Part C, a direct copy of the TOEFL task format. "
         "Fastest pair writes answers on the board.",
     ]),
     "</div>",
-    stage("Stage 6 — Academic Discussion post (30 min)", [
-        "Task intro (3 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
+    stage("Stage 7 — Academic Discussion post (20 min)", [
+        "Task intro (2 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
         f"repeat of {POST1[0]}'s or {POST2[0]}'s post.",
-        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 5 structures and two "
+        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 6 structures and two "
         "Worksheet 2 words.",
-        "Peer review (7 min): swap papers. Partners use the checklist and underline every Worksheet 5 structure "
+        "Peer review (4 min): swap papers. Partners use the checklist and underline every Worksheet 6 structure "
         "they find.",
-        "Class upgrade (10 min): copy two or three anonymous sentences onto the board and improve them together. "
-        "Then show the model answer from the key.",
+        "Class upgrade (4 min): copy two anonymous sentences onto the board and improve them together. Then show "
+        "the model answer from the key.",
     ]),
-    stage("Stage 7 — Listen and Repeat + homework set-up (10 min)", [
+    stage("Stage 8 — Listen and Repeat + homework set-up (10 min)", [
         "Read the seven sentences in Script C aloud, one at a time. Students repeat exactly, chorally first, then "
         f"two or three individuals per sentence (6 min). Sentences get longer, so watch for dropped words and {REPEAT_WATCH}.",
-        f"Homework set-up (4 min): go through the email task on Worksheet 7. {HW_SETUP}",
+        f"Homework set-up (4 min): go through the email task on Worksheet 8. {HW_SETUP}",
     ]),
-    "<p><b>Homework.</b> Worksheet 7, Write an Email (about 120 words).</p>",
+    "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
 )
 
 # ── Answer Key ──
@@ -645,15 +926,16 @@ key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              widths=["5%", "7%", "13%", "75%"])
 answer_key = ws(
     header(TOPIC, "Answer Key", "Answer Key",
-           "Answers for Worksheets 2, 3, 5 and 6. Worksheets 1, 4 and 7 are open tasks with no fixed answers.",
+           "Answers for Worksheets 2, 3, 4, 6 and 7. Worksheets 1, 5 and 8 are open tasks with no fixed answers.",
            outline=True),
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
-    kcard("3B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("3C", "Listening — note frame (sample)", frame_key),
-    kcard("3D", "Listening — questions", key_3d),
-    kgrid(kcard("5A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("5C", "Build a Sentence", nlist(KEY_5C))),
-    kcard("5B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
-    kcard("6", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
+    READ_KEYCARD,
+    kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
+    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4D", "Listening — questions", key_3d),
+    kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
+    kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
+    kcard("7", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
           f'<p class="serif">{MODEL_POST}</p><div class="why">{MODEL_WHY}</div>'),
 )
 
@@ -682,7 +964,7 @@ scripts = ws(
     "paragraph break. In Script C, leave 5 seconds after each sentence, 7–8 seconds for sentences 6 and 7.</p>",
     '<p><b>Text-to-speech backup.</b> In Edge, select Script A and right-click → Read aloud selection, with a '
     '"Microsoft … Online (Natural)" US English voice at 0.95× speed. Test it on the classroom speakers first.</p>',
-    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 3, to match test conditions.</p>",
+    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 4, to match test conditions.</p>",
 )
 
 TEACHER = [overview, steps, answer_key, scripts]

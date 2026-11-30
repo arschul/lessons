@@ -1,4 +1,4 @@
-"""Sleep and Memory — what does the brain do while we sleep? — Advanced (B2+/C1) TOEFL lesson.
+"""Sleep and Memory — what does the brain do while we sleep? — Advanced (B2+/C1) TOEFL + IELTS reading lesson.
 
 Builds:
   advanced/Sleep_and_Memory_Student_Pack.pdf
@@ -177,7 +177,7 @@ SUMMARY_COVER = ("what consolidation is, what deep sleep and REM sleep each do, 
 HOW_TITLE = "How the panel works"
 HOW_STEPS = [
     "Read the situation below. Your teacher gives you ONE card.",
-    "<b>Speakers:</b> read your card and plan a 1-minute statement (4 min). <b>Board President:</b> plan your questions.",
+    "<b>Speakers:</b> read your card and plan a 1-minute statement (2 min). <b>Board President:</b> plan your questions.",
     "Each speaker gives a 1-minute statement. Use your strengths and answer the criticism before anyone else says it.",
     "Open discussion: the Board President asks hard questions and speakers respond to each other.",
     "The Board President chooses ONE start time and explains the decision in 30 seconds.",
@@ -216,14 +216,14 @@ CHAIR = ("Chair", "Board President",
 USEFUL = ("The main reason is that… / As a result, … / This would lead to… / That's a fair point, but… / "
           "In the long run…")
 STAGE4 = [
-    'Panel set-up (3 min): groups of up to six. Read the five "How the panel works" steps and the example opening '
+    'Panel set-up (2 min): groups of up to six. Read the five "How the panel works" steps and the example opening '
     "aloud. Hand out the role cards: five speakers (Sleep scientist, Bus company manager, Working parent, Sports "
     "coach, Student representative) and one Board President. With smaller groups, leave out the Sports coach first, "
     "then the Working parent.",
-    "Prep (4 min): speakers read their card and prepare a 1-minute statement. The Board President prepares questions.",
-    "Panel (8 min): each speaker gives a statement (1 min), then open discussion. The Board President must choose "
+    "Prep (2 min): speakers read their card and prepare a 1-minute statement. The Board President prepares questions.",
+    "Panel (7 min): each speaker gives a statement (1 min), then open discussion. The Board President must choose "
     "one start time and justify it in 30 seconds.",
-    "Feedback (2 min): each Board President announces the decision and the deciding reason.",
+    "Feedback (1 min): each Board President announces the decision and the deciding reason.",
 ]
 
 # 5 — grammar
@@ -320,7 +320,7 @@ MODEL_POST = (
     "because a well-rested student is far more likely to retain what they learn."
 )
 MODEL_WHY = ("Why it scores well: a new idea (students who work) instead of simply choosing Hannah or Marco; four "
-             "Worksheet 5 structures (<i>so, result from, Because of, because</i>); a concession "
+             "Worksheet 6 structures (<i>so, result from, Because of, because</i>); a concession "
              "(<i>Admittedly… However</i>); lesson terms (<i>chronically sleep-deprived, retain</i>).")
 
 # 7 — homework
@@ -410,6 +410,276 @@ REPEAT = [
     "If you want to remember what you study, the best thing to do may be to go to bed.",
 ]
 
+# ── Reading passage (Worksheet 3) ──
+def I(q, a, p, quote, why):
+    return {"q": q, "a": a, "p": p, "quote": quote, "why": why}
+
+
+READ_TITLE = "The Night Shift of the Mind"
+READ_SUB = "A century of experiments on sleep and memory"
+READ = [
+    ("A", "For most of history, sleep was seen as a period when the brain simply switched off. The first serious "
+          "challenge to that view came in 1924, when two American psychologists, John Jenkins and Karl Dallenbach, "
+          "asked two students to learn lists of nonsense syllables and then tested them after different periods of "
+          "either sleep or ordinary daytime activity. The students remembered considerably more after sleeping. "
+          "Jenkins and Dallenbach concluded that forgetting is not just a matter of time passing; it depends on what "
+          "we do in the meantime, and the events of a waking day seem to interfere with what we have just learned." " Their study was very small, but its central finding has been confirmed many times since."),
+    ("B", "The next breakthrough was accidental. In 1953, Eugene Aserinsky, a graduate student at the University of "
+          "Chicago, attached electrodes to his eight-year-old son's face during a night in the laboratory and noticed "
+          "bursts of rapid eye movements. Working with his supervisor, Nathaniel Kleitman, he showed that these "
+          "periods returned several times a night and were closely linked to dreaming. The discovery of REM sleep "
+          "proved that the sleeping brain goes through regular cycles and is, at times, almost as active as it is "
+          "during the day." " Before this, scientists had assumed that sleep was a single, uniform state from the moment we close "
+          "our eyes until we wake up."),
+    ("C", "Other researchers wanted to know what happens when sleep is removed altogether. In 1964, a seventeen-year-old "
+          "high school student named Randy Gardner stayed awake for about eleven days as part of a science fair "
+          "project, watched by a sleep researcher from Stanford University. As the days went by, he developed "
+          "problems with concentration and short-term memory, and at one point he became confused about who he was. "
+          "Such experiments are now considered unsafe, and records of this kind are no longer officially recognized." " After he finally slept for about fourteen hours, he appeared to recover fully, which led some "
+          "people to underestimate the risks of sleep loss."),
+    ("D", "Modern studies follow a more careful design. Volunteers usually learn something in the evening, such as "
+          "pairs of words or a sequence of finger movements on a keyboard. Half of them then sleep in the laboratory "
+          "while their brain activity is recorded; the other half stay awake. Both groups are tested later, often "
+          "after a further night of normal sleep so that tiredness does not affect the results. When the scores are "
+          "compared, the sleep group typically performs better, and the size of their improvement can be linked to "
+          "particular stages of sleep." " The second night matters: without it, the group that stayed awake would be exhausted, and any "
+          "difference might simply reflect tiredness."),
+    ("E", "Researchers such as Jan Born in Germany have tried to go further and change memory during sleep itself. In "
+          "one well-known experiment, volunteers learned the locations of pairs of cards while a rose scent was "
+          "released into the room. When the same scent was released again during their deep sleep, they remembered "
+          "the card locations better the next day. Similar results have been reported with sounds. The findings "
+          "suggest that sleep does not just protect memories but actively strengthens them." " The scent seems to act as a reminder, prompting the brain to replay the new memories without the "
+          "volunteers being aware of it."),
+    ("F", "Not every claim has survived. In the 1950s and 1960s, companies sold devices that promised to teach "
+          "languages through recordings played during sleep. When scientists checked that people were truly asleep, "
+          "almost nothing new was learned. The lesson of a century of research is therefore a modest one: sleep "
+          "cannot replace study, but it appears to be the time when the brain decides what is worth keeping." " Today, researchers are more interested in protecting sleep than in using it to learn new material."),
+]
+RTASKS = [
+    {"type": "tfng",
+     "ex": ("Jenkins and Dallenbach tested their students after periods of sleep and of waking activity.", "TRUE"),
+     "items": [
+         I("Jenkins and Dallenbach believed that forgetting is caused only by the passing of time.", "FALSE", "A",
+           "forgetting is not just a matter of time passing",
+           "They said the opposite: what we do in the meantime also matters."),
+         I("Aserinsky's son later became a sleep researcher himself.", "NOT GIVEN", "B",
+           "attached electrodes to his eight-year-old son's face",
+           "The son is mentioned only as the subject of the night in the lab; nothing about his career."),
+         I("During REM sleep, the brain can be nearly as active as when a person is awake.", "TRUE", "B",
+           "almost as active as it is during the day",
+           "<i>Almost as active</i> = <i>nearly as active</i>."),
+         I("Records for staying awake, like Randy Gardner's, are still officially recognized today.", "FALSE", "C",
+           "records of this kind are no longer officially recognized",
+           "The passage says they are <i>no longer</i> recognized."),
+         I("The rose-scent experiment has been repeated successfully in several other countries.", "NOT GIVEN", "E",
+           "Similar results have been reported with sounds",
+           "Other studies used sounds, but the passage says nothing about repeating the scent study elsewhere."),
+     ]},
+    {"type": "features",
+     "people": [("A", "John Jenkins and Karl Dallenbach"), ("B", "Eugene Aserinsky"), ("C", "Randy Gardner"),
+                ("D", "Jan Born")],
+     "ex": ("noticed unusual eye activity while observing a family member", "B"),
+     "items": [
+         I("found that people remember more after sleeping than after normal daytime activity", "A", "A",
+           "The students remembered considerably more after sleeping",
+           "D (Born) also found better memory, but by adding a scent during sleep, not by comparing sleep with waking."),
+         I("showed that a smell could be used to influence memory during sleep", "D", "E",
+           "When the same scent was released again during their deep sleep",
+           "Only Born's team used a scent. Aserinsky (B) recorded eye movements."),
+         I("had difficulty concentrating after a long period without sleep", "C", "C",
+           "he developed problems with concentration and short-term memory",
+           "Gardner was the subject, not a researcher; nobody else in the passage went without sleep."),
+         I("helped to show that sleep happens in repeated cycles", "B", "B",
+           "these periods returned several times a night",
+           "Jenkins and Dallenbach (A) studied memory, not the structure of sleep."),
+     ]},
+    {"type": "flow", "title": "A typical sleep-and-memory experiment",
+     "steps": ["Volunteers learn {0} of words or a sequence of finger movements in the evening.",
+               "One group sleeps in the laboratory while its {1} is recorded; the other group stays awake.",
+               "Both groups often have a further night of {2} sleep before the test.",
+               "The scores of the two groups are {3}.",
+               "The size of the improvement is linked to particular {4} of sleep."],
+     "ex": "pairs",
+     "items": [
+         I("", "brain activity", "D", "while their brain activity is recorded",
+           "<i>Activity</i> or <i>brain</i> alone is incomplete; the passage records brain activity."),
+         I("", "normal", "D", "after a further night of normal sleep",
+           "<i>Sleep</i> is already printed after the gap; the missing word describes the night."),
+         I("", "compared", "D", "When the scores are compared",
+           "<i>Tested</i> happens before the comparison and does not complete the step."),
+         I("", "stages", "D", "linked to particular stages of sleep",
+           "<i>Stages of sleep</i> repeats <i>of sleep</i>, which is already printed after the gap."),
+     ]},
+]
+
+# ── Academic Reading (IELTS Academic task types) ──────────────────────────────
+RTYPE_NAMES = {
+    "tfng": "True / False / Not Given", "headings": "Matching headings",
+    "matchinfo": "Matching information", "features": "Matching features",
+    "sentcomp": "Sentence completion", "summary": "Summary completion",
+    "mc": "Multiple choice", "short": "Short-answer questions",
+    "table": "Table completion", "flow": "Flow-chart completion",
+}
+ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
+BLANK = '<span class="inline-line" style="min-width:{}pt">&nbsp;</span>'
+
+
+def _gap(n, w=70):
+    return f"<b>{n}</b> " + BLANK.format(w)
+
+
+def _exgap(a):
+    return f'<span class="serif" style="font-style:italic;color:#8a8a8a">(0) <b>{a}</b></span>'
+
+
+def _fill(text, start, ex_ans=None, w=70):
+    """Replace {0} with the example answer and {1}, {2}… with numbered gaps (local index → question number)."""
+    if ex_ans is not None:
+        text = text.replace("{0}", _exgap(ex_ans))
+    for k in range(1, 21):  # each table cell / flow step holds only some of the gaps
+        text = text.replace("{%d}" % k, _gap(start + k - 1, w))
+    return text
+
+
+def _rows(items, start, ans_w=60):
+    """Numbered statements, each followed by an answer blank."""
+    return nlist([f'{it["q"]} &nbsp;' + BLANK.format(ans_w) for it in items], start=start, cls="tight")
+
+
+TFNG_NOTE = ('<div class="note" style="padding:4pt 9pt"><b>TRUE</b> if the statement agrees with the information'
+             ' &nbsp;·&nbsp; <b>FALSE</b> if the statement contradicts the information &nbsp;·&nbsp; '
+             '<b>NOT GIVEN</b> if there is no information on this</div>')
+
+
+def rtask_html(t, start, letter):
+    n = len(t["items"])
+    end = start + n - 1
+    q = f"Questions {start}–{end}"
+    ty, items = t["type"], t["items"]
+    if ty == "tfng":
+        return (part(letter, f"{q}. Do the following statements agree with the information given in the passage? "
+                             "Write TRUE, FALSE or NOT GIVEN.")
+                + TFNG_NOTE + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start))
+    if ty == "headings":
+        exl, exi = t["ex"]
+        heads = "".join(
+            f'<div><b style="display:inline-block;width:20pt;color:#8a8a8a">{ROMAN[i]}</b>'
+            + (f"<s>{h}</s>" if i == exi else h) + "</div>" for i, h in enumerate(t["list"]))
+        paras = ", ".join(it["q"] for it in items)
+        return (part(letter, f"{q}. The passage has paragraphs {READ[0][0]}–{READ[-1][0]}. Choose the correct heading "
+                             f"for paragraphs {items[0]['q']}–{items[-1]['q']} from the list below. Write the correct "
+                             f"number, i–{ROMAN[len(t['list']) - 1]}. You will not use every heading.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of headings</div>{heads}</div>'
+                + ex(f"Example: Paragraph {exl} → <b>{ROMAN[exi]}</b>")
+                + nlist([f"Paragraph {it['q']} &nbsp;" + BLANK.format(50) for it in items], start=start, cls="tight"))
+    if ty == "matchinfo":
+        return (part(letter, f"{q}. Which paragraph contains the following information? Write the correct letter, "
+                             f"{READ[0][0]}–{READ[-1][0]}. You may use any letter more than once.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "features":
+        ppl = "".join(f'<div><b style="display:inline-block;width:14pt">{l}</b>{p}</div>' for l, p in t["people"])
+        last = t["people"][-1][0]
+        return (part(letter, f"{q}. Look at the following statements and the list of people below. Match each "
+                             f"statement with the correct person, A–{last}. You may use any letter more than once.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of people</div>{ppl}</div>'
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "sentcomp":
+        return (part(letter, f"{q}. Complete the sentences below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0].replace('___', '<b>' + t['ex'][1] + '</b>')}")
+                + nlist([it["q"].replace("___", BLANK.format(80)) for it in items], start=start, cls="tight"))
+    if ty == "summary":
+        box = [f"{l}\u00a0{w}" for l, w in t["box"]]
+        exl = t["ex"]
+        struck = {f"{l}\u00a0{w}" for l, w in t["box"] if l == exl}
+        return (part(letter, f"{q}. Complete the summary using the list of words, A–{t['box'][-1][0]}, below. Write "
+                             "the correct letter. You will not use every word.")
+                + wordbox(box, struck=struck)
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 3pt">{t["title"]}</div>'
+                + f'<p style="text-align:justify;line-height:2.1">{_fill(t["text"], start, exl, 34)}</p>')
+    if ty == "mc":
+        def mcq(qq, opts):
+            return ('<div style="display:inline-block;width:100%">' + qq + '<div class="opts">'
+                    + "<br>".join(f"{l} &nbsp;{o}" for l, o in zip("ABCD", opts)) + "</div></div>")
+        eq, eo, ea = t["ex"]
+        return (part(letter, f"{q}. Choose the correct letter, A, B, C or D.")
+                + ex(f"Example: 0. {eq} → <b>{ea}</b> ({eo['ABCD'.index(ea)]})")
+                + nlist([mcq(it["q"], it["opts"]) for it in items], start=start, cls="two"))
+    if ty == "short":
+        return (part(letter, f"{q}. Answer the questions below. Choose NO MORE THAN {t.get('limit', 'THREE WORDS AND/OR A NUMBER')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>")
+                + nlist([f'{it["q"]}<br>' + BLANK.format(150) for it in items], start=start, cls="tight"))
+    if ty == "table":
+        rows = [[(_fill(c, start, t["ex"]) if j else c) for j, c in enumerate(r)] for r in t["rows"]]
+        return (part(letter, f"{q}. Complete the table below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} from "
+                             "the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 0">{t["title"]}</div>'
+                + tbl(t["head"], rows, widths=t.get("widths")))
+    if ty == "flow":
+        boxes = '<div style="text-align:center;color:#8a8a8a;line-height:1">↓</div>'.join(
+            f'<div style="border:0.7pt solid #9a9a9a;border-radius:4pt;padding:4pt 8pt;margin:0 50pt">'
+            f'{_fill(s, start, t["ex"])}</div>' for s in t["steps"])
+        return (part(letter, f"{q}. Complete the flow-chart below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 4pt">{t["title"]}</div>' + boxes)
+    raise ValueError(ty)
+
+
+_rs = []
+_n = 1
+for _i, _t in enumerate(RTASKS):
+    _rs.append(rtask_html(_t, _n, "ABC"[_i]))
+    _t["start"] = _n
+    _n += len(_t["items"])
+assert _n == 14, f"reading must have 13 questions, has {_n - 1}"
+
+ws_read = ws(
+    sec(3, "Academic reading", "Reading · 20 min"),
+    "<p>You should spend about <b>20 minutes</b> on <b>Questions 1–13</b>, which are based on the passage below. "
+    "The questions are on the next page.</p>",
+    f'<div class="serif" style="font-weight:bold;font-size:12pt;text-align:center;margin:8pt 0 1pt">{READ_TITLE}</div>',
+    f'<div class="muted" style="text-align:center;font-style:italic;margin-bottom:6pt">{READ_SUB}</div>',
+    "".join(f'<div style="display:flex;margin:0 0 5pt"><b style="flex:0 0 14pt;font-size:9pt">{l}</b>'
+            f'<div style="flex:1;text-align:justify">{p}</div></div>' for l, p in READ),
+)
+ws_readq = ws(sec(3, "Academic reading — questions", "Reading"), *_rs)
+ws_readq = ws_readq.replace('<span class="n">', '<span class="n" style="flex:0 0 19pt">')
+
+READ_TYPES = ", ".join(RTYPE_NAMES[t["type"]] for t in RTASKS)
+
+
+def _key_table():
+    cg = "".join(f'<col style="width:{w}">' for w in ["4%", "13%", "41%", "42%"])
+    th = "".join(f"<th>{h}</th>" for h in ["#", "Ans.", "Evidence (paragraph: text)", "Why other answers are wrong"])
+    trs = []
+    for t in RTASKS:
+        trs.append(f'<tr><td colspan="4" style="background:#f6f6f6"><b>Questions {t["start"]}–'
+                   f'{t["start"] + len(t["items"]) - 1} · {RTYPE_NAMES[t["type"]]}</b></td></tr>')
+        for k, it in enumerate(t["items"]):
+            trs.append(f'<tr style="page-break-inside:avoid"><td class="n">{t["start"] + k}</td><td><b>{it["a"]}</b></td>'
+                       f'<td><b>{it["p"]}</b>: “{it["quote"]}”</td><td>{it["why"]}</td></tr>')
+    return (f'<table class="t compact"><colgroup>{cg}</colgroup><thead><tr>{th}</tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table>')
+
+
+key_read = _key_table()
+# the reading key is long: let it run on to the next page instead of leaving a gap
+READ_KEYCARD = kcard("3", "Reading — answers and evidence", key_read).replace(
+    '<div class="kcard ', '<div style="page-break-inside:auto" class="kcard ', 1)
+
+READ_STAGE = [
+    "Lead-in and gist (2 min): students cover the questions page, read the title and the first sentence of each "
+    "paragraph, and tell a partner in one sentence what the passage is about.",
+    f"Timed task (20 min): exam conditions, no dictionaries. Questions 1–13 use three IELTS Academic task types: "
+    f"{READ_TYPES}. Before the timer starts, remind students that <b>FALSE</b> means the passage says the "
+    "opposite, while <b>NOT GIVEN</b> means it says nothing either way; and that completion answers must be "
+    "copied from the passage, spelled correctly and within the word limit. Each task has an example (0).",
+    "Check (3 min): read out the answers. Students mark their own work, then go through only the items most "
+    "of the class missed, using the evidence and the explanations in the key.",
+]
+
+
 # ═════════════════════════════ STUDENT PACK ═════════════════════════════════
 
 G = '<b>{}.</b> _____________'
@@ -458,7 +728,7 @@ ws2 = ws(
 
 # 3 — Academic lecture (notes) + questions
 ws3 = ws(
-    sec(3, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note-taking"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
@@ -475,7 +745,7 @@ ws3 = ws(
         cls="tall frame", widths=["22%", "31%", "47%"]),
 )
 ws3q = ws(
-    sec(3, "Academic lecture — questions", "Listening"),
+    sec(4, "Academic lecture — questions", "Listening"),
     part("D", "Use your notes only. Circle the best answer (a, b, c or d)."),
     nlist([mc(q, o) for q, o in QS], cls="two"),
 )
@@ -488,7 +758,7 @@ cards_html = "".join(
 ) + (f'<div class="card solid"><div class="role">{CHAIR[0].upper()}</div><div class="cn">{CHAIR[1]}</div>'
      f"<p><b>Your job:</b> {CHAIR[2]}</p><p>{CHAIR[3]}</p></div>")
 ws4 = ws(
-    sec(4, SPEAK_TITLE, "Speaking · Groups"),
+    sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
     f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
@@ -503,7 +773,7 @@ ws4 = ws(
 
 # 5 — Grammar
 ws5 = ws(
-    sec(5, GRAM_TITLE, "Grammar"),
+    sec(6, GRAM_TITLE, "Grammar"),
     part("A", DISC_PROMPT),
     ex(DISC_EX),
     nlist(DISCOVERY, cls="tight"),
@@ -525,8 +795,8 @@ ws5 = ws(
 
 # 6 — Academic Discussion post
 ws6 = ws(
-    sec(6, "Academic Discussion post", "Writing · 10 min"),
-    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 5 and two "
+    sec(7, "Academic Discussion post", "Writing · 10 min"),
+    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 6 and two "
     "words from Worksheet 2.</p>",
     f'<div class="bar"><b>{PROF[0]}:</b> {PROF[1]}</div>',
     f'<div class="bar soft"><b>{POST1[0]}:</b> {POST1[1]}</div>',
@@ -537,7 +807,7 @@ ws6 = ws(
         "States a clear position early",
         f"Adds a new idea, not a repeat of {POST1[0]} or {POST2[0]}",
         "Supports it with a reason and a specific example",
-        "Uses at least two structures from Worksheet 5 (underline them)",
+        "Uses at least two structures from Worksheet 6 (underline them)",
     ]) + "</div><div>" + "<br>".join("☐ " + c for c in [
         "Answers the other students' points, not only the professor",
         "Uses at least two words from Worksheet 2",
@@ -549,15 +819,15 @@ ws6 = ws(
 
 # 7 — Homework
 ws7 = ws(
-    sec(7, "Homework — Write an Email", "About 120 words"),
+    sec(8, "Homework — Write an Email", "About 120 words"),
     f'<div class="bar">{EMAIL[0]}{bullets(EMAIL[1])}</div>',
-    "<p>Use a polite, formal register, at least one structure from Worksheet 5 and two words from Worksheet 2.</p>",
+    "<p>Use a polite, formal register, at least one structure from Worksheet 6 and two words from Worksheet 2.</p>",
     f'<p style="margin-top:6pt"><b>To:</b> <span class="inline-line">{EMAIL[2]}</span>'
     '&nbsp;&nbsp;&nbsp;&nbsp;<b>Subject:</b> <span class="inline-line" style="min-width:170pt">&nbsp;</span></p>',
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws3, ws3q, ws4, ws5, ws6, ws7]
+STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -567,46 +837,47 @@ overview = ws(
     sec("i", "Lesson overview", "2h15"),
     tbl(["Item", "Detail"], [
         ["Level", "B2+ / C1"],
-        ["Total time", "75 min + 15 min break + 60 min"],
+        ["Total time", "85 min + 15 min break + 50 min"],
         ["Topic", TOPIC_ROW],
-        ["Skills", "Speaking, vocabulary, listening, grammar, writing"],
+        ["Skills", "Speaking, vocabulary, reading, listening, grammar, writing"],
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
     "Audio), a timer, and phones for optional self-recording.</p>",
-    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 4), and "
+    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 5), and "
     f"read Script A aloud once to rehearse the pace. {PREP_EXTRA}</p>",
-    sec("ii", "Teacher plan", "7 stages"),
-    "<p>Seven stages: four before the break (75 min) and three after (60 min). Every stage reuses the lecture "
-    "content, so vocabulary and ideas recycle across all skills.</p>",
+    sec("ii", "Teacher plan", "8 stages"),
+    "<p>Eight stages: five before the break (85 min) and three after (50 min). The reading and the lecture "
+    "share the topic, so vocabulary and ideas recycle across all skills.</p>",
     tbl(["#", "Stage", "Time", "Skill", "Interaction", "Material"], [
-        ["1", "Interview warm-up", "10 min", "Speaking", "Pairs", "Worksheet 1"],
+        ["1", "Interview warm-up", "5 min", "Speaking", "Pairs", "Worksheet 1"],
         ["2", "Topic vocabulary", "15 min", "Vocabulary, reading", "Individual, then pairs", "Worksheet 2"],
-        ["3", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 3, Script A"],
-        ["4", f"Summary + {SPEAK_TITLE.lower()}", "25 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 4"],
+        ["3", "Academic reading", "25 min", "Reading (IELTS)", "Individual, then whole class", "Worksheet 3"],
+        ["4", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 4, Script A"],
+        ["5", f"Summary + {SPEAK_TITLE.lower()}", "15 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 5"],
         ["—", "Break", "15 min", "—", "—", "—"],
-        ["5", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 5"],
-        ["6", "Academic Discussion post", "30 min", "Writing", "Individual, pairs, whole class", "Worksheet 6"],
-        ["7", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
-         "Script C, Worksheet 7"],
+        ["6", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 6"],
+        ["7", "Academic Discussion post", "20 min", "Writing", "Individual, pairs, whole class", "Worksheet 7"],
+        ["8", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
+         "Script C, Worksheet 8"],
     ], widths=["5%", "27%", "10%", "17%", "23%", "18%"]),
     first=True,
 )
 
 steps = ws(
-    '<div class="block">Block 1 (75 min)</div>',
-    stage("Stage 1 — Interview warm-up (10 min)", [
+    '<div class="block">Block 1 (85 min)</div>',
+    stage("Stage 1 — Interview warm-up (5 min)", [
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
-        'A asks B questions 1–5 on Worksheet 1, then they swap. Keep time and call "switch" every 45 seconds. '
-        f"With a short class, use questions {SHORT_QS} only.",
+        'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
+        'call "switch" every 45 seconds.',
         "After each answer, the speaker jots down a few key words in the space; the listener notes one strong "
         "phrase and one moment of hesitation.",
-        "Feedback (2 min): ask two or three students for the strongest phrase they heard. Board useful language "
-        "for later.",
+        "Feedback (1 min): ask two students for the strongest phrase they heard. Board useful language for later.",
     ]),
     stage("Stage 2 — Topic vocabulary (15 min)", [
         f"Students match the 10 words to their definitions alone (5 min). Item 0 (<i>{EX0[0]}</i> — k) is the example.",
@@ -615,7 +886,8 @@ steps = ws(
         "used in the example and struck out in the box.",
         f"Quick check (2 min). {CLUE}",
     ]),
-    stage("Stage 3 — Academic lecture (25 min)", [
+    stage("Stage 3 — Academic reading (25 min)", READ_STAGE),
+    stage("Stage 4 — Academic lecture (25 min)", [
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
@@ -626,35 +898,35 @@ steps = ws(
         "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
-    stage(f"Stage 4 — Summary + {SPEAK_TITLE.lower()} (25 min)", [
-        "60-second summary (8 min): 1 minute to plan from notes, then students summarize the lecture to a "
-        "partner, timed, and swap. If phones are allowed, they record themselves.",
+    stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
+        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "partner, timed, and swap.",
     ] + STAGE4),
-    # keep the Block 2 heading on the same page as Stage 5
+    # keep the Block 2 heading on the same page as Stage 6
     '<div style="page-break-inside:avoid">'
-    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (60 min)</div>',
-    stage(f"Stage 5 — {GRAM_TITLE} (20 min)", STAGE5 + [
+    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (50 min)</div>',
+    stage(f"Stage 6 — {GRAM_TITLE} (20 min)", STAGE5 + [
         'Build a Sentence (5 min): go through the three "How to build a sentence" steps and the example, then '
         "students reorder the five scrambled sentences in Part C, a direct copy of the TOEFL task format. "
         "Fastest pair writes answers on the board.",
     ]),
     "</div>",
-    stage("Stage 6 — Academic Discussion post (30 min)", [
-        "Task intro (3 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
+    stage("Stage 7 — Academic Discussion post (20 min)", [
+        "Task intro (2 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
         f"repeat of {POST1[0]}'s or {POST2[0]}'s post.",
-        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 5 structures and two "
+        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 6 structures and two "
         "Worksheet 2 words.",
-        "Peer review (7 min): swap papers. Partners use the checklist and underline every Worksheet 5 structure "
+        "Peer review (4 min): swap papers. Partners use the checklist and underline every Worksheet 6 structure "
         "they find.",
-        "Class upgrade (10 min): copy two or three anonymous sentences onto the board and improve them together. "
-        "Then show the model answer from the key.",
+        "Class upgrade (4 min): copy two anonymous sentences onto the board and improve them together. Then show "
+        "the model answer from the key.",
     ]),
-    stage("Stage 7 — Listen and Repeat + homework set-up (10 min)", [
+    stage("Stage 8 — Listen and Repeat + homework set-up (10 min)", [
         "Read the seven sentences in Script C aloud, one at a time. Students repeat exactly, chorally first, then "
         f"two or three individuals per sentence (6 min). Sentences get longer, so watch for dropped words and {REPEAT_WATCH}.",
-        f"Homework set-up (4 min): go through the email task on Worksheet 7. {HW_SETUP}",
+        f"Homework set-up (4 min): go through the email task on Worksheet 8. {HW_SETUP}",
     ]),
-    "<p><b>Homework.</b> Worksheet 7, Write an Email (about 120 words).</p>",
+    "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
 )
 
 # ── Answer Key ──
@@ -668,15 +940,16 @@ key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              widths=["5%", "7%", "13%", "75%"])
 answer_key = ws(
     header(TOPIC, "Answer Key", "Answer Key",
-           "Answers for Worksheets 2, 3, 5 and 6. Worksheets 1, 4 and 7 are open tasks with no fixed answers.",
+           "Answers for Worksheets 2, 3, 4, 6 and 7. Worksheets 1, 5 and 8 are open tasks with no fixed answers.",
            outline=True),
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
-    kcard("3B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("3C", "Listening — note frame (sample)", frame_key),
-    kcard("3D", "Listening — questions", key_3d),
-    kgrid(kcard("5A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("5C", "Build a Sentence", nlist(KEY_5C))),
-    kcard("5B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
-    kcard("6", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
+    READ_KEYCARD,
+    kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
+    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4D", "Listening — questions", key_3d),
+    kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
+    kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
+    kcard("7", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
           f'<p class="serif">{MODEL_POST}</p><div class="why">{MODEL_WHY}</div>'),
 )
 
@@ -705,7 +978,7 @@ scripts = ws(
     "paragraph break. In Script C, leave 5 seconds after each sentence, 7–8 seconds for sentences 6 and 7.</p>",
     '<p><b>Text-to-speech backup.</b> In Edge, select Script A and right-click → Read aloud selection, with a '
     '"Microsoft … Online (Natural)" US English voice at 0.95× speed. Test it on the classroom speakers first.</p>',
-    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 3, to match test conditions.</p>",
+    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 4, to match test conditions.</p>",
 )
 
 TEACHER = [overview, steps, answer_key, scripts]

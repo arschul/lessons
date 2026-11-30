@@ -1,4 +1,4 @@
-"""Urban Heat Islands — Advanced (B2+/C1) TOEFL lesson.
+"""Urban Heat Islands — Advanced (B2+/C1) TOEFL + IELTS reading lesson.
 
 Builds:
   advanced/Urban_Heat_Islands_Student_Pack.pdf
@@ -98,7 +98,7 @@ frame_rows = [["Cause 1", "", ""], ["Cause 2", "", ""], ["Cause 3", "", ""], ["W
 ex_row = [("Example:<br>Definition", "ex"), ("city ↑ warmer than countryside around it", "ex"),
           ("few °C on avg.; up to ~10 °C on calm, clear nights", "ex")]
 ws3 = ws(
-    sec(3, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note-taking"),
     part("A", "Before you listen. What do you think makes cities hotter than the countryside? Write two ideas."),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
@@ -165,7 +165,7 @@ def mc(q, opts):
 
 
 ws3q = ws(
-    sec(3, "Academic lecture — questions", "Listening"),
+    sec(4, "Academic lecture — questions", "Listening"),
     part("D", "Use your notes only. Circle the best answer (a, b, c or d)."),
     nlist([mc(q, o) for q, o in QS], cls="two"),
 )
@@ -203,14 +203,14 @@ cards_html = "".join(
      "results? Who benefits most? What happens if it fails?</p>"
      "<p>At the end, choose ONE option and explain your decision in 30 seconds.</p></div>")
 ws4 = ws(
-    sec(4, "City council debate", "Speaking · Groups"),
+    sec(5, "City council debate", "Speaking · Groups"),
     part("A", "60-second summary."),
     "<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: what an "
     "urban heat island is, two causes, who is most affected, and the professor's conclusion.</p>",
     part("B", "Role cards."),
     note("How the debate works", [
         "Read the situation below. Your teacher gives you ONE card.",
-        "<b>Advocates:</b> read your card and plan a 1-minute pitch (4 min). <b>Chair:</b> plan your questions.",
+        "<b>Advocates:</b> read your card and plan a 1-minute pitch (2 min). <b>Chair:</b> plan your questions.",
         "Each advocate pitches for 1 minute. Use your strengths and answer the criticism before anyone else says it.",
         "Open discussion: the Chair asks hard questions and advocates respond to each other.",
         "The Chair chooses ONE option and explains the decision in 30 seconds.",
@@ -251,7 +251,7 @@ BUILD = [
     "that / the downside / is / trees / take years / to grow",
 ]
 ws5 = ws(
-    sec(5, "Hedging and concession", "Grammar"),
+    sec(6, "Hedging and concession", "Grammar"),
     part("A", "Discovery. Underline the words that make each statement less absolute or that admit a weakness."),
     ex("Example: On average, the difference <b>may be</b> just a few degrees."),
     nlist(DISCOVERY, cls="tight"),
@@ -280,7 +280,7 @@ CHECKS_L = ["States a clear position early", "Adds a new idea, not a repeat of M
             "Supports it with a reason and a specific example", "Uses at least two hedges (underline them)"]
 CHECKS_R = ["Uses at least one concession", "Uses at least two words from Worksheet 2", "100 words or more"]
 ws6 = ws(
-    sec(6, "Academic Discussion post", "Writing · 10 min"),
+    sec(7, "Academic Discussion post", "Writing · 10 min"),
     "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two hedges and one concession.</p>",
     '<div class="bar"><b>Professor Alvarez:</b> Many cities are considering laws that would require cool '
     "roofs or green roofs on all new buildings. Supporters say this is the most effective way to fight urban "
@@ -302,7 +302,7 @@ ws6 = ws(
 
 # 7 — Homework
 ws7 = ws(
-    sec(7, "Homework — Write an Email", "About 120 words"),
+    sec(8, "Homework — Write an Email", "About 120 words"),
     '<div class="bar">Your city council is asking residents for ideas to reduce summer heat. Write an email '
     "to Councilor Ribeiro. In your email:"
     '<ul style="margin:2pt 0 0;padding-left:14pt">'
@@ -315,7 +315,286 @@ ws7 = ws(
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws3, ws3q, ws4, ws5, ws6, ws7]
+# ── Reading passage (Worksheet 3) ──
+READ_TITLE = "Reading the Thermometer"
+READ_SUB = "Two centuries of research into why cities are warmer"
+READ = [
+    ("A", "In the early nineteenth century, a London pharmacist named Luke Howard began keeping a remarkably careful "
+          "weather diary. Howard is best remembered today for giving clouds the names we still use, such as cumulus "
+          "and stratus, but his temperature records may be his more important legacy. For years he compared readings "
+          "taken in the city with readings from the surrounding countryside, and in his book <i>The Climate of "
+          "London</i>, published between 1818 and 1820, he reported that the city was consistently warmer. The "
+          "difference, he noticed, was smallest during the day and largest at night. He had no university position "
+          "and no modern instruments, yet his conclusion has been confirmed by almost every study since."),
+    ("B", "For more than a century after Howard, progress was slow. Official weather stations were few, and many were "
+          "deliberately placed in open fields or, later, at airports, precisely to avoid the influence of buildings. "
+          "In 1927 the Austrian scientist Wilhelm Schmidt tried a different approach: he mounted a thermometer on a "
+          "car and drove across Vienna, taking readings as he went. These mobile surveys showed something fixed "
+          "stations could not. Urban heat was not spread evenly across a city; it rose and fell from one district to "
+          "the next, and sometimes from one street to the next."),
+    ("C", "The arrival of satellites in the 1970s seemed to offer a complete picture at last. Instruments in orbit can "
+          "measure the heat given off by every roof, road and park in a city in a single image. However, these images "
+          "record the temperature of surfaces, not of the air. On a sunny afternoon, a dark roof can be thirty degrees "
+          "hotter than the air a few meters above it. Researchers therefore distinguish between a surface heat island "
+          "and an air heat island. The two are related, but a satellite map can make some neighborhoods look far more "
+          "extreme than the air there really is, and it says little about conditions at night, when the air heat "
+          "island is strongest."),
+    ("D", "Because people breathe the air rather than the road surface, scientists have looked for cheaper ways to measure "
+          "air temperature where people actually live. Since the late 2010s, many cities have run heat-mapping "
+          "campaigns that depend on volunteers. On one of the hottest days of the year, residents attach low-cost "
+          "sensors to their cars or bicycles and follow set routes in the morning, afternoon and evening. Thousands of "
+          "readings are then combined into a detailed map. The results have often surprised local officials: "
+          "neighborhoods only a few kilometers apart can differ by as much as ten degrees Celsius. The hottest areas "
+          "tend to combine large paved surfaces with very few trees, and they are disproportionately home to "
+          "lower-income residents."),
+    ("E", "Some cities have used such evidence to act. In Medellín, Colombia, planners identified streets and "
+          "waterways that trapped heat and, beginning in 2016, converted them into a network of green corridors "
+          "planted with trees, shrubs and climbing plants. The program also trained residents from disadvantaged "
+          "backgrounds as gardeners to maintain the new planting. City officials report that temperatures along the "
+          "corridors have fallen by around two degrees, and the project has received international awards. Its "
+          "supporters point out that the corridors cost far less than the large engineering projects many cities "
+          "consider, although trees need years of care before they provide full shade."),
+    ("F", "The need for this kind of action is growing. As climate change makes heat waves more frequent, the extra "
+          "warmth of cities will be added to temperatures that are already dangerous. Many researchers now argue that "
+          "the main challenge is no longer measurement. Two centuries after Howard first noticed that London was "
+          "warmer than its surroundings, the causes of urban heat are well understood; what remains uncertain is "
+          "whether cities will use that knowledge quickly enough. Data, they insist, only matters if it changes what "
+          "gets built."),
+]
+RTASKS = [
+    {"type": "headings",
+     "list": ["Taking measurements on the move", "Old knowledge, new urgency",
+              "The value of an amateur's careful records", "A view from space, and its limits",
+              "How heat affects human health", "Volunteers fill the gaps in the data",
+              "A city that turned its roads into shade", "Experts disagree over satellite accuracy"],
+     "ex": ("A", 2),
+     "items": [
+         {"q": "B", "a": "i", "p": "B", "quote": "he mounted a thermometer on a car and drove across Vienna",
+          "why": "The paragraph is about mobile car surveys. Not iii: the careful amateur is Howard, in A. Not viii: "
+                 "satellites appear only in C."},
+         {"q": "C", "a": "iv", "p": "C",
+          "quote": "these images record the temperature of surfaces, not of the air",
+          "why": "Satellites are useful but limited. Not viii: no experts disagree; the paragraph explains what the "
+                 "images can and cannot show."},
+         {"q": "D", "a": "vi", "p": "D", "quote": "many cities have run heat-mapping campaigns that depend on volunteers",
+          "why": "Volunteers collect cheap air readings. Not v: the paragraph mentions where people live, but says "
+                 "nothing about illness or the body."},
+         {"q": "E", "a": "vii", "p": "E", "quote": "converted them into a network of green corridors",
+          "why": "Medellín planted streets and waterways. Not ii: E describes one city's action, not the general "
+                 "urgency of the problem."},
+         {"q": "F", "a": "ii", "p": "F",
+          "quote": "the causes of urban heat are well understood; what remains uncertain is whether cities will use "
+                   "that knowledge quickly enough",
+          "why": "Knowledge since Howard (old) plus climate change (urgency). Not v: heat waves are called dangerous, "
+                 "but health effects are not the topic."},
+     ]},
+    {"type": "tfng",
+     "ex": ("Luke Howard compared temperatures in London with those outside the city.", "TRUE"),
+     "items": [
+         {"q": "Howard found that the city was warmest compared with the countryside during the day.", "a": "FALSE",
+          "p": "A", "quote": "was smallest during the day and largest at night",
+          "why": "The passage says the opposite: the difference was largest at night."},
+         {"q": "Wilhelm Schmidt's method was soon adopted by scientists in other countries.", "a": "NOT GIVEN",
+          "p": "B", "quote": "In 1927 the Austrian scientist Wilhelm Schmidt tried a different approach",
+          "why": "We learn what Schmidt did in Vienna, but nothing about whether others copied him."},
+         {"q": "Satellite images show the temperature of surfaces rather than of the air people breathe.",
+          "a": "TRUE", "p": "C", "quote": "these images record the temperature of surfaces, not of the air",
+          "why": "A direct paraphrase. It is not FALSE: the paragraph never says satellites measure air temperature."},
+         {"q": "Many researchers believe that collecting more data is now the main challenge.", "a": "FALSE",
+          "p": "F", "quote": "the main challenge is no longer measurement",
+          "why": "Researchers say the opposite: the challenge is action, not more measurement."},
+     ]},
+    {"type": "summary",
+     "title": "Mapping heat street by street",
+     "box": [("A", "volunteers"), ("B", "surprising"), ("C", "shade"), ("D", "lower-income"), ("E", "fallen"),
+             ("F", "wealthy"), ("G", "risen"), ("H", "satellites"), ("I", "predictable"), ("J", "wind")],
+     "ex": "A",
+     "text": "In many cities, {0} attach low-cost sensors to cars and bicycles and follow set routes on a hot day. "
+             "The maps they produce are often {1}: areas a few kilometers apart can differ by ten degrees. The "
+             "hottest places have large paved surfaces and little {2}, and many of the people who live there are "
+             "{3}. In Medellín, green corridors were planted along streets and waterways, and officials say "
+             "temperatures there have {4}.",
+     "items": [
+         {"a": "B", "p": "D", "quote": "The results have often surprised local officials",
+          "why": "Results that surprise people are <i>surprising</i>; <i>predictable</i> (I) means the opposite."},
+         {"a": "C", "p": "D", "quote": "large paved surfaces with very few trees",
+          "why": "Few trees means little <i>shade</i>. <i>Wind</i> (J) is never mentioned."},
+         {"a": "D", "p": "D", "quote": "disproportionately home to lower-income residents",
+          "why": "<i>Wealthy</i> (F) is the opposite of what the passage says."},
+         {"a": "E", "p": "E", "quote": "temperatures along the corridors have fallen by around two degrees",
+          "why": "<i>Risen</i> (G) contradicts the passage. Fits grammatically after <i>have</i>."},
+     ]},
+]
+
+# ── Academic Reading (IELTS Academic task types) ──────────────────────────────
+RTYPE_NAMES = {
+    "tfng": "True / False / Not Given", "headings": "Matching headings",
+    "matchinfo": "Matching information", "features": "Matching features",
+    "sentcomp": "Sentence completion", "summary": "Summary completion",
+    "mc": "Multiple choice", "short": "Short-answer questions",
+    "table": "Table completion", "flow": "Flow-chart completion",
+}
+ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
+BLANK = '<span class="inline-line" style="min-width:{}pt">&nbsp;</span>'
+
+
+def _gap(n, w=70):
+    return f"<b>{n}</b> " + BLANK.format(w)
+
+
+def _exgap(a):
+    return f'<span class="serif" style="font-style:italic;color:#8a8a8a">(0) <b>{a}</b></span>'
+
+
+def _fill(text, start, ex_ans=None, w=70):
+    """Replace {0} with the example answer and {1}, {2}… with numbered gaps (local index → question number)."""
+    if ex_ans is not None:
+        text = text.replace("{0}", _exgap(ex_ans))
+    for k in range(1, 21):  # each table cell / flow step holds only some of the gaps
+        text = text.replace("{%d}" % k, _gap(start + k - 1, w))
+    return text
+
+
+def _rows(items, start, ans_w=60):
+    """Numbered statements, each followed by an answer blank."""
+    return nlist([f'{it["q"]} &nbsp;' + BLANK.format(ans_w) for it in items], start=start, cls="tight")
+
+
+TFNG_NOTE = ('<div class="note" style="padding:4pt 9pt"><b>TRUE</b> if the statement agrees with the information'
+             ' &nbsp;·&nbsp; <b>FALSE</b> if the statement contradicts the information &nbsp;·&nbsp; '
+             '<b>NOT GIVEN</b> if there is no information on this</div>')
+
+
+def rtask_html(t, start, letter):
+    n = len(t["items"])
+    end = start + n - 1
+    q = f"Questions {start}–{end}"
+    ty, items = t["type"], t["items"]
+    if ty == "tfng":
+        return (part(letter, f"{q}. Do the following statements agree with the information given in the passage? "
+                             "Write TRUE, FALSE or NOT GIVEN.")
+                + TFNG_NOTE + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start))
+    if ty == "headings":
+        exl, exi = t["ex"]
+        heads = "".join(
+            f'<div><b style="display:inline-block;width:20pt;color:#8a8a8a">{ROMAN[i]}</b>'
+            + (f"<s>{h}</s>" if i == exi else h) + "</div>" for i, h in enumerate(t["list"]))
+        paras = ", ".join(it["q"] for it in items)
+        return (part(letter, f"{q}. The passage has paragraphs {READ[0][0]}–{READ[-1][0]}. Choose the correct heading "
+                             f"for paragraphs {items[0]['q']}–{items[-1]['q']} from the list below. Write the correct "
+                             f"number, i–{ROMAN[len(t['list']) - 1]}. You will not use every heading.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of headings</div>{heads}</div>'
+                + ex(f"Example: Paragraph {exl} → <b>{ROMAN[exi]}</b>")
+                + nlist([f"Paragraph {it['q']} &nbsp;" + BLANK.format(50) for it in items], start=start, cls="tight"))
+    if ty == "matchinfo":
+        return (part(letter, f"{q}. Which paragraph contains the following information? Write the correct letter, "
+                             f"{READ[0][0]}–{READ[-1][0]}. You may use any letter more than once.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "features":
+        ppl = "".join(f'<div><b style="display:inline-block;width:14pt">{l}</b>{p}</div>' for l, p in t["people"])
+        last = t["people"][-1][0]
+        return (part(letter, f"{q}. Look at the following statements and the list of people below. Match each "
+                             f"statement with the correct person, A–{last}. You may use any letter more than once.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of people</div>{ppl}</div>'
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "sentcomp":
+        return (part(letter, f"{q}. Complete the sentences below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0].replace('___', '<b>' + t['ex'][1] + '</b>')}")
+                + nlist([it["q"].replace("___", BLANK.format(80)) for it in items], start=start, cls="tight"))
+    if ty == "summary":
+        box = [f"{l}\u00a0{w}" for l, w in t["box"]]
+        exl = t["ex"]
+        struck = {f"{l}\u00a0{w}" for l, w in t["box"] if l == exl}
+        return (part(letter, f"{q}. Complete the summary using the list of words, A–{t['box'][-1][0]}, below. Write "
+                             "the correct letter. You will not use every word.")
+                + wordbox(box, struck=struck)
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 3pt">{t["title"]}</div>'
+                + f'<p style="text-align:justify;line-height:2.1">{_fill(t["text"], start, exl, 34)}</p>')
+    if ty == "mc":
+        def mcq(qq, opts):
+            return ('<div style="display:inline-block;width:100%">' + qq + '<div class="opts">'
+                    + "<br>".join(f"{l} &nbsp;{o}" for l, o in zip("ABCD", opts)) + "</div></div>")
+        eq, eo, ea = t["ex"]
+        return (part(letter, f"{q}. Choose the correct letter, A, B, C or D.")
+                + ex(f"Example: 0. {eq} → <b>{ea}</b> ({eo['ABCD'.index(ea)]})")
+                + nlist([mcq(it["q"], it["opts"]) for it in items], start=start, cls="two"))
+    if ty == "short":
+        return (part(letter, f"{q}. Answer the questions below. Choose NO MORE THAN {t.get('limit', 'THREE WORDS AND/OR A NUMBER')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>")
+                + nlist([f'{it["q"]}<br>' + BLANK.format(150) for it in items], start=start, cls="tight"))
+    if ty == "table":
+        rows = [[(_fill(c, start, t["ex"]) if j else c) for j, c in enumerate(r)] for r in t["rows"]]
+        return (part(letter, f"{q}. Complete the table below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} from "
+                             "the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 0">{t["title"]}</div>'
+                + tbl(t["head"], rows, widths=t.get("widths")))
+    if ty == "flow":
+        boxes = '<div style="text-align:center;color:#8a8a8a;line-height:1">↓</div>'.join(
+            f'<div style="border:0.7pt solid #9a9a9a;border-radius:4pt;padding:4pt 8pt;margin:0 50pt">'
+            f'{_fill(s, start, t["ex"])}</div>' for s in t["steps"])
+        return (part(letter, f"{q}. Complete the flow-chart below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 4pt">{t["title"]}</div>' + boxes)
+    raise ValueError(ty)
+
+
+_rs = []
+_n = 1
+for _i, _t in enumerate(RTASKS):
+    _rs.append(rtask_html(_t, _n, "ABC"[_i]))
+    _t["start"] = _n
+    _n += len(_t["items"])
+assert _n == 14, f"reading must have 13 questions, has {_n - 1}"
+
+ws_read = ws(
+    sec(3, "Academic reading", "Reading · 20 min"),
+    "<p>You should spend about <b>20 minutes</b> on <b>Questions 1–13</b>, which are based on the passage below. "
+    "The questions are on the next page.</p>",
+    f'<div class="serif" style="font-weight:bold;font-size:12pt;text-align:center;margin:8pt 0 1pt">{READ_TITLE}</div>',
+    f'<div class="muted" style="text-align:center;font-style:italic;margin-bottom:6pt">{READ_SUB}</div>',
+    "".join(f'<div style="display:flex;margin:0 0 5pt"><b style="flex:0 0 14pt;font-size:9pt">{l}</b>'
+            f'<div style="flex:1;text-align:justify">{p}</div></div>' for l, p in READ),
+)
+ws_readq = ws(sec(3, "Academic reading — questions", "Reading"), *_rs)
+ws_readq = ws_readq.replace('<span class="n">', '<span class="n" style="flex:0 0 19pt">')
+
+READ_TYPES = ", ".join(RTYPE_NAMES[t["type"]] for t in RTASKS)
+
+
+def _key_table():
+    cg = "".join(f'<col style="width:{w}">' for w in ["4%", "13%", "41%", "42%"])
+    th = "".join(f"<th>{h}</th>" for h in ["#", "Ans.", "Evidence (paragraph: text)", "Why other answers are wrong"])
+    trs = []
+    for t in RTASKS:
+        trs.append(f'<tr><td colspan="4" style="background:#f6f6f6"><b>Questions {t["start"]}–'
+                   f'{t["start"] + len(t["items"]) - 1} · {RTYPE_NAMES[t["type"]]}</b></td></tr>')
+        for k, it in enumerate(t["items"]):
+            trs.append(f'<tr style="page-break-inside:avoid"><td class="n">{t["start"] + k}</td><td><b>{it["a"]}</b></td>'
+                       f'<td><b>{it["p"]}</b>: “{it["quote"]}”</td><td>{it["why"]}</td></tr>')
+    return (f'<table class="t compact"><colgroup>{cg}</colgroup><thead><tr>{th}</tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table>')
+
+
+key_read = _key_table()
+# the reading key is long: let it run on to the next page instead of leaving a gap
+READ_KEYCARD = kcard("3", "Reading — answers and evidence", key_read).replace(
+    '<div class="kcard ', '<div style="page-break-inside:auto" class="kcard ', 1)
+
+READ_STAGE = [
+    "Lead-in and gist (2 min): students cover the questions page, read the title and the first sentence of each "
+    "paragraph, and tell a partner in one sentence what the passage is about.",
+    f"Timed task (20 min): exam conditions, no dictionaries. Questions 1–13 use three IELTS Academic task types: "
+    f"{READ_TYPES}. Before the timer starts, remind students that <b>FALSE</b> means the passage says the "
+    "opposite, while <b>NOT GIVEN</b> means it says nothing either way; and that completion answers must be "
+    "copied from the passage, spelled correctly and within the word limit. Each task has an example (0).",
+    "Check (3 min): read out the answers. Students mark their own work, then go through only the items most "
+    "of the class missed, using the evidence and the explanations in the key.",
+]
+
+
+STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -325,48 +604,49 @@ overview = ws(
     sec("i", "Lesson overview", "2h15"),
     tbl(["Item", "Detail"], [
         ["Level", "B2+ / C1"],
-        ["Total time", "75 min + 15 min break + 60 min"],
+        ["Total time", "85 min + 15 min break + 50 min"],
         ["Topic", "Urban heat islands: why cities are hotter than the countryside, and what to do about it"],
-        ["Skills", "Speaking, vocabulary, listening, grammar, writing"],
+        ["Skills", "Speaking, vocabulary, reading, listening, grammar, writing"],
         ["Grammar focus", "Hedging and concession in academic English"],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
     ], widths=["24%", "76%"]),
     "<p><b>Aims.</b> By the end of the lesson, students can take structured notes on a 4-minute lecture, "
     "summarize it in 60 seconds, use 10 topic words with correct collocations, and write a hedged, 100+ word "
     "academic discussion post in 10 minutes.</p>",
     "<p><b>Materials.</b> One student pack per student, the lecture audio (see Audio) or Script A to read "
     "aloud, a timer, and phones for optional self-recording.</p>",
-    "<p><b>Prep (10 min).</b> Print one student pack per student, cut up the debate role cards (Worksheet 4), "
+    "<p><b>Prep (10 min).</b> Print one student pack per student, cut up the debate role cards (Worksheet 5), "
     "and test the audio on the classroom speakers.</p>",
-    sec("ii", "Teacher plan", "7 stages"),
-    "<p>Seven stages: four before the break (75 min) and three after (60 min). Every stage reuses the lecture "
-    "content, so vocabulary and ideas recycle across all skills.</p>",
+    sec("ii", "Teacher plan", "8 stages"),
+    "<p>Eight stages: five before the break (85 min) and three after (50 min). The reading and the lecture "
+    "share the topic, so vocabulary and ideas recycle across all skills.</p>",
     tbl(["#", "Stage", "Time", "Skill", "Interaction", "Material"], [
-        ["1", "Interview warm-up", "10 min", "Speaking", "Pairs", "Worksheet 1"],
+        ["1", "Interview warm-up", "5 min", "Speaking", "Pairs", "Worksheet 1"],
         ["2", "Topic vocabulary", "15 min", "Vocabulary, reading", "Individual, then pairs", "Worksheet 2"],
-        ["3", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 3, audio"],
-        ["4", "Summary + city council debate", "25 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 4"],
+        ["3", "Academic reading", "25 min", "Reading (IELTS)", "Individual, then whole class", "Worksheet 3"],
+        ["4", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 4, audio"],
+        ["5", "Summary + city council debate", "15 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 5"],
         ["—", "Break", "15 min", "—", "—", "—"],
-        ["5", "Hedging and concession", "20 min", "Grammar", "Pairs", "Worksheet 5"],
-        ["6", "Academic Discussion post", "30 min", "Writing", "Individual, pairs, whole class", "Worksheet 6"],
-        ["7", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
-         "Script C, Worksheet 7"],
+        ["6", "Hedging and concession", "20 min", "Grammar", "Pairs", "Worksheet 6"],
+        ["7", "Academic Discussion post", "20 min", "Writing", "Individual, pairs, whole class", "Worksheet 7"],
+        ["8", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
+         "Script C, Worksheet 8"],
     ], widths=["5%", "27%", "10%", "17%", "23%", "18%"]),
     first=True,
 )
 
 steps = ws(
-    '<div class="block">Block 1 (75 min)</div>',
-    stage("Stage 1 — Interview warm-up (10 min)", [
+    '<div class="block">Block 1 (85 min)</div>',
+    stage("Stage 1 — Interview warm-up (5 min)", [
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
-        'A asks B questions 1–5 on Worksheet 1, then they swap. Keep time and call "switch" every 45 seconds. '
-        "With a short class, use questions 1–3 only.",
+        'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
+        'call "switch" every 45 seconds.',
         "After each answer, the speaker jots down a few key words in the space; the listener notes one strong "
         "phrase and one moment of hesitation.",
-        "Feedback (2 min): ask two or three students for the strongest phrase they heard. Board useful language "
-        "for later.",
+        "Feedback (1 min): ask two students for the strongest phrase they heard. Board useful language for later.",
     ]),
     stage("Stage 2 — Topic vocabulary (15 min)", [
         "Students match the 10 words to their definitions alone (5 min). Item 0 (<i>urban</i> — k) is the example.",
@@ -377,7 +657,8 @@ steps = ws(
         "Quick check (2 min). Point out the clues that decide each gap: <i>can ___ the problem, making hot "
         "streets even hotter</i> (exacerbate, not mitigate).",
     ]),
-    stage("Stage 3 — Academic lecture (25 min)", [
+    stage("Stage 3 — Academic reading (25 min)", READ_STAGE),
+    stage("Stage 4 — Academic lecture (25 min)", [
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): play the audio once. Students write the main idea in one sentence (Part B).",
         'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
@@ -387,19 +668,19 @@ steps = ws(
         "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
-    stage("Stage 4 — Summary + city council debate (25 min)", [
-        "60-second summary (8 min): 1 minute to plan from notes, then students summarize the lecture to a "
-        "partner, timed, and swap. If phones are allowed, they record themselves.",
-        "Debate set-up (3 min): groups of up to six. Read the five \"How the debate works\" steps and the example pitch opening aloud. Hand out the role cards: five advocates (Trees, Cool roofs, "
+    stage("Stage 5 — Summary + city council debate (15 min)", [
+        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "partner, timed, and swap.",
+        "Debate set-up (2 min): groups of up to six. Read the five \"How the debate works\" steps and the example pitch opening aloud. Hand out the role cards: five advocates (Trees, Cool roofs, "
         "Green roofs, Cool pavements, Cooling centers) and one Council Chair. With smaller groups, leave out "
         "Cool pavements first, then Cooling centers.",
-        "Prep (4 min): advocates read their card and prepare a 1-minute pitch. The Chair prepares questions.",
-        "Debate (8 min): each advocate pitches (1 min), then open discussion. The Chair must pick one option and "
+        "Prep (2 min): advocates read their card and prepare a 1-minute pitch. The Chair prepares questions.",
+        "Debate (7 min): each advocate pitches (1 min), then open discussion. The Chair must pick one option and "
         "justify the decision in 30 seconds.",
-        "Feedback (2 min): each Chair announces the decision and the deciding reason.",
+        "Feedback (1 min): each Chair announces the decision and the deciding reason.",
     ]),
-    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (60 min)</div>',
-    stage("Stage 5 — Hedging and concession (20 min)", [
+    '<div class="block" style="margin-top:10pt;page-break-after:avoid">Break (15 min) · Block 2 (50 min)</div>',
+    stage("Stage 6 — Hedging and concession (20 min)", [
         "Discovery (5 min): students underline the hedging and concession language in the six lecture extracts "
         "in Part A.",
         "Concept check (3 min): ask \"Is the professor sure? Why might a scientist avoid saying 'always'?\" Board "
@@ -409,22 +690,22 @@ steps = ws(
         "Build a Sentence (5 min): go through the three \"How to build a sentence\" steps and the example, then students reorder the five scrambled sentences in Part C, a direct copy of the "
         "TOEFL task format. Fastest pair writes answers on the board.",
     ]),
-    stage("Stage 6 — Academic Discussion post (30 min)", [
-        "Task intro (3 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
+    stage("Stage 7 — Academic Discussion post (20 min)", [
+        "Task intro (2 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
         "repeat of Maya's or Lucas's post.",
         "Timed writing (10 min): strict timer. Minimum 100 words, at least two hedges and one concession.",
-        "Peer review (7 min): swap papers. Partners use the checklist and underline every hedge they find.",
-        "Class upgrade (10 min): copy two or three anonymous sentences onto the board and improve them together. "
-        "Then show the model answer from the key.",
+        "Peer review (4 min): swap papers. Partners use the checklist and underline every hedge they find.",
+        "Class upgrade (4 min): copy two anonymous sentences onto the board and improve them together. Then show "
+        "the model answer from the key.",
     ]),
-    stage("Stage 7 — Listen and Repeat + homework set-up (10 min)", [
+    stage("Stage 8 — Listen and Repeat + homework set-up (10 min)", [
         "Read the seven sentences in Script C aloud, one at a time (or play them). Students repeat exactly, "
         "chorally first, then two or three individuals per sentence (6 min). Sentences get longer, so watch for "
         "dropped words and stress.",
-        "Homework set-up (4 min): go through the email task on Worksheet 7. Elicit one hot place in the "
+        "Homework set-up (4 min): go through the email task on Worksheet 8. Elicit one hot place in the "
         "students' own neighborhoods and which solution would suit it.",
     ]),
-    "<p><b>Homework.</b> Worksheet 7, Write an Email (about 120 words).</p>",
+    "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
 )
 
 # ── Answer Key ──
@@ -494,17 +775,18 @@ model_post = (
 )
 answer_key = ws(
     header(TOPIC, "Answer Key", "Answer Key",
-           "Answers for Worksheets 2, 3, 5 and 6. Worksheets 1, 4 and 7 are open tasks with no fixed answers.",
+           "Answers for Worksheets 2, 3, 4, 6 and 7. Worksheets 1, 5 and 8 are open tasks with no fixed answers.",
            outline=True),
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
-    kcard("3B", "Listening — main idea (sample)",
+    READ_KEYCARD,
+    kcard("4B", "Listening — main idea (sample)",
           "<p style='margin:0'>Cities are warmer than surrounding rural areas because of dark surfaces, lack of "
           "vegetation and waste heat; this harms vulnerable people most, and no single solution is enough.</p>"),
-    kcard("3C", "Listening — note frame (sample)", frame_key),
-    kcard("3D", "Listening — questions", key_3d),
-    kgrid(kcard("5A", "Hedging — discovery", key_5a), kcard("5C", "Build a Sentence", key_5c)),
-    kcard("5B", "Hedging — rewrites (sample answers; accept any accurate hedge)", key_5b),
-    kcard("6", "Model Academic Discussion post (about 130 words)", model_post),
+    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4D", "Listening — questions", key_3d),
+    kgrid(kcard("6A", "Hedging — discovery", key_5a), kcard("6C", "Build a Sentence", key_5c)),
+    kcard("6B", "Hedging — rewrites (sample answers; accept any accurate hedge)", key_5b),
+    kcard("7", "Model Academic Discussion post (about 130 words)", model_post),
 )
 
 # ── Scripts ──
@@ -588,7 +870,7 @@ scripts = ws(
     "1.05× for a challenge. Repeat gap 5 seconds; use 7–8 seconds for sentences 6 and 7.</p>",
     '<p><b>Best voices.</b> In Edge, pick a "Microsoft … Online (Natural)" US English voice. In Chrome, pick '
     '"Google US English". Test the voice on the classroom speakers before the lesson.</p>',
-    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 3, to match test conditions. "
+    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 4, to match test conditions. "
     "Backup: in Edge, select Script A in the doc and right-click → Read aloud selection, or read it live.</p>",
 )
 

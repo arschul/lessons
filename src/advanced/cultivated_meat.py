@@ -1,4 +1,4 @@
-"""Cultivated Meat — will meat grown from cells replace meat from farms? — Advanced (B2+/C1) TOEFL lesson.
+"""Cultivated Meat — will meat grown from cells replace meat from farms? — Advanced (B2+/C1) TOEFL + IELTS reading lesson.
 
 Builds:
   advanced/Cultivated_Meat_Student_Pack.pdf
@@ -162,7 +162,7 @@ HOW_TITLE = "How the press conference works"
 HOW_STEPS = [
     "Read the situation below. Your teacher gives you ONE card.",
     "<b>Company:</b> plan a 1-minute opening statement. <b>Journalists:</b> plan three questions. <b>Moderator:</b> "
-    "plan the order (4 min).",
+    "plan the order (2 min).",
     "The CEO gives a 1-minute opening statement. Then the journalists ask questions, and the company answers.",
     "Say how certain you are about the future (<i>bound to, likely to, may well, unlikely to</i>).",
     "The Moderator announces whether the company convinced the room and explains why in 30 seconds.",
@@ -197,14 +197,14 @@ CHAIR = ("Chair", "Press Conference Moderator",
 USEFUL = ("Prices are bound to… / We're likely to… / It's unlikely that… / Could you be more specific? / With respect, "
           "that doesn't answer my question.")
 STAGE4 = [
-    "Press conference set-up (3 min): groups of up to six. Read the five steps and the example question aloud. Hand "
+    "Press conference set-up (2 min): groups of up to six. Read the five steps and the example question aloud. Hand "
     "out the role cards: two company representatives (CEO, Chief scientist), three journalists (Environment, Farming, "
     "Consumer) and one Moderator. With smaller groups, leave out the Farming reporter first, then the Chief scientist.",
-    "Prep (4 min): the company plans an opening statement; journalists plan three questions each; the Moderator plans "
+    "Prep (2 min): the company plans an opening statement; journalists plan three questions each; the Moderator plans "
     "the order.",
-    "Press conference (8 min): the CEO opens (1 min), then the journalists ask questions and the company answers. The "
+    "Press conference (7 min): the CEO opens (1 min), then the journalists ask questions and the company answers. The "
     "Moderator must decide whether the company convinced the room and explain why in 30 seconds.",
-    "Feedback (2 min): each Moderator announces the verdict and the deciding moment.",
+    "Feedback (1 min): each Moderator announces the verdict and the deciding moment.",
 ]
 
 GRAM_TITLE = "Future forms and certainty"
@@ -380,6 +380,279 @@ REPEAT = [
     "It's unlikely to replace traditional meat in the next ten years, but it may well become common later.",
 ]
 
+# ── Reading passage (Worksheet 3) ──
+def I(q, a, p, quote, why, opts=None):
+    d = {"q": q, "a": a, "p": p, "quote": quote, "why": why}
+    if opts:
+        d["opts"] = opts
+    return d
+
+
+READ_TITLE = "Growing Pains"
+READ_SUB = "The long road from laboratory to dinner plate"
+READ = [
+    ("A", "The idea of growing meat without animals is older than many people realize. In a 1931 essay, Winston "
+          "Churchill predicted that within fifty years people would no longer need to raise a whole chicken just to "
+          "eat its breast or wing; instead, the parts would be grown separately. His timing was wrong, but the idea "
+          "survived. For most of the twentieth century, however, growing animal cells outside the body was mainly a "
+          "tool for medical research, not food. Only in the early 2000s did scientists begin to treat it seriously "
+          "as a way of producing meat." " Early experiments produced only tiny pieces of tissue, far from anything that looked like a meal."),
+    ("B", "One of the biggest technical problems involves what the cells are fed. To multiply, cells need a liquid "
+          "called a growth medium, containing sugars, amino acids, vitamins and signals that tell them to divide. For "
+          "decades, laboratories used fetal bovine serum, taken from the blood of unborn calves at slaughterhouses. "
+          "It worked well but was expensive, varied from batch to batch and depended on the very livestock industry "
+          "that cultivated meat was meant to replace. For many people, it also undermined the claim that no animals "
+          "were harmed." " Companies also had to stop cells from being contaminated by bacteria, which multiply much faster "
+          "than animal cells."),
+    ("C", "Developing a growth medium without animal ingredients has therefore been a priority for the industry. "
+          "Several companies now report that they have done so, and in 2023 Singapore's regulators allowed the use "
+          "of serum-free medium in commercial production. Nevertheless, the ingredients remain costly because they "
+          "are produced in small quantities, often to the high standard required for medicines rather than food. "
+          "Experts disagree about how quickly these costs can fall, and their estimates vary widely." " Some predict that cultivated meat could match the price of conventional meat within a decade; others "
+          "believe that may never happen."),
+    ("D", "Another debate concerns the name. Early supporters called the product clean meat, a term that critics "
+          "said unfairly implied that conventional meat was dirty. Newspapers often prefer lab-grown meat, which "
+          "companies dislike because it sounds artificial. Surveys suggest that names matter: in one study, people "
+          "were more willing to try the product when it was described in neutral terms. Most companies and "
+          "regulators have now settled on cultivated meat, although some farming groups argue that the word meat "
+          "should be reserved for animals." " In some countries, the debate has moved from newspapers to courts and parliaments."),
+    ("E", "Taste tests and surveys show that consumers are curious but cautious. Many say they would try cultivated "
+          "meat once, but fewer say they would buy it regularly, and willingness tends to be higher among younger "
+          "people and those who already eat less meat. Price is a major concern, but so is a vague feeling that the "
+          "product is unnatural. Some researchers argue that public acceptance, rather than technology, may become "
+          "the biggest obstacle, since even a cheap product will fail if people refuse to eat it." " Clear labeling and the chance to taste the product appear to increase willingness."),
+    ("F", "The first sale took place in December 2020, when a restaurant in Singapore served chicken nuggets made "
+          "partly from cultivated cells. Since then, a handful of products have appeared in restaurants in Singapore "
+          "and the United States, usually for short periods and in small quantities. Supporters see these as the "
+          "first steps of a food revolution; skeptics point out that nearly a century after Churchill's prediction, "
+          "cultivated meat is still far from the average supermarket." " Whether it ever arrives there may depend as much on politics and public opinion as on science."),
+]
+RTASKS = [
+    {"type": "tfng",
+     "ex": ("Churchill predicted that parts of a chicken could one day be grown separately.", "TRUE"),
+     "items": [
+         I("Churchill's prediction came true within fifty years.", "FALSE", "A", "His timing was wrong",
+           "The passage says his timing was wrong; nearly a century later the product is still rare."),
+         I("Medical researchers grew animal cells outside the body during the twentieth century.", "TRUE", "A",
+           "growing animal cells outside the body was mainly a tool for medical research", "A direct paraphrase."),
+         I("The ingredients for serum-free growth media are now produced in large quantities.", "FALSE", "C",
+           "they are produced in small quantities", "Small quantities, not large."),
+         I("The term clean meat was invented by a newspaper journalist.", "NOT GIVEN", "D",
+           "Early supporters called the product clean meat",
+           "Supporters used the term, but we are not told who invented it. Newspapers prefer a different term."),
+         I("Older people are generally more willing to try cultivated meat than younger people.", "FALSE", "E",
+           "willingness tends to be higher among younger people", "The passage says the opposite."),
+     ]},
+    {"type": "mc",
+     "ex": ("What is a growth medium?",
+            ["A type of animal cell", "A liquid that feeds the cells", "A machine for growing cells",
+             "A plant-based meat substitute"], "B"),
+     "items": [
+         I("Which of these is NOT mentioned as a problem with fetal bovine serum?", "D", "B",
+           "It worked well but was expensive, varied from batch to batch and depended on the very livestock industry",
+           "A, B and C are all listed in paragraph B. Safety is never mentioned.",
+           ["It was expensive.", "It varied from batch to batch.", "It depended on the livestock industry.",
+            "It was unsafe to eat."]),
+         I("Why do serum-free ingredients remain expensive?", "B", "C",
+           "they are produced in small quantities, often to the high standard required for medicines",
+           "A, C and D are not mentioned. Singapore approved the medium; it does not supply it.",
+           ["They must be imported from Singapore.", "They are made in small amounts to medical standards.",
+            "They still contain some animal blood.", "Regulators charge high fees."]),
+         I("Why do companies dislike the term lab-grown meat?", "A", "D", "which companies dislike because it sounds "
+           "artificial", "C is the criticism of <i>clean meat</i>. B and D are not mentioned.",
+           ["It sounds artificial.", "It is too long for packaging.", "It suggests that farm meat is dirty.",
+            "It has been banned by regulators."]),
+         I("According to some researchers, what may become the biggest obstacle?", "C", "E",
+           "public acceptance, rather than technology, may become the biggest obstacle",
+           "A: price is <i>a</i> concern, not the biggest. B: technology is contrasted with acceptance. D is not mentioned.",
+           ["The price of the product", "The technology", "Whether the public accepts it", "Its taste"]),
+     ]},
+    {"type": "summary",
+     "title": "From first sale to supermarket",
+     "box": [("A", "December"), ("B", "nuggets"), ("C", "handful"), ("D", "revolution"), ("E", "supermarket"),
+             ("F", "January"), ("G", "breasts"), ("H", "majority"), ("I", "crisis"), ("J", "farm")],
+     "ex": "A",
+     "text": "The first sale of cultivated meat took place in {0} 2020, when a restaurant in Singapore served chicken "
+             "{1}. Since then, only a {2} of products have been sold, usually for short periods. Supporters believe "
+             "these mark the start of a food {3}, but skeptics note that the product is still far from the average "
+             "{4}.",
+     "items": [
+         I("", "B", "F", "served chicken nuggets", "<i>Breasts</i> (G) comes from Churchill's prediction in A."),
+         I("", "C", "F", "a handful of products", "<i>Majority</i> (H) contradicts <i>only</i>."),
+         I("", "D", "F", "the first steps of a food revolution", "<i>Crisis</i> (I) is negative; supporters are positive."),
+         I("", "E", "F", "still far from the average supermarket",
+           "<i>Farm</i> (J) makes no sense here: the product is meant to replace farms."),
+     ]},
+]
+
+# ── Academic Reading (IELTS Academic task types) ──────────────────────────────
+RTYPE_NAMES = {
+    "tfng": "True / False / Not Given", "headings": "Matching headings",
+    "matchinfo": "Matching information", "features": "Matching features",
+    "sentcomp": "Sentence completion", "summary": "Summary completion",
+    "mc": "Multiple choice", "short": "Short-answer questions",
+    "table": "Table completion", "flow": "Flow-chart completion",
+}
+ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
+BLANK = '<span class="inline-line" style="min-width:{}pt">&nbsp;</span>'
+
+
+def _gap(n, w=70):
+    return f"<b>{n}</b> " + BLANK.format(w)
+
+
+def _exgap(a):
+    return f'<span class="serif" style="font-style:italic;color:#8a8a8a">(0) <b>{a}</b></span>'
+
+
+def _fill(text, start, ex_ans=None, w=70):
+    """Replace {0} with the example answer and {1}, {2}… with numbered gaps (local index → question number)."""
+    if ex_ans is not None:
+        text = text.replace("{0}", _exgap(ex_ans))
+    for k in range(1, 21):  # each table cell / flow step holds only some of the gaps
+        text = text.replace("{%d}" % k, _gap(start + k - 1, w))
+    return text
+
+
+def _rows(items, start, ans_w=60):
+    """Numbered statements, each followed by an answer blank."""
+    return nlist([f'{it["q"]} &nbsp;' + BLANK.format(ans_w) for it in items], start=start, cls="tight")
+
+
+TFNG_NOTE = ('<div class="note" style="padding:4pt 9pt"><b>TRUE</b> if the statement agrees with the information'
+             ' &nbsp;·&nbsp; <b>FALSE</b> if the statement contradicts the information &nbsp;·&nbsp; '
+             '<b>NOT GIVEN</b> if there is no information on this</div>')
+
+
+def rtask_html(t, start, letter):
+    n = len(t["items"])
+    end = start + n - 1
+    q = f"Questions {start}–{end}"
+    ty, items = t["type"], t["items"]
+    if ty == "tfng":
+        return (part(letter, f"{q}. Do the following statements agree with the information given in the passage? "
+                             "Write TRUE, FALSE or NOT GIVEN.")
+                + TFNG_NOTE + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start))
+    if ty == "headings":
+        exl, exi = t["ex"]
+        heads = "".join(
+            f'<div><b style="display:inline-block;width:20pt;color:#8a8a8a">{ROMAN[i]}</b>'
+            + (f"<s>{h}</s>" if i == exi else h) + "</div>" for i, h in enumerate(t["list"]))
+        paras = ", ".join(it["q"] for it in items)
+        return (part(letter, f"{q}. The passage has paragraphs {READ[0][0]}–{READ[-1][0]}. Choose the correct heading "
+                             f"for paragraphs {items[0]['q']}–{items[-1]['q']} from the list below. Write the correct "
+                             f"number, i–{ROMAN[len(t['list']) - 1]}. You will not use every heading.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of headings</div>{heads}</div>'
+                + ex(f"Example: Paragraph {exl} → <b>{ROMAN[exi]}</b>")
+                + nlist([f"Paragraph {it['q']} &nbsp;" + BLANK.format(50) for it in items], start=start, cls="tight"))
+    if ty == "matchinfo":
+        return (part(letter, f"{q}. Which paragraph contains the following information? Write the correct letter, "
+                             f"{READ[0][0]}–{READ[-1][0]}. You may use any letter more than once.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "features":
+        ppl = "".join(f'<div><b style="display:inline-block;width:14pt">{l}</b>{p}</div>' for l, p in t["people"])
+        last = t["people"][-1][0]
+        return (part(letter, f"{q}. Look at the following statements and the list of people below. Match each "
+                             f"statement with the correct person, A–{last}. You may use any letter more than once.")
+                + f'<div class="note" style="padding:5pt 9pt"><div class="nt">List of people</div>{ppl}</div>'
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>") + _rows(items, start, 40))
+    if ty == "sentcomp":
+        return (part(letter, f"{q}. Complete the sentences below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0].replace('___', '<b>' + t['ex'][1] + '</b>')}")
+                + nlist([it["q"].replace("___", BLANK.format(80)) for it in items], start=start, cls="tight"))
+    if ty == "summary":
+        box = [f"{l}\u00a0{w}" for l, w in t["box"]]
+        exl = t["ex"]
+        struck = {f"{l}\u00a0{w}" for l, w in t["box"] if l == exl}
+        return (part(letter, f"{q}. Complete the summary using the list of words, A–{t['box'][-1][0]}, below. Write "
+                             "the correct letter. You will not use every word.")
+                + wordbox(box, struck=struck)
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 3pt">{t["title"]}</div>'
+                + f'<p style="text-align:justify;line-height:2.1">{_fill(t["text"], start, exl, 34)}</p>')
+    if ty == "mc":
+        def mcq(qq, opts):
+            return ('<div style="display:inline-block;width:100%">' + qq + '<div class="opts">'
+                    + "<br>".join(f"{l} &nbsp;{o}" for l, o in zip("ABCD", opts)) + "</div></div>")
+        eq, eo, ea = t["ex"]
+        return (part(letter, f"{q}. Choose the correct letter, A, B, C or D.")
+                + ex(f"Example: 0. {eq} → <b>{ea}</b> ({eo['ABCD'.index(ea)]})")
+                + nlist([mcq(it["q"], it["opts"]) for it in items], start=start, cls="two"))
+    if ty == "short":
+        return (part(letter, f"{q}. Answer the questions below. Choose NO MORE THAN {t.get('limit', 'THREE WORDS AND/OR A NUMBER')} "
+                             "from the passage for each answer.")
+                + ex(f"Example: 0. {t['ex'][0]} → <b>{t['ex'][1]}</b>")
+                + nlist([f'{it["q"]}<br>' + BLANK.format(150) for it in items], start=start, cls="tight"))
+    if ty == "table":
+        rows = [[(_fill(c, start, t["ex"]) if j else c) for j, c in enumerate(r)] for r in t["rows"]]
+        return (part(letter, f"{q}. Complete the table below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} from "
+                             "the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 0">{t["title"]}</div>'
+                + tbl(t["head"], rows, widths=t.get("widths")))
+    if ty == "flow":
+        boxes = '<div style="text-align:center;color:#8a8a8a;line-height:1">↓</div>'.join(
+            f'<div style="border:0.7pt solid #9a9a9a;border-radius:4pt;padding:4pt 8pt;margin:0 50pt">'
+            f'{_fill(s, start, t["ex"])}</div>' for s in t["steps"])
+        return (part(letter, f"{q}. Complete the flow-chart below. Choose NO MORE THAN {t.get('limit', 'TWO WORDS')} "
+                             "from the passage for each answer.")
+                + f'<div class="sub" style="text-align:center;margin:6pt 0 4pt">{t["title"]}</div>' + boxes)
+    raise ValueError(ty)
+
+
+_rs = []
+_n = 1
+for _i, _t in enumerate(RTASKS):
+    _rs.append(rtask_html(_t, _n, "ABC"[_i]))
+    _t["start"] = _n
+    _n += len(_t["items"])
+assert _n == 14, f"reading must have 13 questions, has {_n - 1}"
+
+ws_read = ws(
+    sec(3, "Academic reading", "Reading · 20 min"),
+    "<p>You should spend about <b>20 minutes</b> on <b>Questions 1–13</b>, which are based on the passage below. "
+    "The questions are on the next page.</p>",
+    f'<div class="serif" style="font-weight:bold;font-size:12pt;text-align:center;margin:8pt 0 1pt">{READ_TITLE}</div>',
+    f'<div class="muted" style="text-align:center;font-style:italic;margin-bottom:6pt">{READ_SUB}</div>',
+    "".join(f'<div style="display:flex;margin:0 0 5pt"><b style="flex:0 0 14pt;font-size:9pt">{l}</b>'
+            f'<div style="flex:1;text-align:justify">{p}</div></div>' for l, p in READ),
+)
+ws_readq = ws(sec(3, "Academic reading — questions", "Reading"), *_rs)
+ws_readq = ws_readq.replace('<span class="n">', '<span class="n" style="flex:0 0 19pt">')
+
+READ_TYPES = ", ".join(RTYPE_NAMES[t["type"]] for t in RTASKS)
+
+
+def _key_table():
+    cg = "".join(f'<col style="width:{w}">' for w in ["4%", "13%", "41%", "42%"])
+    th = "".join(f"<th>{h}</th>" for h in ["#", "Ans.", "Evidence (paragraph: text)", "Why other answers are wrong"])
+    trs = []
+    for t in RTASKS:
+        trs.append(f'<tr><td colspan="4" style="background:#f6f6f6"><b>Questions {t["start"]}–'
+                   f'{t["start"] + len(t["items"]) - 1} · {RTYPE_NAMES[t["type"]]}</b></td></tr>')
+        for k, it in enumerate(t["items"]):
+            trs.append(f'<tr style="page-break-inside:avoid"><td class="n">{t["start"] + k}</td><td><b>{it["a"]}</b></td>'
+                       f'<td><b>{it["p"]}</b>: “{it["quote"]}”</td><td>{it["why"]}</td></tr>')
+    return (f'<table class="t compact"><colgroup>{cg}</colgroup><thead><tr>{th}</tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table>')
+
+
+key_read = _key_table()
+# the reading key is long: let it run on to the next page instead of leaving a gap
+READ_KEYCARD = kcard("3", "Reading — answers and evidence", key_read).replace(
+    '<div class="kcard ', '<div style="page-break-inside:auto" class="kcard ', 1)
+
+READ_STAGE = [
+    "Lead-in and gist (2 min): students cover the questions page, read the title and the first sentence of each "
+    "paragraph, and tell a partner in one sentence what the passage is about.",
+    f"Timed task (20 min): exam conditions, no dictionaries. Questions 1–13 use three IELTS Academic task types: "
+    f"{READ_TYPES}. Before the timer starts, remind students that <b>FALSE</b> means the passage says the "
+    "opposite, while <b>NOT GIVEN</b> means it says nothing either way; and that completion answers must be "
+    "copied from the passage, spelled correctly and within the word limit. Each task has an example (0).",
+    "Check (3 min): read out the answers. Students mark their own work, then go through only the items most "
+    "of the class missed, using the evidence and the explanations in the key.",
+]
+
+
 # ═════════════════════════════ STUDENT PACK ═════════════════════════════════
 
 G = '<b>{}.</b> _____________'
@@ -428,7 +701,7 @@ ws2 = ws(
 
 # 3 — Academic lecture (notes) + questions
 ws3 = ws(
-    sec(3, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note-taking"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
@@ -445,7 +718,7 @@ ws3 = ws(
         cls="tall frame", widths=["22%", "31%", "47%"]),
 )
 ws3q = ws(
-    sec(3, "Academic lecture — questions", "Listening"),
+    sec(4, "Academic lecture — questions", "Listening"),
     part("D", "Use your notes only. Circle the best answer (a, b, c or d)."),
     nlist([mc(q, o) for q, o in QS], cls="two"),
 )
@@ -458,7 +731,7 @@ cards_html = "".join(
 ) + (f'<div class="card solid"><div class="role">{CHAIR[0].upper()}</div><div class="cn">{CHAIR[1]}</div>'
      f"<p><b>Your job:</b> {CHAIR[2]}</p><p>{CHAIR[3]}</p></div>")
 ws4 = ws(
-    sec(4, SPEAK_TITLE, "Speaking · Groups"),
+    sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
     f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
@@ -473,7 +746,7 @@ ws4 = ws(
 
 # 5 — Grammar
 ws5 = ws(
-    sec(5, GRAM_TITLE, "Grammar"),
+    sec(6, GRAM_TITLE, "Grammar"),
     part("A", DISC_PROMPT),
     ex(DISC_EX),
     nlist(DISCOVERY, cls="tight"),
@@ -495,8 +768,8 @@ ws5 = ws(
 
 # 6 — Academic Discussion post
 ws6 = ws(
-    sec(6, "Academic Discussion post", "Writing · 10 min"),
-    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 5 and two "
+    sec(7, "Academic Discussion post", "Writing · 10 min"),
+    "<p><b>Time: 10 minutes. Minimum: 100 words.</b> Use at least two structures from Worksheet 6 and two "
     "words from Worksheet 2.</p>",
     f'<div class="bar"><b>{PROF[0]}:</b> {PROF[1]}</div>',
     f'<div class="bar soft"><b>{POST1[0]}:</b> {POST1[1]}</div>',
@@ -507,7 +780,7 @@ ws6 = ws(
         "States a clear position early",
         f"Adds a new idea, not a repeat of {POST1[0]} or {POST2[0]}",
         "Supports it with a reason and a specific example",
-        "Uses at least two structures from Worksheet 5 (underline them)",
+        "Uses at least two structures from Worksheet 6 (underline them)",
     ]) + "</div><div>" + "<br>".join("☐ " + c for c in [
         "Answers the other students' points, not only the professor",
         "Uses at least two words from Worksheet 2",
@@ -519,15 +792,15 @@ ws6 = ws(
 
 # 7 — Homework
 ws7 = ws(
-    sec(7, "Homework — Write an Email", "About 120 words"),
+    sec(8, "Homework — Write an Email", "About 120 words"),
     f'<div class="bar">{EMAIL[0]}{bullets(EMAIL[1])}</div>',
-    "<p>Use a polite, formal register, at least one structure from Worksheet 5 and two words from Worksheet 2.</p>",
+    "<p>Use a polite, formal register, at least one structure from Worksheet 6 and two words from Worksheet 2.</p>",
     f'<p style="margin-top:6pt"><b>To:</b> <span class="inline-line">{EMAIL[2]}</span>'
     '&nbsp;&nbsp;&nbsp;&nbsp;<b>Subject:</b> <span class="inline-line" style="min-width:170pt">&nbsp;</span></p>',
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws3, ws3q, ws4, ws5, ws6, ws7]
+STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -537,46 +810,47 @@ overview = ws(
     sec("i", "Lesson overview", "2h15"),
     tbl(["Item", "Detail"], [
         ["Level", "B2+ / C1"],
-        ["Total time", "75 min + 15 min break + 60 min"],
+        ["Total time", "85 min + 15 min break + 50 min"],
         ["Topic", TOPIC_ROW],
-        ["Skills", "Speaking, vocabulary, listening, grammar, writing"],
+        ["Skills", "Speaking, vocabulary, reading, listening, grammar, writing"],
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
     "Audio), a timer, and phones for optional self-recording.</p>",
-    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 4), and "
+    f"<p><b>Prep (10 min).</b> Print one student pack per student, cut up the role cards (Worksheet 5), and "
     f"read Script A aloud once to rehearse the pace. {PREP_EXTRA}</p>",
-    sec("ii", "Teacher plan", "7 stages"),
-    "<p>Seven stages: four before the break (75 min) and three after (60 min). Every stage reuses the lecture "
-    "content, so vocabulary and ideas recycle across all skills.</p>",
+    sec("ii", "Teacher plan", "8 stages"),
+    "<p>Eight stages: five before the break (85 min) and three after (50 min). The reading and the lecture "
+    "share the topic, so vocabulary and ideas recycle across all skills.</p>",
     tbl(["#", "Stage", "Time", "Skill", "Interaction", "Material"], [
-        ["1", "Interview warm-up", "10 min", "Speaking", "Pairs", "Worksheet 1"],
+        ["1", "Interview warm-up", "5 min", "Speaking", "Pairs", "Worksheet 1"],
         ["2", "Topic vocabulary", "15 min", "Vocabulary, reading", "Individual, then pairs", "Worksheet 2"],
-        ["3", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 3, Script A"],
-        ["4", f"Summary + {SPEAK_TITLE.lower()}", "25 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 4"],
+        ["3", "Academic reading", "25 min", "Reading (IELTS)", "Individual, then whole class", "Worksheet 3"],
+        ["4", "Academic lecture", "25 min", "Listening, note-taking", "Individual, then pairs", "Worksheet 4, Script A"],
+        ["5", f"Summary + {SPEAK_TITLE.lower()}", "15 min", "Speaking", "Individual, then groups of 4–6", "Worksheet 5"],
         ["—", "Break", "15 min", "—", "—", "—"],
-        ["5", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 5"],
-        ["6", "Academic Discussion post", "30 min", "Writing", "Individual, pairs, whole class", "Worksheet 6"],
-        ["7", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
-         "Script C, Worksheet 7"],
+        ["6", GRAM_TITLE, "20 min", "Grammar", "Pairs", "Worksheet 6"],
+        ["7", "Academic Discussion post", "20 min", "Writing", "Individual, pairs, whole class", "Worksheet 7"],
+        ["8", "Listen and Repeat + homework set-up", "10 min", "Pronunciation, writing", "Whole class",
+         "Script C, Worksheet 8"],
     ], widths=["5%", "27%", "10%", "17%", "23%", "18%"]),
     first=True,
 )
 
 steps = ws(
-    '<div class="block">Block 1 (75 min)</div>',
-    stage("Stage 1 — Interview warm-up (10 min)", [
+    '<div class="block">Block 1 (85 min)</div>',
+    stage("Stage 1 — Interview warm-up (5 min)", [
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
-        'A asks B questions 1–5 on Worksheet 1, then they swap. Keep time and call "switch" every 45 seconds. '
-        f"With a short class, use questions {SHORT_QS} only.",
+        'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
+        'call "switch" every 45 seconds.',
         "After each answer, the speaker jots down a few key words in the space; the listener notes one strong "
         "phrase and one moment of hesitation.",
-        "Feedback (2 min): ask two or three students for the strongest phrase they heard. Board useful language "
-        "for later.",
+        "Feedback (1 min): ask two students for the strongest phrase they heard. Board useful language for later.",
     ]),
     stage("Stage 2 — Topic vocabulary (15 min)", [
         f"Students match the 10 words to their definitions alone (5 min). Item 0 (<i>{EX0[0]}</i> — k) is the example.",
@@ -585,7 +859,8 @@ steps = ws(
         "used in the example and struck out in the box.",
         f"Quick check (2 min). {CLUE}",
     ]),
-    stage("Stage 3 — Academic lecture (25 min)", [
+    stage("Stage 3 — Academic reading (25 min)", READ_STAGE),
+    stage("Stage 4 — Academic lecture (25 min)", [
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
@@ -596,35 +871,35 @@ steps = ws(
         "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
-    stage(f"Stage 4 — Summary + {SPEAK_TITLE.lower()} (25 min)", [
-        "60-second summary (8 min): 1 minute to plan from notes, then students summarize the lecture to a "
-        "partner, timed, and swap. If phones are allowed, they record themselves.",
+    stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
+        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "partner, timed, and swap.",
     ] + STAGE4),
-    # keep the Block 2 heading on the same page as Stage 5
+    # keep the Block 2 heading on the same page as Stage 6
     '<div style="page-break-inside:avoid">'
-    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (60 min)</div>',
-    stage(f"Stage 5 — {GRAM_TITLE} (20 min)", STAGE5 + [
+    '<div class="block" style="margin-top:10pt">Break (15 min) · Block 2 (50 min)</div>',
+    stage(f"Stage 6 — {GRAM_TITLE} (20 min)", STAGE5 + [
         'Build a Sentence (5 min): go through the three "How to build a sentence" steps and the example, then '
         "students reorder the five scrambled sentences in Part C, a direct copy of the TOEFL task format. "
         "Fastest pair writes answers on the board.",
     ]),
     "</div>",
-    stage("Stage 6 — Academic Discussion post (30 min)", [
-        "Task intro (3 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
+    stage("Stage 7 — Academic Discussion post (20 min)", [
+        "Task intro (2 min): read the prompt aloud. Remind students that the TOEFL rewards a new idea, not a "
         f"repeat of {POST1[0]}'s or {POST2[0]}'s post.",
-        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 5 structures and two "
+        "Timed writing (10 min): strict timer. Minimum 100 words, at least two Worksheet 6 structures and two "
         "Worksheet 2 words.",
-        "Peer review (7 min): swap papers. Partners use the checklist and underline every Worksheet 5 structure "
+        "Peer review (4 min): swap papers. Partners use the checklist and underline every Worksheet 6 structure "
         "they find.",
-        "Class upgrade (10 min): copy two or three anonymous sentences onto the board and improve them together. "
-        "Then show the model answer from the key.",
+        "Class upgrade (4 min): copy two anonymous sentences onto the board and improve them together. Then show "
+        "the model answer from the key.",
     ]),
-    stage("Stage 7 — Listen and Repeat + homework set-up (10 min)", [
+    stage("Stage 8 — Listen and Repeat + homework set-up (10 min)", [
         "Read the seven sentences in Script C aloud, one at a time. Students repeat exactly, chorally first, then "
         f"two or three individuals per sentence (6 min). Sentences get longer, so watch for dropped words and {REPEAT_WATCH}.",
-        f"Homework set-up (4 min): go through the email task on Worksheet 7. {HW_SETUP}",
+        f"Homework set-up (4 min): go through the email task on Worksheet 8. {HW_SETUP}",
     ]),
-    "<p><b>Homework.</b> Worksheet 7, Write an Email (about 120 words).</p>",
+    "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
 )
 
 # ── Answer Key ──
@@ -638,15 +913,16 @@ key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              widths=["5%", "7%", "13%", "75%"])
 answer_key = ws(
     header(TOPIC, "Answer Key", "Answer Key",
-           "Answers for Worksheets 2, 3, 5 and 6. Worksheets 1, 4 and 7 are open tasks with no fixed answers.",
+           "Answers for Worksheets 2, 3, 4, 6 and 7. Worksheets 1, 5 and 8 are open tasks with no fixed answers.",
            outline=True),
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
-    kcard("3B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("3C", "Listening — note frame (sample)", frame_key),
-    kcard("3D", "Listening — questions", key_3d),
-    kgrid(kcard("5A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("5C", "Build a Sentence", nlist(KEY_5C))),
-    kcard("5B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
-    kcard("6", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
+    READ_KEYCARD,
+    kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
+    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4D", "Listening — questions", key_3d),
+    kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
+    kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
+    kcard("7", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
           f'<p class="serif">{MODEL_POST}</p><div class="why">{MODEL_WHY}</div>'),
 )
 
@@ -675,7 +951,7 @@ scripts = ws(
     "paragraph break. In Script C, leave 5 seconds after each sentence, 7–8 seconds for sentences 6 and 7.</p>",
     '<p><b>Text-to-speech backup.</b> In Edge, select Script A and right-click → Read aloud selection, with a '
     '"Microsoft … Online (Natural)" US English voice at 0.95× speed. Test it on the classroom speakers first.</p>',
-    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 3, to match test conditions.</p>",
+    "<p><b>In class.</b> Do not pause during the first two listenings in Stage 4, to match test conditions.</p>",
 )
 
 TEACHER = [overview, steps, answer_key, scripts]
