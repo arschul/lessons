@@ -82,7 +82,8 @@ ws2 = ws(
     sec(2, "Topic vocabulary", "Vocabulary · Reading"),
     part("A", "Match each word (1–10) to its definition (a–j). Number 0 is an example."),
     ex("Example: 0. thrill → <b>k</b> (a sudden feeling of excitement and pleasure)"),
-    pair(tbl(["#", "Word", "Answer"], [[f"{i}.", w, ""] for i, (w, _) in enumerate(VOCAB, 1)],
+    pair(tbl(["#", "Word", "Answer"], [[("0.", "ex"), ("thrill", "ex"), ("<b>k</b>", "ex")]]
+             + [[f"{i}.", w, ""] for i, (w, _) in enumerate(VOCAB, 1)],
              cls="tall", widths=["14%", "62%", "24%"], numcol=True),
          tbl(["", "Definition"], [[k, v] for k, v in DEFS.items()]
              + [[("k", "ex"), ("a sudden feeling of excitement and pleasure", "ex")]],

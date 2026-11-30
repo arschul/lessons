@@ -728,7 +728,8 @@ ws2 = ws(
     sec(2, "Topic vocabulary", "Vocabulary · Reading"),
     part("A", "Match each word (1–10) to its definition (a–j). Number 0 is an example."),
     ex(f"Example: 0. {EX0[0]} → <b>k</b> ({EX0[1]})"),
-    pair(tbl(["#", "Word", "Answer"], [[f"{i}.", w, ""] for i, (w, _) in enumerate(VOCAB, 1)],
+    pair(tbl(["#", "Word", "Answer"], [[("0.", "ex"), (EX0[0], "ex"), ("<b>k</b>", "ex")]]
+             + [[f"{i}.", w, ""] for i, (w, _) in enumerate(VOCAB, 1)],
              cls="tall", widths=["14%", "62%", "24%"], numcol=True),
          tbl(["", "Definition"], [[k, v] for k, v in DEFS.items()]
              + [[("k", "ex"), (EX0[1], "ex")]],
