@@ -674,7 +674,6 @@ def bullets(items):
 
 # 1 — Interview warm-up
 ws1 = ws(
-    header(TOPIC, "Student Pack", PILL, LEDE, fields=True),
     sec(1, "Interview warm-up", "Speaking · Pairs"),
     "<p>Answer each question for about 45 seconds. No preparation time. After speaking, write a few key "
     "words or a short answer in the space.</p>",
@@ -682,7 +681,6 @@ ws1 = ws(
     '<p style="margin-top:8pt"><b>While your partner speaks, write:</b></p>',
     "<p>One strong phrase they used:</p>", L(1),
     "<p>One moment they hesitated or repeated themselves:</p>", L(1),
-    first=True,
 )
 
 # 2 — Topic vocabulary
@@ -803,7 +801,65 @@ ws7 = ws(
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
+# ── Cover page data ──
+COVER = {'about': 'About 7,000 languages are spoken in the world today, but many have only a few elderly speakers left. When children stop learning a language, it can disappear within a generation, taking with it songs, stories, knowledge of plants and animals, and unique ways of seeing the world. Some communities have brought their languages back from the edge. In this lesson you will explore why languages die, what is lost when they do, and what can be done to keep them alive.', 'facts': [('A country of languages', 'Papua New Guinea, with about 10 million people, has more than 800 living languages, more than any other country.', 'Ethnologue, Papua New Guinea profile.'),
+    ('Whistling to talk', 'On La Gomera in the Canary Islands, people can communicate across valleys in Silbo Gomero, a whistled form of Spanish taught in local schools since 1999.', 'UNESCO Intangible Cultural Heritage list, 2009.'),
+    ('A few giants', "About half of the world's population speaks one of just two dozen or so languages as a first language.", 'Ethnologue, language size summaries.'),
+    ('Online in hundreds', 'Wikipedia is written in more than 300 languages, including many with only a small number of speakers.', 'Wikimedia Foundation, list of Wikipedias.')], 'words': [('linguist', 'n.', '/ˈlɪŋ.ɡwɪst/', 'a person who studies languages scientifically', 'The linguist recorded the last speakers of the language.'),
+    ('transcribe', 'v.', '/trænˈskraɪb/', 'to write down exactly what someone said', 'It took hours to transcribe the interview.'),
+    ('campaigner', 'n.', '/kæmˈpeɪ.nɚ/', 'a person who works to achieve a social or political change', 'Campaigners asked the city to protect the old park.'),
+    ('language nest', 'n.', '/ˈlæŋ.ɡwɪdʒ ˌnest/', 'a preschool where young children hear only a heritage language', 'Her daughter goes to a language nest where elders speak only Māori.'),
+    ('archive', 'n.', '/ˈɑːr.kaɪv/', 'a collection of historical records or recordings', 'The museum keeps an archive of old photographs.'),
+    ('elder', 'n.', '/ˈel.dɚ/', 'an older, respected member of a community', 'The village elders told stories about the past.'),
+    ('indigenous', 'adj.', '/ɪnˈdɪdʒ.ə.nəs/', 'belonging to the people who first lived in a place', 'Many indigenous languages are spoken in Brazil.'),
+    ('ceremony', 'n.', '/ˈser.ə.moʊ.ni/', 'a formal event with traditional actions', 'The wedding ceremony took place by the sea.')], 'think': ['Do you speak, or know someone who speaks, a language that few people use?', 'If a language has only a few speakers left, is it worth trying to save it? Why?']}
+COVER_HEADER = header(TOPIC, "Student Pack", PILL, LEDE, fields=True)
+COVER_SPEAK = SPEAK_TITLE
+COVER_GRAM = GRAM_TITLE
+
+# ── Cover page (Student Pack page 1) ─────────────────────────────────────────
+COVER = {k: (v.replace(" °C", "&nbsp;°C") if isinstance(v, str) else v) for k, v in COVER.items()}
+COVER["facts"] = [(t, x.replace(" °C", "&nbsp;°C"), src) for t, x, src in COVER["facts"]]
+_LABEL = ('<div style="font-size:7pt;font-weight:bold;letter-spacing:1.6pt;color:#7a7a7a;'
+          'text-transform:uppercase;margin:9pt 0 4pt">{}</div>')
+_facts = "".join(
+    f'<div class="note" style="margin:0;padding:6pt 9pt"><div class="nt">{t}</div>{x}</div>'
+    for t, x, _ in COVER["facts"])
+_words = "".join(
+    f'<div style="page-break-inside:avoid;margin:0 0 5pt"><b>{w}</b> <span class="muted">({pos})</span> {d}'
+    f'<div class="serif" style="font-style:italic;color:#7a7a7a;border-left:1.6pt solid #cfcfcf;'
+    f'padding-left:6pt;margin-top:1pt">{e}</div></div>'
+    for w, pos, _ipa, d, e in COVER["words"])
+_map = ["Interview warm-up", "Topic vocabulary", "Academic reading", "Academic lecture", COVER_SPEAK, COVER_GRAM,
+        "Academic Discussion post", "Homework"]
+ws_cover = ws(
+    COVER_HEADER,
+    _LABEL.format("About the topic"),
+    f'<p style="font-size:9.6pt;line-height:1.5;text-align:justify;margin:0">{COVER["about"]}</p>',
+    _LABEL.format("Did you know?"),
+    f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6pt">{_facts}</div>',
+    _LABEL.format("Words to know before you start"),
+    f'<div style="columns:2;column-gap:16pt">{_words}</div>',
+    _LABEL.format("Think about it"),
+    nlist(COVER["think"], cls="tight"),
+    _LABEL.format("In this lesson"),
+    '<p class="muted" style="margin:0">' + " &nbsp;·&nbsp; ".join(
+        f"<b>{i}</b> {t}" for i, t in enumerate(_map, 1)) + "</p>",
+    first=True,
+)
+
+_cw = [f"<b>{w}</b> <span class='muted'>{ipa}</span>" for w, _pos, ipa, _d, _e in COVER["words"]]
+_cd = [d for _w, _pos, _ipa, d, _e in COVER["words"]]
+_ck = [[_cw[i], _cd[i], _cw[i + 4], _cd[i + 4]] for i in range(4)]
+COVER_KEYCARD = kcard("C", "Cover page — word check and fact sources", tbl(
+    ["Word", "Definition", "Word", "Definition"], _ck,
+    widths=["23%", "27%", "23%", "27%"], cls="compact") + '<p style="margin:4pt 0 0;font-size:7pt;line-height:1.3"><b>Fact sources.</b> ' + " · ".join(
+    f"<b>{t}</b>: {src}" for t, _x, src in COVER["facts"]) + "</p>").replace('<div class="kcard', '<div style="padding:5pt 8pt 4pt;margin:4pt 0 0" class="kcard', 1)
+COVER_STEP = ("Cover check (1 min): students read the cover (page 1) before class. Read three or four definitions "
+              "from card C (end of these steps) aloud; students call out the word.")
+
+
+STUDENT = [ws_cover, ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -847,6 +903,7 @@ overview = ws(
 steps = ws(
     '<div class="block">Block 1 (85 min)</div>',
     stage("Stage 1 — Interview warm-up (5 min)", [
+        COVER_STEP,
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
         'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
@@ -903,6 +960,7 @@ steps = ws(
         f"Homework set-up (4 min): go through the email task on Worksheet 8. {HW_SETUP}",
     ]),
     "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
+    COVER_KEYCARD,
 )
 
 # ── Answer Key ──

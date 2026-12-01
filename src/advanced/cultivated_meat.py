@@ -672,7 +672,6 @@ def bullets(items):
 
 # 1 — Interview warm-up
 ws1 = ws(
-    header(TOPIC, "Student Pack", PILL, LEDE, fields=True),
     sec(1, "Interview warm-up", "Speaking · Pairs"),
     "<p>Answer each question for about 45 seconds. No preparation time. After speaking, write a few key "
     "words or a short answer in the space.</p>",
@@ -680,7 +679,6 @@ ws1 = ws(
     '<p style="margin-top:8pt"><b>While your partner speaks, write:</b></p>',
     "<p>One strong phrase they used:</p>", L(1),
     "<p>One moment they hesitated or repeated themselves:</p>", L(1),
-    first=True,
 )
 
 # 2 — Topic vocabulary
@@ -801,7 +799,65 @@ ws7 = ws(
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
+# ── Cover page data ──
+COVER = {'about': 'Imagine a burger made from real animal cells, but grown in a factory instead of on a farm. Cultivated meat is produced by taking a few cells from an animal and feeding them until they multiply into muscle and fat. Supporters say it could reduce animal suffering and greenhouse gases; critics question its cost, its safety and whether people will ever want to eat it. In this lesson you will explore how cultivated meat is made and whether it could really change what we eat.', 'facts': [('A mammoth meatball', 'In 2023, an Australian company presented a meatball made with cells containing a gene from the extinct woolly mammoth. It was not for sale.', 'Vow announcement, March 2023.'),
+    ('Banned in Italy', 'In 2023, Italy passed a law banning the production and sale of cultivated meat.', 'Italian parliament, November 2023.'),
+    ('Land for little food', "Livestock use most of the world's farmland but provide less than a fifth of the calories people eat.", 'Our World in Data (Poore and Nemecek, 2018).'),
+    ('Treats for dogs', 'In 2025, a British pet food made with cultivated chicken went on sale in London, one of the first cultivated meat products sold in Europe.', 'Meatly, February 2025.')], 'words': [('bioreactor', 'n.', '/ˌbaɪ.oʊ.riˈæk.tɚ/', 'a large tank for growing living cells', 'The cells grow inside a steel bioreactor.'),
+    ('slaughterhouse', 'n.', '/ˈslɑː.t̬ɚ.haʊs/', 'a place where animals are killed for food', 'The cattle were taken to the slaughterhouse.'),
+    ('biopsy', 'n.', '/ˈbaɪ.ɑːp.si/', 'removing a little tissue from a body to study it', "The doctor took a biopsy from the patient's skin."),
+    ('bovine', 'adj.', '/ˈboʊ.vaɪn/', 'relating to cows', 'Milk contains bovine proteins.'),
+    ('sterile', 'adj.', '/ˈster.əl/', 'completely clean and free from bacteria', 'Surgeons use sterile instruments.'),
+    ('regulator', 'n.', '/ˈreɡ.jə.leɪ.t̬ɚ/', 'an official body that controls an industry', 'Food regulators must approve new products.'),
+    ('labeling', 'n.', '/ˈleɪ.bəl.ɪŋ/', "the information printed on a product's package", 'Clear labeling helps shoppers choose.'),
+    ('footprint', 'n.', '/ˈfʊt.prɪnt/', 'the harm something does to the environment', 'Flying increases your carbon footprint.')], 'think': ['Would you try a burger made from cultivated meat? Why or why not?', 'What would make you trust a new type of food?']}
+COVER_HEADER = header(TOPIC, "Student Pack", PILL, LEDE, fields=True)
+COVER_SPEAK = SPEAK_TITLE
+COVER_GRAM = GRAM_TITLE
+
+# ── Cover page (Student Pack page 1) ─────────────────────────────────────────
+COVER = {k: (v.replace(" °C", "&nbsp;°C") if isinstance(v, str) else v) for k, v in COVER.items()}
+COVER["facts"] = [(t, x.replace(" °C", "&nbsp;°C"), src) for t, x, src in COVER["facts"]]
+_LABEL = ('<div style="font-size:7pt;font-weight:bold;letter-spacing:1.6pt;color:#7a7a7a;'
+          'text-transform:uppercase;margin:9pt 0 4pt">{}</div>')
+_facts = "".join(
+    f'<div class="note" style="margin:0;padding:6pt 9pt"><div class="nt">{t}</div>{x}</div>'
+    for t, x, _ in COVER["facts"])
+_words = "".join(
+    f'<div style="page-break-inside:avoid;margin:0 0 5pt"><b>{w}</b> <span class="muted">({pos})</span> {d}'
+    f'<div class="serif" style="font-style:italic;color:#7a7a7a;border-left:1.6pt solid #cfcfcf;'
+    f'padding-left:6pt;margin-top:1pt">{e}</div></div>'
+    for w, pos, _ipa, d, e in COVER["words"])
+_map = ["Interview warm-up", "Topic vocabulary", "Academic reading", "Academic lecture", COVER_SPEAK, COVER_GRAM,
+        "Academic Discussion post", "Homework"]
+ws_cover = ws(
+    COVER_HEADER,
+    _LABEL.format("About the topic"),
+    f'<p style="font-size:9.6pt;line-height:1.5;text-align:justify;margin:0">{COVER["about"]}</p>',
+    _LABEL.format("Did you know?"),
+    f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6pt">{_facts}</div>',
+    _LABEL.format("Words to know before you start"),
+    f'<div style="columns:2;column-gap:16pt">{_words}</div>',
+    _LABEL.format("Think about it"),
+    nlist(COVER["think"], cls="tight"),
+    _LABEL.format("In this lesson"),
+    '<p class="muted" style="margin:0">' + " &nbsp;·&nbsp; ".join(
+        f"<b>{i}</b> {t}" for i, t in enumerate(_map, 1)) + "</p>",
+    first=True,
+)
+
+_cw = [f"<b>{w}</b> <span class='muted'>{ipa}</span>" for w, _pos, ipa, _d, _e in COVER["words"]]
+_cd = [d for _w, _pos, _ipa, d, _e in COVER["words"]]
+_ck = [[_cw[i], _cd[i], _cw[i + 4], _cd[i + 4]] for i in range(4)]
+COVER_KEYCARD = kcard("C", "Cover page — word check and fact sources", tbl(
+    ["Word", "Definition", "Word", "Definition"], _ck,
+    widths=["23%", "27%", "23%", "27%"], cls="compact") + '<p style="margin:4pt 0 0;font-size:7pt;line-height:1.3"><b>Fact sources.</b> ' + " · ".join(
+    f"<b>{t}</b>: {src}" for t, _x, src in COVER["facts"]) + "</p>").replace('<div class="kcard', '<div style="padding:5pt 8pt 4pt;margin:4pt 0 0" class="kcard', 1)
+COVER_STEP = ("Cover check (1 min): students read the cover (page 1) before class. Read three or four definitions "
+              "from card C (end of the Answer Key) aloud; students call out the word.")
+
+
+STUDENT = [ws_cover, ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -845,6 +901,7 @@ overview = ws(
 steps = ws(
     '<div class="block">Block 1 (85 min)</div>',
     stage("Stage 1 — Interview warm-up (5 min)", [
+        COVER_STEP,
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
         'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
@@ -925,6 +982,7 @@ answer_key = ws(
     kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
     kcard("7", f"Model Academic Discussion post (about {len(MODEL_POST.split())} words)",
           f'<p class="serif">{MODEL_POST}</p><div class="why">{MODEL_WHY}</div>'),
+    COVER_KEYCARD,  # placed here in this lesson: no room after the steps
 )
 
 # ── Scripts ──

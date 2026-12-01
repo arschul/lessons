@@ -681,7 +681,6 @@ def bullets(items):
 
 # 1 — Interview warm-up
 ws1 = ws(
-    header(TOPIC, "Student Pack", PILL, LEDE, fields=True),
     sec(1, "Interview warm-up", "Speaking · Pairs"),
     "<p>Answer each question for about 45 seconds. No preparation time. After speaking, write a few key "
     "words or a short answer in the space.</p>",
@@ -689,7 +688,6 @@ ws1 = ws(
     '<p style="margin-top:8pt"><b>While your partner speaks, write:</b></p>',
     "<p>One strong phrase they used:</p>", L(1),
     "<p>One moment they hesitated or repeated themselves:</p>", L(1),
-    first=True,
 )
 
 # 2 — Topic vocabulary
@@ -810,7 +808,65 @@ ws7 = ws(
     L(22),
 )
 
-STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
+# ── Cover page data ──
+COVER = {'about': 'Before the fifteenth century, every book in Europe was copied by hand, so books were rare and expensive. Around 1450, Johannes Gutenberg combined several existing technologies into a printing press with movable metal type. Within fifty years, printers across Europe were producing books faster and more cheaply than ever before. Many historians compare this change to the arrival of the internet. In this lesson you will explore how printing worked, who benefited, and how it changed religion, science and everyday life.', 'facts': [('Melted letters', 'The word font comes from the French fonte, “something melted,” because printers cast their letters in hot metal.', 'Merriam-Webster and Oxford etymology of “font.”'),
+    ('Upper and lower', 'Capital letters are called upper case because printers kept them in the upper of two wooden cases; small letters went in the lower case.', 'Etymology of “upper case,” Merriam-Webster.'),
+    ('From the print shop', 'Stereotype and cliché were both printing words for a metal plate used to print the same text again and again.', 'Oxford English Dictionary etymologies.'),
+    ('Proud to be a printer', 'Benjamin Franklin began his will with the words “I, Benjamin Franklin, of Philadelphia, printer.”', "Franklin's last will and testament, 1788 (Founders Online).")], 'words': [('scribe', 'n.', '/skraɪb/', 'a person who copied documents by hand before printing', 'The scribe spent months copying a single book.'),
+    ('monastery', 'n.', '/ˈmɑː.nə.ster.i/', 'a building where monks live and work', 'The old monastery had a large library.'),
+    ('movable type', 'n.', '/ˌmuː.və.bəl ˈtaɪp/', 'single letters that can be arranged and reused for printing', 'Movable type made it possible to print any text.'),
+    ('typeface', 'n.', '/ˈtaɪp.feɪs/', 'a particular design of printed letters', 'Choose a clear typeface for your poster.'),
+    ('goldsmith', 'n.', '/ˈɡoʊld.smɪθ/', 'a person who makes things from gold', 'The goldsmith made a ring for the wedding.'),
+    ('craftsman', 'n.', '/ˈkræfts.mən/', 'a person skilled at making things by hand', 'The table was made by a local craftsman.'),
+    ('manual', 'n.', '/ˈmæn.ju.əl/', 'a book that explains how to do or use something', 'Read the manual before you use the machine.'),
+    ('handwritten', 'adj.', '/ˌhændˈrɪt.ən/', 'written by hand, not printed or typed', "She kept her grandmother's handwritten recipes.")], 'think': ['What invention of your lifetime has changed the way people get information the most?', 'Do you prefer printed books or screens for reading? Why?']}
+COVER_HEADER = header(TOPIC, "Student Pack", PILL, LEDE, fields=True)
+COVER_SPEAK = SPEAK_TITLE
+COVER_GRAM = GRAM_TITLE
+
+# ── Cover page (Student Pack page 1) ─────────────────────────────────────────
+COVER = {k: (v.replace(" °C", "&nbsp;°C") if isinstance(v, str) else v) for k, v in COVER.items()}
+COVER["facts"] = [(t, x.replace(" °C", "&nbsp;°C"), src) for t, x, src in COVER["facts"]]
+_LABEL = ('<div style="font-size:7pt;font-weight:bold;letter-spacing:1.6pt;color:#7a7a7a;'
+          'text-transform:uppercase;margin:9pt 0 4pt">{}</div>')
+_facts = "".join(
+    f'<div class="note" style="margin:0;padding:6pt 9pt"><div class="nt">{t}</div>{x}</div>'
+    for t, x, _ in COVER["facts"])
+_words = "".join(
+    f'<div style="page-break-inside:avoid;margin:0 0 5pt"><b>{w}</b> <span class="muted">({pos})</span> {d}'
+    f'<div class="serif" style="font-style:italic;color:#7a7a7a;border-left:1.6pt solid #cfcfcf;'
+    f'padding-left:6pt;margin-top:1pt">{e}</div></div>'
+    for w, pos, _ipa, d, e in COVER["words"])
+_map = ["Interview warm-up", "Topic vocabulary", "Academic reading", "Academic lecture", COVER_SPEAK, COVER_GRAM,
+        "Academic Discussion post", "Homework"]
+ws_cover = ws(
+    COVER_HEADER,
+    _LABEL.format("About the topic"),
+    f'<p style="font-size:9.6pt;line-height:1.5;text-align:justify;margin:0">{COVER["about"]}</p>',
+    _LABEL.format("Did you know?"),
+    f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6pt">{_facts}</div>',
+    _LABEL.format("Words to know before you start"),
+    f'<div style="columns:2;column-gap:16pt">{_words}</div>',
+    _LABEL.format("Think about it"),
+    nlist(COVER["think"], cls="tight"),
+    _LABEL.format("In this lesson"),
+    '<p class="muted" style="margin:0">' + " &nbsp;·&nbsp; ".join(
+        f"<b>{i}</b> {t}" for i, t in enumerate(_map, 1)) + "</p>",
+    first=True,
+)
+
+_cw = [f"<b>{w}</b> <span class='muted'>{ipa}</span>" for w, _pos, ipa, _d, _e in COVER["words"]]
+_cd = [d for _w, _pos, _ipa, d, _e in COVER["words"]]
+_ck = [[_cw[i], _cd[i], _cw[i + 4], _cd[i + 4]] for i in range(4)]
+COVER_KEYCARD = kcard("C", "Cover page — word check and fact sources", tbl(
+    ["Word", "Definition", "Word", "Definition"], _ck,
+    widths=["23%", "27%", "23%", "27%"], cls="compact") + '<p style="margin:4pt 0 0;font-size:7pt;line-height:1.3"><b>Fact sources.</b> ' + " · ".join(
+    f"<b>{t}</b>: {src}" for t, _x, src in COVER["facts"]) + "</p>").replace('<div class="kcard', '<div style="padding:5pt 8pt 4pt;margin:4pt 0 0" class="kcard', 1)
+COVER_STEP = ("Cover check (1 min): students read the cover (page 1) before class. Read three or four definitions "
+              "from card C (end of these steps) aloud; students call out the word.")
+
+
+STUDENT = [ws_cover, ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -854,6 +910,7 @@ overview = ws(
 steps = ws(
     '<div class="block">Block 1 (85 min)</div>',
     stage("Stage 1 — Interview warm-up (5 min)", [
+        COVER_STEP,
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
         'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
@@ -910,6 +967,7 @@ steps = ws(
         f"Homework set-up (4 min): go through the email task on Worksheet 8. {HW_SETUP}",
     ]),
     "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
+    COVER_KEYCARD,
 )
 
 # ── Answer Key ──

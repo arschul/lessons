@@ -31,8 +31,6 @@ interview_qs = [
     "Do you think people are born risk-takers, or do they learn to enjoy risk? Give an example.",
 ]
 ws1 = ws(
-    header(TOPIC, "Student Pack", PILL,
-           "Advanced TOEFL lesson — why do some people crave adventure and risk?", fields=True),
     sec(1, "Interview warm-up", "Speaking · Pairs"),
     "<p>Answer each question for about 45 seconds. No preparation time. After speaking, write a few key "
     "words or a short answer in the space.</p>",
@@ -40,7 +38,6 @@ ws1 = ws(
     '<p style="margin-top:8pt"><b>While your partner speaks, write:</b></p>',
     "<p>One strong phrase they used:</p>", L(1),
     "<p>One moment they hesitated or repeated themselves:</p>", L(1),
-    first=True,
 )
 
 # 2 — Topic vocabulary
@@ -599,7 +596,66 @@ READ_STAGE = [
 ]
 
 
-STUDENT = [ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
+# ── Cover page data ──
+COVER = {'about': 'Some people earn their living in dangerous places, from fishing boats in winter storms to burning forests. Others choose danger for fun: they jump from cliffs, climb frozen waterfalls or run across deserts. Why do some people seek out risk while others avoid it at all costs? Is it personality, brain chemistry, training, or simply habit? In this lesson you will look at the science of thrill-seeking and at the routines that professionals use to stay alive.', 'facts': [('Faster than sound', 'In 2012, Felix Baumgartner jumped from a balloon about 39 km above New Mexico and became the first skydiver to break the sound barrier without a vehicle.', 'Red Bull Stratos mission, October 2012.'),
+    ('Almost half an hour', 'In 2025, Croatian freediver Vitomir Maričić held his breath underwater for 29 minutes and 3 seconds, after breathing from an oxygen tank.', 'Guinness World Records, September 2025.'),
+    ('A race through Death Valley', 'The Badwater 135 ultramarathon covers 217 km through Death Valley, California, in July, when temperatures can pass 50 °C.', 'Badwater 135 race information.'),
+    ('Firefighters who fly', 'Since 1940, US “smokejumpers” have parachuted into remote forests to fight wildfires before they spread.', 'US Forest Service, history of smokejumping.')], 'words': [('avalanche', 'n.', '/ˈæv.ə.læntʃ/', 'a large mass of snow falling quickly down a mountain', 'The ski area closed because of the avalanche risk.'),
+    ('checklist', 'n.', '/ˈtʃek.lɪst/', 'a list of things to check or do, in order', 'The nurse went through the checklist before the operation.'),
+    ('near miss', 'n.', '/ˌnɪr ˈmɪs/', 'a situation where an accident almost happens', 'There was a near miss when two cars nearly hit each other.'),
+    ('shortcut', 'n.', '/ˈʃɔːrt.kʌt/', 'a quicker way of doing something, or a shorter route', 'We took a shortcut through the park.'),
+    ('lead someone astray', 'phr. v.', '/liːd əˈstreɪ/', 'to make someone make a wrong decision', 'Bad advice led him astray.'),
+    ('takeoff', 'n.', '/ˈteɪk.ɑːf/', 'the moment when a plane leaves the ground', 'Please switch off your phone before takeoff.'),
+    ('dopamine', 'n.', '/ˈdoʊ.pə.miːn/', 'a brain chemical linked to pleasure and reward', 'Winning a game releases dopamine in the brain.'),
+    ('thrill-seeker', 'n.', '/ˈθrɪl ˌsiː.kɚ/', 'a person who enjoys exciting, risky activities', 'Thrill-seekers travel the world to try new extreme sports.')], 'think': ['What is the most dangerous thing you have ever done, or would like to try?', 'Should people who do dangerous hobbies pay for their own rescue if something goes wrong? Why or why not?']}
+COVER_HEADER = header(TOPIC, "Student Pack", PILL,
+           "Advanced TOEFL lesson — why do some people crave adventure and risk?", fields=True)
+COVER_SPEAK = "Town council debate"
+COVER_GRAM = "Speculating about causes and motives"
+
+# ── Cover page (Student Pack page 1) ─────────────────────────────────────────
+COVER = {k: (v.replace(" °C", "&nbsp;°C") if isinstance(v, str) else v) for k, v in COVER.items()}
+COVER["facts"] = [(t, x.replace(" °C", "&nbsp;°C"), src) for t, x, src in COVER["facts"]]
+_LABEL = ('<div style="font-size:7pt;font-weight:bold;letter-spacing:1.6pt;color:#7a7a7a;'
+          'text-transform:uppercase;margin:9pt 0 4pt">{}</div>')
+_facts = "".join(
+    f'<div class="note" style="margin:0;padding:6pt 9pt"><div class="nt">{t}</div>{x}</div>'
+    for t, x, _ in COVER["facts"])
+_words = "".join(
+    f'<div style="page-break-inside:avoid;margin:0 0 5pt"><b>{w}</b> <span class="muted">({pos})</span> {d}'
+    f'<div class="serif" style="font-style:italic;color:#7a7a7a;border-left:1.6pt solid #cfcfcf;'
+    f'padding-left:6pt;margin-top:1pt">{e}</div></div>'
+    for w, pos, _ipa, d, e in COVER["words"])
+_map = ["Interview warm-up", "Topic vocabulary", "Academic reading", "Academic lecture", COVER_SPEAK, COVER_GRAM,
+        "Academic Discussion post", "Homework"]
+ws_cover = ws(
+    COVER_HEADER,
+    _LABEL.format("About the topic"),
+    f'<p style="font-size:9.6pt;line-height:1.5;text-align:justify;margin:0">{COVER["about"]}</p>',
+    _LABEL.format("Did you know?"),
+    f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6pt">{_facts}</div>',
+    _LABEL.format("Words to know before you start"),
+    f'<div style="columns:2;column-gap:16pt">{_words}</div>',
+    _LABEL.format("Think about it"),
+    nlist(COVER["think"], cls="tight"),
+    _LABEL.format("In this lesson"),
+    '<p class="muted" style="margin:0">' + " &nbsp;·&nbsp; ".join(
+        f"<b>{i}</b> {t}" for i, t in enumerate(_map, 1)) + "</p>",
+    first=True,
+)
+
+_cw = [f"<b>{w}</b> <span class='muted'>{ipa}</span>" for w, _pos, ipa, _d, _e in COVER["words"]]
+_cd = [d for _w, _pos, _ipa, d, _e in COVER["words"]]
+_ck = [[_cw[i], _cd[i], _cw[i + 4], _cd[i + 4]] for i in range(4)]
+COVER_KEYCARD = kcard("C", "Cover page — word check and fact sources", tbl(
+    ["Word", "Definition", "Word", "Definition"], _ck,
+    widths=["23%", "27%", "23%", "27%"], cls="compact") + '<p style="margin:4pt 0 0;font-size:7pt;line-height:1.3"><b>Fact sources.</b> ' + " · ".join(
+    f"<b>{t}</b>: {src}" for t, _x, src in COVER["facts"]) + "</p>").replace('<div class="kcard', '<div style="padding:5pt 8pt 4pt;margin:4pt 0 0" class="kcard', 1)
+COVER_STEP = ("Cover check (1 min): students read the cover (page 1) before class. Read three or four definitions "
+              "from card C (end of these steps) aloud; students call out the word.")
+
+
+STUDENT = [ws_cover, ws1, ws2, ws_read, ws_readq, ws3, ws3q, ws4, ws5, ws6, ws7]
 
 # ═════════════════════════════ TEACHER'S GUIDE ══════════════════════════════
 
@@ -647,6 +703,7 @@ overview = ws(
 steps = ws(
     '<div class="block">Block 1 (85 min)</div>',
     stage("Stage 1 — Interview warm-up (5 min)", [
+        COVER_STEP,
         'Put students in pairs, A and B. Tell them this mirrors the TOEFL "Take an Interview" task: no '
         "preparation time, about 45 seconds per answer.",
         'Pairs share the five questions on Worksheet 1: A answers 1, 3 and 5; B answers 2 and 4. Keep time and '
@@ -719,6 +776,7 @@ steps = ws(
         "(<i>I was wondering if it would be possible to…</i>) and one reason a charity might matter to someone.",
     ]),
     "<p><b>Homework.</b> Worksheet 8, Write an Email (about 120 words).</p>",
+    COVER_KEYCARD,
 )
 
 # ── Answer Key ──
