@@ -90,27 +90,50 @@ ws2 = ws(
 )
 
 # 3 — Academic lecture (notes) + questions
-frame_rows = [["Cause 1", "", ""], ["Cause 2", "", ""], ["Cause 3", "", ""], ["Who is affected", "", ""],
-              ["Solution 1", "", ""], ["Solution 2", "", ""], ["Solution 3", "", ""],
-              ["Professor's conclusion", "", ""]]
-ex_row = [("Example:<br>Definition", "ex"), ("city ↑ warmer than countryside around it", "ex"),
-          ("few °C on avg.; up to ~10 °C on calm, clear nights", "ex")]
+GN = '<b>{}</b>&nbsp;______________'
+NOTES = [  # (section, notes with gaps); answers in LISTEN_KEY
+    ("Definition", "biggest difference measured: up to about " + GN.format(1) + " °C warmer"),
+    ("Cause 1: surfaces", "asphalt, " + GN.format(2) + " and dark roofs<br>low " + GN.format(3)
+     + " → reflect very little sunlight"),
+    ("Cause 2: vegetation", "plants release water " + GN.format(4) + "<br>trees also provide "
+     + GN.format(5)),
+    ("Cause 3: human activity", GN.format(6) + " heat from cars, air conditioners and factories"),
+    ("Who is affected", "in the US, heat = the leading " + GN.format(7) + "-related cause of death"),
+    ("Solution 1: trees and parks", "increase " + GN.format(8) + " cover; extra benefit → cleaner air"),
+    ("Solution 2: cool roofs", "paint roofs white or use " + GN.format(9) + " materials; relatively cheap and quick"),
+    ("Solution 3: green roofs", "roofs covered with plants"),
+    ("Conclusion", "strategies adapted to local " + GN.format(10)),
+]
+LISTEN_KEY = [  # (answer, what the professor says)
+    ("10 / ten", "up to around ten degrees Celsius warmer than the nearby countryside"),
+    ("concrete", "covered in asphalt, concrete, and dark roofs"),
+    ("albedo", "dark materials also have a low albedo"),
+    ("vapor", "they release water vapor"),
+    ("shade", "trees also provide shade"),
+    ("waste", "they all release waste heat"),
+    ("weather", "the leading weather-related cause of death"),
+    ("canopy", "increasing canopy cover"),
+    ("reflective", "painting roofs white or using reflective materials"),
+    ("conditions", "a combination of strategies, adapted to local conditions"),
+]
 ws3 = ws(
-    sec(4, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note completion"),
     part("A", "Before you listen. What do you think makes cities hotter than the countryside? Write two ideas."),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
     L(2),
-    part("C", "Second listening. Complete the note frame."),
-    note("How to take notes", [
-        "The lecture follows the order of the rows below: first a definition, then three causes, who is "
-        "affected, three solutions and the conclusion.",
-        "In <b>Claim</b>, write the professor's main point for that section in 2–5 words.",
-        "In <b>Evidence / example</b>, write one fact, number or example she gives to support it.",
-        "Write notes, not sentences. Abbreviations and symbols (↑, ↓, →, =, ~) are fine.",
+    part("C", "Second listening. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."),
+    note("How to complete the notes", [
+        "Before you listen, read the notes (1 minute). For each gap, decide what you need: a number, a noun "
+        "or an adjective.",
+        "Write ONE WORD AND/OR A NUMBER in each gap, exactly as you hear it. Spelling counts.",
+        "The gaps follow the order of the lecture. If you miss one, leave it and listen for the next.",
     ]),
-    tbl(["Section", "Claim", "Evidence / example"], [ex_row] + frame_rows,
-        cls="tall frame", widths=["20%", "32%", "48%"]),
+    tbl(["Section", "Notes"],
+        [[("Example:<br>Definition", "ex"),
+          ("urban heat island = city area significantly warmer than the surrounding <b>rural</b> areas", "ex")]]
+        + [[f'<div style="line-height:2.3">{x}</div>' for x in row] for row in NOTES],
+        cls="tall", widths=["27%", "73%"]),
 )
 
 QS = [
@@ -203,7 +226,7 @@ cards_html = "".join(
 ws4 = ws(
     sec(5, "City council debate", "Speaking · Groups"),
     part("A", "60-second summary."),
-    "<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: what an "
+    "<p>Plan for 1 minute using your notes and your Part D answers, then summarize the lecture to your partner. Cover: what an "
     "urban heat island is, two causes, who is most affected, and the professor's conclusion.</p>",
     part("B", "Role cards."),
     note("How the debate works", [
@@ -667,9 +690,9 @@ overview = ws(
         ["Grammar focus", "Hedging and concession in academic English"],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
-        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}. Listening: note completion"],
     ], widths=["24%", "76%"]),
-    "<p><b>Aims.</b> By the end of the lesson, students can take structured notes on a 4-minute lecture, "
+    "<p><b>Aims.</b> By the end of the lesson, students can complete notes on a 4-minute lecture, "
     "summarize it in 60 seconds, use 10 topic words with correct collocations, and write a hedged, 100+ word "
     "academic discussion post in 10 minutes.</p>",
     "<p><b>Materials.</b> One student pack per student, the lecture audio (see Audio) or Script A to read "
@@ -719,15 +742,15 @@ steps = ws(
     stage("Stage 4 — Academic lecture (25 min)", [
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): play the audio once. Students write the main idea in one sentence (Part B).",
-        'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
-        "so students see the length of a note.",
-        "Second listening, notes (6 min): play again. Students complete the note frame (Part C).",
+        'Notes set-up (2 min): read the three "How to complete the notes" steps aloud and go through the '
+        "example row. Students read the notes for 1 minute and predict the kind of word for each gap.",
+        "Second listening, notes (6 min): play again. Students complete gaps 1–10 (Part C).",
         "Questions (7 min): students answer the 10 questions in Part D from their notes only. No third listening.",
-        "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
+        "Pair check (4 min): partners compare gaps 1–10 and check spelling, then Part D. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
     stage("Stage 5 — Summary + city council debate (15 min)", [
-        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "60-second summary (3 min): 1 minute to plan from their notes and Part D answers, then students summarize the lecture to a "
         "partner, timed, and swap.",
         "Debate set-up (2 min): groups of up to six. Read the five \"How the debate works\" steps and the example pitch opening aloud. Hand out the role cards: five advocates (Trees, Cool roofs, "
         "Green roofs, Cool pavements, Cooling centers) and one Council Chair. With smaller groups, leave out "
@@ -771,19 +794,9 @@ steps = ws(
 key_2a = nlist([f"{w.split(' (')[0]} — {k}" for w, k in VOCAB])
 key_2b = nlist(PARA_KEY) + ('<div class="why">4 vs 7: "making hot streets even hotter" signals <i>exacerbate</i>; '
                             '"how can cities ___ the effect?" signals <i>mitigate</i>.</div>')
-frame_key = tbl(["Section", "Claim", "Evidence / example"], [
-    ["Definition <i>(example)</i>", "City warmer than the countryside around it",
-     "A few °C on average; up to ~10 °C on calm, clear nights"],
-    ["Cause 1", "Surfaces", "Asphalt, concrete, dark roofs; impervious, low albedo; absorb by day, release at night"],
-    ["Cause 2", "Lack of vegetation", "Evapotranspiration cools air, like sweating; trees give shade"],
-    ["Cause 3", "Human activity", "Waste heat from cars, AC, factories; AC feedback loop"],
-    ["Who is affected", "Vulnerable populations",
-     "Lower-income areas hotter, fewer trees; elderly, outdoor workers, people without AC"],
-    ["Solution 1", "Trees and parks", "Popular, cleaner air; slow to grow, need space and water"],
-    ["Solution 2", "Cool roofs", "Cheap and quick; may reduce indoor temps; can reflect heat onto pedestrians"],
-    ["Solution 3", "Green roofs", "Cool buildings, absorb rain; expensive, may need retrofitting"],
-    ["Conclusion", "Combination needed", "Adapted to local conditions"],
-], widths=["17%", "26%", "57%"])
+frame_key = tbl(["#", "Answer", "What the professor says"],
+                [[str(i), f"<b>{a}</b>", f"<i>…{c}…</i>"] for i, (a, c) in enumerate(LISTEN_KEY, 1)],
+                widths=["6%", "18%", "76%"])
 WHY_3D = [
     ("Main idea", "a and c are never discussed; d is too narrow and contradicts her conclusion."),
     ("Detail", "She says the gap is often largest at night, especially on calm, clear nights."),
@@ -841,7 +854,7 @@ answer_key = ws(
     kcard("4B", "Listening — main idea (sample)",
           "<p style='margin:0'>Cities are warmer than surrounding rural areas because of dark surfaces, lack of "
           "vegetation and waste heat; this harms vulnerable people most, and no single solution is enough.</p>"),
-    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4C", "Listening — note completion", frame_key),
     kcard("4D", "Listening — questions", key_3d),
     kgrid(kcard("6A", "Hedging — discovery", key_5a), kcard("6C", "Build a Sentence", key_5c)),
     kcard("6B", "Hedging — rewrites (sample answers; accept any accurate hedge)", key_5b),

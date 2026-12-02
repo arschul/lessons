@@ -6,6 +6,7 @@ Builds:
 
 Run from the repo root:  python3 src/advanced/placebo_effect.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -76,13 +77,31 @@ CLUE = ('Point out the clues that decide each gap: <i>an ___ substance, such as 
         "(controlled trial).")
 
 PRE_Q = "Before you listen. Why might a pill with no medicine in it make someone feel better? Write two ideas."
-NOTE_ORDER = ("The lecture follows the order of the rows below: first a definition, then early research, two "
-              "mechanisms, details that matter, an example, the nocebo effect, open-label placebos and the conclusion.")
-PRONOUN = "he"
-EX_ROW = ("Example:<br>Definition", "real improvement, no active ingredient", 'Latin "I shall please"; sugar pill')
-FRAME_ROWS = ["Early research: Beecher", "Mechanism 1: expectation", "Mechanism 2: brain chemistry",
-              "Details that matter", "Example: knee surgery", "The nocebo effect", "Open-label placebos",
-              "Professor's conclusion"]
+NOTES_EX = ("Definition", "real improvement after a treatment with no active <b>ingredient</b>")
+NOTES = [
+    ("The word", "placebo = Latin for \"I shall @1\""),
+    ("Henry Beecher", "World War Two: morphine ran out → a nurse injected salt @2<br>"
+     "critics: much of the effect is simply natural @3"),
+    ("Mechanism 1: expectation", "we worry less, and @4 itself makes pain feel worse"),
+    ("Mechanism 2: chemistry", "late 1970s study: patients who had just had @5 surgery"),
+    ("Details matter", "two pills work better than one; @6 work better than pills"),
+    ("Surgery", "2002 study: patients with @7 pain"),
+    ("Nocebo effect", "doctors face a real @8"),
+    ("Ethics", "about @9 of American doctors admitted prescribing treatments for their psychological effect<br>"
+     "2010: a team at @10 tried open-label placebos"),
+]
+LISTEN_KEY = [
+    ("please", "the word placebo comes from Latin and means \"I shall please\""),
+    ("water", "a nurse injected wounded soldiers with salt water instead"),
+    ("recovery", "much of the effect is simply natural recovery"),
+    ("anxiety", "anxiety itself makes pain feel worse"),
+    ("dental", "patients who'd just had dental surgery"),
+    ("injections", "injections tend to work better than pills"),
+    ("knee", "patients with knee pain were divided into groups"),
+    ("dilemma", "doctors face a real dilemma"),
+    ("half", "about half admitted prescribing treatments such as vitamins"),
+    ("Harvard", "a team led by Ted Kaptchuk at Harvard"),
+]
 QS = [
     ("What is the lecture mainly about?",
      ["Why sugar pills should replace painkillers",
@@ -150,23 +169,6 @@ WHY_3D = [
 ]
 MAIN_IDEA = ("Placebos can produce real improvement, mainly in symptoms like pain, through expectation and brain "
              "chemistry, which raises ethical questions that open-label placebos may help to solve.")
-FRAME_KEY = [
-    ["Early research: Beecher", "~1/3 improve on placebo alone", "WWII: salt water for soldiers; 1955 paper; "
-     "critics: natural recovery"],
-    ["Mechanism 1: expectation", "Belief → less anxiety, less pain", "Conditioning: swallowing a pill triggers a "
-     "response (Pavlov)"],
-    ["Mechanism 2: brain chemistry", "Brain releases its own pain relief", "Late 1970s, dental surgery; naloxone "
-     "blocks endorphins → placebo stops"],
-    ["Details that matter", "Price, number, form change the effect", "$2.50 vs 10¢ pill; 2 pills > 1; "
-     "injections > pills"],
-    ["Example: knee surgery", "Sham surgery = real surgery", "2002, US; small cuts only; same improvement after "
-     "2 years"],
-    ["The nocebo effect", "Negative expectations → feel worse", "Placebo groups report the side effects they were "
-     "warned about"],
-    ["Open-label placebos", "Works even without deception", "2010, Kaptchuk, Harvard; IBS; 3 weeks; small studies"],
-    ["Conclusion", "Not magic; brain–body connection", "Pain, nausea, tiredness, not tumors or infections; care is "
-     "part of treatment"],
-]
 
 SPEAK_TITLE = "Hospital ethics committee"
 SUMMARY_COVER = ("what a placebo is, the two mechanisms behind the effect, the nocebo effect, open-label placebos, "
@@ -333,7 +335,7 @@ EMAIL = ("You took part in a three-week study at a local health clinic, and you 
 TOPIC_ROW = "The placebo effect: how can a treatment with no active ingredient make people feel better?"
 GRAMMAR_ROW = ("Reporting verbs and their patterns: <i>claim / argue / conclude that…, warn sb (not) to…, deny / "
                "admit + -ing, question whether…, warn sb about…</i>")
-AIMS = ("By the end of the lesson, students can take structured notes on a 4-minute health psychology lecture, "
+AIMS = ("By the end of the lesson, students can complete notes on a 4-minute health psychology lecture, "
         "summarize it in 60 seconds, use 10 topic words with correct collocations, report what researchers and "
         "critics say with accurate reporting verb patterns, and write a 100+ word academic discussion post in 10 "
         "minutes.")
@@ -739,22 +741,30 @@ ws2 = ws(
 )
 
 # 3 — Academic lecture (notes) + questions
+GN = '<b>{}</b>&nbsp;______________'
+
+
+def _gn(t):
+    return re.sub(r"@(\d+)", lambda m: GN.format(m.group(1)), t)
+
+
 ws3 = ws(
-    sec(4, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note completion"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
     L(2),
-    part("C", "Second listening. Complete the note frame."),
-    note("How to take notes", [
-        NOTE_ORDER,
-        "In <b>Claim</b>, write the professor's main point for that section in 2–5 words.",
-        f"In <b>Evidence / example</b>, write one fact, name, number or example {PRONOUN} gives to support it.",
-        "Write notes, not sentences. Abbreviations and symbols (↑, ↓, →, =, ~) are fine.",
+    part("C", "Second listening. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."),
+    note("How to complete the notes", [
+        "Before you listen, read the notes (1 minute). For each gap, decide what you need: a number, a noun "
+        "or an adjective.",
+        "Write ONE WORD AND/OR A NUMBER in each gap, exactly as you hear it. Spelling counts.",
+        "The gaps follow the order of the lecture. If you miss one, leave it and listen for the next.",
     ]),
-    tbl(["Section", "Claim", "Evidence / example"],
-        [[(EX_ROW[0], "ex"), (EX_ROW[1], "ex"), (EX_ROW[2], "ex")]] + [[r, "", ""] for r in FRAME_ROWS],
-        cls="tall frame", widths=["22%", "31%", "47%"]),
+    tbl(["Section", "Notes"],
+        [[(f"Example:<br>{NOTES_EX[0]}", "ex"), (NOTES_EX[1], "ex")]]
+        + [[f'<div style="line-height:2.3">{x}</div>' for x in (a, _gn(b))] for a, b in NOTES],
+        cls="tall", widths=["27%", "73%"]),
 )
 ws3q = ws(
     sec(4, "Academic lecture — questions", "Listening"),
@@ -772,7 +782,7 @@ cards_html = "".join(
 ws4 = ws(
     sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
-    f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
+    f"<p>Plan for 1 minute using your notes and your Part D answers, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
     note(HOW_TITLE, HOW_STEPS),
     ex(EX_PITCH),
@@ -913,7 +923,7 @@ overview = ws(
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
-        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}. Listening: note completion"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
@@ -962,15 +972,15 @@ steps = ws(
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
-        'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
-        "so students see the length of a note.",
-        "Second listening, notes (6 min): read or play it again. Students complete the note frame (Part C).",
+        'Notes set-up (2 min): read the three "How to complete the notes" steps aloud and go through the '
+        "example row. Students read the notes for 1 minute and predict the kind of word for each gap.",
+        "Second listening, notes (6 min): read or play it again. Students complete gaps 1–10 (Part C).",
         "Questions (7 min): students answer the 10 questions in Part D from their notes only. No third listening.",
-        "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
+        "Pair check (4 min): partners compare gaps 1–10 and check spelling, then Part D. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
     stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
-        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "60-second summary (3 min): 1 minute to plan from their notes and Part D answers, then students summarize the lecture to a "
         "partner, timed, and swap.",
     ] + STAGE4),
     # keep the Block 2 heading on the same page as Stage 6
@@ -1004,9 +1014,9 @@ steps = ws(
 # ── Answer Key ──
 key_2a = nlist([f"{w.split(' (')[0]} — {k}" for w, k in VOCAB])
 key_2b = nlist(PARA_KEY) + f'<div class="why">{KEY2B_WHY}</div>'
-frame_key = tbl(["Section", "Claim", "Evidence / example"],
-                [[f"{EX_ROW[0].replace('Example:<br>', '')} <i>(example)</i>", EX_ROW[1], EX_ROW[2]]] + FRAME_KEY,
-                widths=["20%", "30%", "50%"])
+frame_key = tbl(["#", "Answer", "What the professor says"],
+                [[str(i), f"<b>{a}</b>", f"<i>…{c}…</i>"] for i, (a, c) in enumerate(LISTEN_KEY, 1)],
+                widths=["6%", "22%", "72%"])
 key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              [[str(i), f"<b>{a}</b>", t, w] for i, (a, (t, w)) in enumerate(zip(KEY_3D, WHY_3D), 1)],
              widths=["5%", "7%", "13%", "75%"])
@@ -1017,7 +1027,7 @@ answer_key = ws(
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
     READ_KEYCARD,
     kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4C", "Listening — note completion", frame_key),
     kcard("4D", "Listening — questions", key_3d),
     kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
     kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),

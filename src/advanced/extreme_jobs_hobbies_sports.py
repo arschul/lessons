@@ -7,6 +7,7 @@ Builds:
 
 Run from the repo root:  python3 src/advanced/extreme_jobs_hobbies_sports.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -92,28 +93,54 @@ ws2 = ws(
 )
 
 # 3 — Academic lecture (notes) + questions
-frame_rows = [["Who seeks sensation most", "", ""], ["Reason 1: the brain", "", ""],
-              ["Reason 2: risk perception", "", ""], ["Reason 3: flow", "", ""],
-              ["Example 1: bungee jumping", "", ""], ["Example 2: marathons", "", ""],
-              ["Example 3: firefighters", "", ""], ["Professor's conclusion", "", ""]]
-ex_row = [("Example:<br>Definition", "ex"), ("need for new, varied, intense experiences", "ex"),
-          ("Zuckerman (US psych.), 1960s; high scorers → bored easily", "ex")]
+NOTES_EX = ("Origin", "trait first studied by Marvin <b>Zuckerman</b> in the 1960s")
+NOTES = [
+    ("Definition", "high scorers feel restless in @1 situations"),
+    ("Reason 1: the brain", "@2 = a chemical linked to reward and motivation"),
+    ("Reason 2: risk perception", "high sensation seekers feel less @3 during risky activities"),
+    ("Reason 3: flow", "often described by climbers, @4 and long-distance runners"),
+    ("Example 1: bungee jumping", "the first jumpers can't have known how the @5 would behave"),
+    ("Example 2: marathons", "the challenge is @6<br>runner's high = a feeling of calm and @7"),
+    ("Example 3: firefighters", "score slightly above @8 for sensation seeking<br>they train for @9"),
+    ("For next class", "think about the @10 thing you've ever done"),
+]
+LISTEN_KEY = [
+    ("predictable", "high scorers… also feel restless in predictable situations"),
+    ("dopamine", "dopamine is a chemical linked to reward and motivation"),
+    ("anxiety", "they feel less anxiety while doing them"),
+    ("surfers", "climbers, surfers and long-distance runners"),
+    ("ropes", "they can't have known exactly how the ropes would behave"),
+    ("endurance", "the danger is small; the challenge is endurance"),
+    ("happiness", "a feeling of calm and happiness during a long run"),
+    ("average", "firefighters score slightly above average for sensation seeking"),
+    ("years", "they train for years"),
+    ("riskiest", "think about the riskiest thing you've ever done"),
+]
+
+GN = '<b>{}</b>&nbsp;______________'
+
+
+def _gn(t):
+    return re.sub(r"@(\d+)", lambda m: GN.format(m.group(1)), t)
+
+
 ws3 = ws(
-    sec(4, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note completion"),
     part("A", "Before you listen. Why do you think some people enjoy danger? Write two ideas."),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
     L(2),
-    part("C", "Second listening. Complete the note frame."),
-    note("How to take notes", [
-        "The lecture follows the order of the rows below: first a definition, then who seeks sensation most, "
-        "three reasons, three examples and the conclusion.",
-        "In <b>Claim</b>, write the professor's main point for that section in 2–5 words.",
-        "In <b>Evidence / example</b>, write one fact, name, date or example he gives to support it.",
-        "Write notes, not sentences. Abbreviations and symbols (↑, ↓, →, =, ~) are fine.",
+    part("C", "Second listening. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."),
+    note("How to complete the notes", [
+        "Before you listen, read the notes (1 minute). For each gap, decide what you need: a number, a noun "
+        "or an adjective.",
+        "Write ONE WORD AND/OR A NUMBER in each gap, exactly as you hear it. Spelling counts.",
+        "The gaps follow the order of the lecture. If you miss one, leave it and listen for the next.",
     ]),
-    tbl(["Section", "Claim", "Evidence / example"], [ex_row] + frame_rows,
-        cls="tall frame", widths=["22%", "31%", "47%"]),
+    tbl(["Section", "Notes"],
+        [[(f"Example:<br>{NOTES_EX[0]}", "ex"), (NOTES_EX[1], "ex")]]
+        + [[f'<div style="line-height:2.3">{x}</div>' for x in (a, _gn(b))] for a, b in NOTES],
+        cls="tall", widths=["27%", "73%"]),
 )
 
 QS = [
@@ -213,7 +240,7 @@ cards_html = "".join(
 ws4 = ws(
     sec(5, "Town council debate", "Speaking · Groups"),
     part("A", "60-second summary."),
-    "<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: what "
+    "<p>Plan for 1 minute using your notes and your Part D answers, then summarize the lecture to your partner. Cover: what "
     "sensation seeking is, two reasons some people seek risk, one of the three examples, and the "
     "professor's conclusion.</p>",
     part("B", "Role cards."),
@@ -672,9 +699,9 @@ overview = ws(
                           "cause language (<i>stem from, be driven by, which explains why</i>)"],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
-        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}. Listening: note completion"],
     ], widths=["24%", "76%"]),
-    "<p><b>Aims.</b> By the end of the lesson, students can take structured notes on a 4-minute psychology "
+    "<p><b>Aims.</b> By the end of the lesson, students can complete notes on a 4-minute psychology "
     "lecture, summarize it in 60 seconds, use 10 topic words with correct collocations, speculate about "
     "people's feelings and motives with present and past modals, and write a 100+ word academic discussion "
     "post in 10 minutes.</p>",
@@ -725,15 +752,15 @@ steps = ws(
     stage("Stage 4 — Academic lecture (25 min)", [
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): play the audio once. Students write the main idea in one sentence (Part B).",
-        'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
-        "so students see the length of a note.",
-        "Second listening, notes (6 min): play again. Students complete the note frame (Part C).",
+        'Notes set-up (2 min): read the three "How to complete the notes" steps aloud and go through the '
+        "example row. Students read the notes for 1 minute and predict the kind of word for each gap.",
+        "Second listening, notes (6 min): play again. Students complete gaps 1–10 (Part C).",
         "Questions (7 min): students answer the 10 questions in Part D from their notes only. No third listening.",
-        "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
+        "Pair check (4 min): partners compare gaps 1–10 and check spelling, then Part D. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
     stage("Stage 5 — Summary + town council debate (15 min)", [
-        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "60-second summary (3 min): 1 minute to plan from their notes and Part D answers, then students summarize the lecture to a "
         "partner, timed, and swap.",
         'Debate set-up (2 min): groups of up to six. Read the five "How the debate works" steps and the example '
         "pitch opening aloud. Hand out the role cards: five advocates (Rescue team chief, Tourism board, Extreme "
@@ -784,24 +811,9 @@ key_2a = nlist([f"{w.split(' (')[0]} — {k}" for w, k in VOCAB])
 key_2b = nlist(PARA_KEY) + ('<div class="why">2 vs 7: "A typical ___ will jump" needs a noun (<i>daredevil</i>); '
                             '"are not ___" needs an adjective (<i>reckless</i>). 1 vs 5: "seem to ___ danger" '
                             'takes an object (<i>thrive on</i>).</div>')
-frame_key = tbl(["Section", "Claim", "Evidence / example"], [
-    ["Definition <i>(example)</i>", "Need for new, varied, intense experiences",
-     "Zuckerman, US psychologist, 1960s; high scorers bored easily in routine"],
-    ["Who seeks sensation most", "Peaks in late teens / early 20s", "Declines slowly with age; may explain higher "
-     "car insurance for young drivers"],
-    ["Reason 1: the brain", "More dopamine in response to novelty", "Some studies; evidence still mixed but promising"],
-    ["Reason 2: risk perception", "High seekers judge risk as lower", "Roller coaster: one friend terrified, one "
-     "almost bored; less anxiety"],
-    ["Reason 3: flow", "Total concentration; challenge = skill", "Csikszentmihalyi; time disappears; climbers, "
-     "surfers, runners"],
-    ["Example 1: bungee jumping", "Close to a pure thrill", "1979, Oxford Univ. club, Clifton Suspension Bridge, "
-     "England"],
-    ["Example 2: marathons", "Little danger; test of endurance", "Runner's high; endocannabinoids may matter more "
-     "than endorphins"],
-    ["Example 3: firefighters", "Real risk, but part of a job; purpose", "Slightly above-average sensation seeking; "
-     "help + team; years of training → calculated risk"],
-    ["Conclusion", "Risk-taking is not one single trait", "Motives differ; most are careful planners, not reckless"],
-], widths=["20%", "30%", "50%"])
+frame_key = tbl(["#", "Answer", "What the professor says"],
+                [[str(i), f"<b>{a}</b>", f"<i>…{c}…</i>"] for i, (a, c) in enumerate(LISTEN_KEY, 1)],
+                widths=["6%", "22%", "72%"])
 WHY_3D = [
     ("Main idea", "a and d are never discussed; c is only one small part of the lecture."),
     ("Detail", "He defines it as the need for new, varied and intense experiences; a is the opposite; b and d are "
@@ -868,7 +880,7 @@ answer_key = ws(
           "<p style='margin:0'>Some people crave risk because of sensation seeking, which may be linked to the "
           "brain, to how they perceive danger and to the experience of flow; but motives differ, and most "
           "risk-takers plan carefully.</p>"),
-    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4C", "Listening — note completion", frame_key),
     kcard("4D", "Listening — questions", key_3d),
     kgrid(kcard("6A", "Speculating — discovery", key_5a), kcard("6C", "Build a Sentence", key_5c)),
     kcard("6B", "Speculating — sample answers (accept any accurate structure)", key_5b),

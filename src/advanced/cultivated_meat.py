@@ -6,6 +6,7 @@ Builds:
 
 Run from the repo root:  python3 src/advanced/cultivated_meat.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -71,13 +72,30 @@ CLUE = ("Point out the clues that decide each gap: <i>Raising ___ uses huge area
         "animals (livestock); <i>whether the business is ___</i> needs an adjective meaning able to succeed (viable).")
 
 PRE_Q = "Before you listen. What might be good and bad about meat grown from cells in a lab? Write two ideas."
-NOTE_ORDER = ("The lecture follows the order of the rows below: first a definition, then why it matters, how it is "
-              "made, the first burger, approvals, three challenges and the conclusion.")
-PRONOUN = "she"
-EX_ROW = ("Example:<br>Definition", "real animal cells grown outside an animal", "also called lab-grown meat; no "
-          "animal is killed")
-FRAME_ROWS = ["Why it matters", "How it is made", "The first burger, 2013", "Approvals so far",
-              "Challenge 1: cost and scale", "Challenge 2: energy", "Challenge 3: people", "Professor's conclusion"]
+NOTES_EX = ("Definition", "cultivated meat, sometimes called <b>lab-grown</b> meat")
+NOTES = [
+    ("The 2013 burger", "cost: over $@1"),
+    ("Why grow meat in a lab?", "animal farming provides less than a @2 of our calories"),
+    ("How it is made", "cells taken by a procedure similar to a @3<br>cells placed in a @4 (a large steel tank)<br>"
+     "products: chicken @5 or burgers"),
+    ("Approvals", "2023: the US approved cultivated @6"),
+    ("Challenge 1: cost and scale", "factories would need to be perhaps @7 of times bigger"),
+    ("Challenge 2: energy", "tanks kept sterile and at @8 temperature"),
+    ("Challenge 3: people", "traditional @9 worry about their jobs"),
+    ("For next week", "read two @10, one for and one against"),
+]
+LISTEN_KEY = [
+    ("300,000 / three hundred thousand", "it cost over three hundred thousand dollars"),
+    ("fifth", "it provides less than a fifth of our calories"),
+    ("biopsy", "a harmless procedure similar to a biopsy"),
+    ("bioreactor", "the cells are placed in a bioreactor, a large steel tank"),
+    ("nuggets", "shaped into products like chicken nuggets or burgers"),
+    ("chicken", "the United States approved cultivated chicken from two companies"),
+    ("thousands", "perhaps thousands of times bigger"),
+    ("body", "kept sterile and at body temperature"),
+    ("farmers", "traditional farmers worry about their jobs"),
+    ("articles", "please read two articles, one for and one against"),
+]
 QS = [
     ("What is the lecture mainly about?",
      ["How to cook healthy burgers",
@@ -139,21 +157,6 @@ WHY_3D = [
 ]
 MAIN_IDEA = ("Cultivated meat could reduce the environmental cost of farming animals, but high costs, uncertain energy "
              "use and skeptical consumers mean it is unlikely to replace traditional meat soon.")
-FRAME_KEY = [
-    ["Why it matters", "Meat's big footprint", "FAO: livestock ~14% of emissions; most farmland, under 1/5 of "
-     "calories; demand rising"],
-    ["How it is made", "Cells grown in a bioreactor", "Sample of cells → steel tank → nutrients → multiply → "
-     "harvested"],
-    ["The first burger, 2013", "Proof that it works", "London; Mark Post; tasted like meat; cost $300,000+"],
-    ["Approvals so far", "A few countries say yes", "Singapore 2020 (chicken); US 2023; Israel 2024 (beef)"],
-    ["Challenge 1: cost and scale", "Still far too expensive", "Prices bound to fall; factories 1,000s of times "
-     "bigger needed"],
-    ["Challenge 2: energy", "Benefit not yet proven", "Sterile, warm tanks; early study: could emit more than beef; "
-     "unknown"],
-    ["Challenge 3: people", "Skeptical consumers, politics", "Florida + Alabama bans, 2024; early products = hybrids"],
-    ["Conclusion", "Not soon, but maybe later", "Unlikely to replace meat in 10 years; may well be everyday in your "
-     "lifetime"],
-]
 
 SPEAK_TITLE = "Press conference"
 SUMMARY_COVER = ("what cultivated meat is, how it is made, where it has been approved, two challenges, and the "
@@ -312,7 +315,7 @@ EMAIL = ("A new restaurant in your city has announced that it will be the first 
 TOPIC_ROW = "Cultivated meat: will meat grown from cells replace meat from farms?"
 GRAMMAR_ROW = ("Future forms and degrees of certainty: <i>is bound to, is set to, is expected to, will probably, is "
                "likely to, may well, is unlikely to</i>")
-AIMS = ("By the end of the lesson, students can take structured notes on a 4-minute food science lecture, summarize "
+AIMS = ("By the end of the lesson, students can complete notes on a 4-minute food science lecture, summarize "
         "it in 60 seconds, use 10 topic words with correct collocations, make predictions with the right degree of "
         "certainty, and write a 100+ word academic discussion post in 10 minutes.")
 PREP_EXTRA = ""
@@ -699,22 +702,30 @@ ws2 = ws(
 )
 
 # 3 — Academic lecture (notes) + questions
+GN = '<b>{}</b>&nbsp;______________'
+
+
+def _gn(t):
+    return re.sub(r"@(\d+)", lambda m: GN.format(m.group(1)), t)
+
+
 ws3 = ws(
-    sec(4, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note completion"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
     L(2),
-    part("C", "Second listening. Complete the note frame."),
-    note("How to take notes", [
-        NOTE_ORDER,
-        "In <b>Claim</b>, write the professor's main point for that section in 2–5 words.",
-        f"In <b>Evidence / example</b>, write one fact, name, number or example {PRONOUN} gives to support it.",
-        "Write notes, not sentences. Abbreviations and symbols (↑, ↓, →, =, ~) are fine.",
+    part("C", "Second listening. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."),
+    note("How to complete the notes", [
+        "Before you listen, read the notes (1 minute). For each gap, decide what you need: a number, a noun "
+        "or an adjective.",
+        "Write ONE WORD AND/OR A NUMBER in each gap, exactly as you hear it. Spelling counts.",
+        "The gaps follow the order of the lecture. If you miss one, leave it and listen for the next.",
     ]),
-    tbl(["Section", "Claim", "Evidence / example"],
-        [[(EX_ROW[0], "ex"), (EX_ROW[1], "ex"), (EX_ROW[2], "ex")]] + [[r, "", ""] for r in FRAME_ROWS],
-        cls="tall frame", widths=["22%", "31%", "47%"]),
+    tbl(["Section", "Notes"],
+        [[(f"Example:<br>{NOTES_EX[0]}", "ex"), (NOTES_EX[1], "ex")]]
+        + [[f'<div style="line-height:2.3">{x}</div>' for x in (a, _gn(b))] for a, b in NOTES],
+        cls="tall", widths=["27%", "73%"]),
 )
 ws3q = ws(
     sec(4, "Academic lecture — questions", "Listening"),
@@ -732,7 +743,7 @@ cards_html = "".join(
 ws4 = ws(
     sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
-    f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
+    f"<p>Plan for 1 minute using your notes and your Part D answers, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
     note(HOW_TITLE, HOW_STEPS),
     ex(EX_PITCH),
@@ -873,7 +884,7 @@ overview = ws(
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
-        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}. Listening: note completion"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
@@ -922,15 +933,15 @@ steps = ws(
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
-        'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
-        "so students see the length of a note.",
-        "Second listening, notes (6 min): read or play it again. Students complete the note frame (Part C).",
+        'Notes set-up (2 min): read the three "How to complete the notes" steps aloud and go through the '
+        "example row. Students read the notes for 1 minute and predict the kind of word for each gap.",
+        "Second listening, notes (6 min): read or play it again. Students complete gaps 1–10 (Part C).",
         "Questions (7 min): students answer the 10 questions in Part D from their notes only. No third listening.",
-        "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
+        "Pair check (4 min): partners compare gaps 1–10 and check spelling, then Part D. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
     stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
-        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "60-second summary (3 min): 1 minute to plan from their notes and Part D answers, then students summarize the lecture to a "
         "partner, timed, and swap.",
     ] + STAGE4),
     # keep the Block 2 heading on the same page as Stage 6
@@ -963,9 +974,9 @@ steps = ws(
 # ── Answer Key ──
 key_2a = nlist([f"{w.split(' (')[0]} — {k}" for w, k in VOCAB])
 key_2b = nlist(PARA_KEY) + f'<div class="why">{KEY2B_WHY}</div>'
-frame_key = tbl(["Section", "Claim", "Evidence / example"],
-                [[f"{EX_ROW[0].replace('Example:<br>', '')} <i>(example)</i>", EX_ROW[1], EX_ROW[2]]] + FRAME_KEY,
-                widths=["20%", "30%", "50%"])
+frame_key = tbl(["#", "Answer", "What the professor says"],
+                [[str(i), f"<b>{a}</b>", f"<i>…{c}…</i>"] for i, (a, c) in enumerate(LISTEN_KEY, 1)],
+                widths=["6%", "22%", "72%"])
 key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              [[str(i), f"<b>{a}</b>", t, w] for i, (a, (t, w)) in enumerate(zip(KEY_3D, WHY_3D), 1)],
              widths=["5%", "7%", "13%", "75%"])
@@ -976,7 +987,7 @@ answer_key = ws(
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
     READ_KEYCARD,
     kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4C", "Listening — note completion", frame_key),
     kcard("4D", "Listening — questions", key_3d),
     kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
     kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),

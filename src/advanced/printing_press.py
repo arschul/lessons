@@ -6,6 +6,7 @@ Builds:
 
 Run from the repo root:  python3 src/advanced/printing_press.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -73,13 +74,30 @@ CLUE = ("Point out the clues that decide each gap: <i>borrowed from an ___</i> n
         "with a vowel sound (investor); <i>___ rates</i> needs a noun (literacy).")
 
 PRE_Q = "Before you listen. How do you think the printing press changed people's lives? Write two ideas."
-NOTE_ORDER = ("The lecture follows the order of the rows below: first books before the press, then Asia, Gutenberg's "
-              "invention, his Bible and business, the spread of printing, an example, its effects and the conclusion.")
-PRONOUN = "he"
-EX_ROW = ("Example:<br>Before the press", "books copied by hand", "scribes in monasteries; months per book; very "
-          "expensive")
-FRAME_ROWS = ["Earlier inventions in Asia", "Gutenberg's invention", "The Gutenberg Bible", "Gutenberg's business",
-              "Speed of spread", "Example: Luther, 1517", "Effects on science and language", "Professor's conclusion"]
+NOTES_EX = ("Gutenberg", "grew up in the German city of <b>Mainz</b>")
+NOTES = [
+    ("Gutenberg", "first worked as a @1"),
+    ("Gutenberg's press", "adapted from the kind used to make @2"),
+    ("The Gutenberg Bible", "completed around @3<br>about @4 copies printed"),
+    ("Gutenberg's life", "died in @5"),
+    ("How the press spread", "by 1500: presses in more than @6 European cities<br>"
+     "around @7 million books printed"),
+    ("Martin Luther", "a German monk and @8"),
+    ("Effects on science", "Copernicus published his book about the sun in @9"),
+    ("Conclusion", "historians compare it to the arrival of the @10"),
+]
+LISTEN_KEY = [
+    ("goldsmith", "while he was working as a goldsmith"),
+    ("wine", "a press adapted from the kind used to make wine"),
+    ("1455", "the Gutenberg Bible, completed around 1455"),
+    ("180 / one hundred and eighty", "he printed about one hundred and eighty copies"),
+    ("1468", "Gutenberg died in 1468"),
+    ("250 / two hundred and fifty", "more than two hundred and fifty European cities"),
+    ("20 / twenty", "around twenty million books had been printed"),
+    ("professor", "Luther, a German monk and professor"),
+    ("1543", "when Copernicus published his book… in 1543"),
+    ("internet", "many historians compare that moment to the arrival of the internet"),
+]
 QS = [
     ("What is the lecture mainly about?",
      ["Why Gutenberg became rich and famous",
@@ -144,22 +162,6 @@ WHY_3D = [
 ]
 MAIN_IDEA = ("Gutenberg didn't invent printing, but by combining existing technologies into an efficient system he "
              "made books cheap and widespread, which changed religion, science and language in Europe.")
-FRAME_KEY = [
-    ["Earlier inventions in Asia", "Printing began in Asia", "China woodblocks; Diamond Sutra 868; Bi Sheng clay type "
-     "~1040; Korea metal type 1377"],
-    ["Gutenberg's invention", "Combined technologies into a system", "Mainz; goldsmith; metal type cast in molds + "
-     "oil-based ink + wine press"],
-    ["The Gutenberg Bible", "Famous first product", "~1455; ~180 copies; ~50 survive; paper and animal skin"],
-    ["Gutenberg's business", "Great inventor, poor businessman", "Borrowed from Fust; court 1455; lost equipment; "
-     "died 1468, little money"],
-    ["Speed of spread", "Very fast", "By 1500: 250+ cities; ~20 million books; prices fell"],
-    ["Example: Luther, 1517", "Press spread ideas fast", "95 arguments; reprinted; across Germany in ~2 weeks; "
-     "best-selling author"],
-    ["Effects on science and language", "Shared, corrected, standardized", "Identical copies → errors fixed; "
-     "Copernicus 1543; fixed spellings"],
-    ["Conclusion", "Knowledge cheap, fast, widespread", "Not the inventor of printing, not rich; compare to the "
-     "internet"],
-]
 
 SPEAK_TITLE = "Museum curators' meeting"
 SUMMARY_COVER = ("what books were like before the press, what Gutenberg actually achieved, what happened to his "
@@ -322,7 +324,7 @@ EMAIL = ("Your local library plans to close its rare-books room, which holds sev
 TOPIC_ROW = "The printing press: how did Gutenberg's machine change the way ideas spread in Europe?"
 GRAMMAR_ROW = ("Narrative tenses: past simple, past continuous, past perfect and past perfect continuous; <i>by the "
                "time / by 1500</i> + past perfect")
-AIMS = ("By the end of the lesson, students can take structured notes on a 4-minute history lecture, summarize it in "
+AIMS = ("By the end of the lesson, students can complete notes on a 4-minute history lecture, summarize it in "
         "60 seconds, use 10 topic words with correct collocations, tell a story in the past with accurate narrative "
         "tenses, and write a 100+ word academic discussion post in 10 minutes.")
 PREP_EXTRA = ""
@@ -708,22 +710,30 @@ ws2 = ws(
 )
 
 # 3 — Academic lecture (notes) + questions
+GN = '<b>{}</b>&nbsp;______________'
+
+
+def _gn(t):
+    return re.sub(r"@(\d+)", lambda m: GN.format(m.group(1)), t)
+
+
 ws3 = ws(
-    sec(4, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note completion"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
     L(2),
-    part("C", "Second listening. Complete the note frame."),
-    note("How to take notes", [
-        NOTE_ORDER,
-        "In <b>Claim</b>, write the professor's main point for that section in 2–5 words.",
-        f"In <b>Evidence / example</b>, write one fact, name, number or example {PRONOUN} gives to support it.",
-        "Write notes, not sentences. Abbreviations and symbols (↑, ↓, →, =, ~) are fine.",
+    part("C", "Second listening. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."),
+    note("How to complete the notes", [
+        "Before you listen, read the notes (1 minute). For each gap, decide what you need: a number, a noun "
+        "or an adjective.",
+        "Write ONE WORD AND/OR A NUMBER in each gap, exactly as you hear it. Spelling counts.",
+        "The gaps follow the order of the lecture. If you miss one, leave it and listen for the next.",
     ]),
-    tbl(["Section", "Claim", "Evidence / example"],
-        [[(EX_ROW[0], "ex"), (EX_ROW[1], "ex"), (EX_ROW[2], "ex")]] + [[r, "", ""] for r in FRAME_ROWS],
-        cls="tall frame", widths=["22%", "31%", "47%"]),
+    tbl(["Section", "Notes"],
+        [[(f"Example:<br>{NOTES_EX[0]}", "ex"), (NOTES_EX[1], "ex")]]
+        + [[f'<div style="line-height:2.3">{x}</div>' for x in (a, _gn(b))] for a, b in NOTES],
+        cls="tall", widths=["27%", "73%"]),
 )
 ws3q = ws(
     sec(4, "Academic lecture — questions", "Listening"),
@@ -741,7 +751,7 @@ cards_html = "".join(
 ws4 = ws(
     sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
-    f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
+    f"<p>Plan for 1 minute using your notes and your Part D answers, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
     note(HOW_TITLE, HOW_STEPS),
     ex(EX_PITCH),
@@ -882,7 +892,7 @@ overview = ws(
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
-        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}. Listening: note completion"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
@@ -931,15 +941,15 @@ steps = ws(
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
-        'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
-        "so students see the length of a note.",
-        "Second listening, notes (6 min): read or play it again. Students complete the note frame (Part C).",
+        'Notes set-up (2 min): read the three "How to complete the notes" steps aloud and go through the '
+        "example row. Students read the notes for 1 minute and predict the kind of word for each gap.",
+        "Second listening, notes (6 min): read or play it again. Students complete gaps 1–10 (Part C).",
         "Questions (7 min): students answer the 10 questions in Part D from their notes only. No third listening.",
-        "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
+        "Pair check (4 min): partners compare gaps 1–10 and check spelling, then Part D. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
     stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
-        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "60-second summary (3 min): 1 minute to plan from their notes and Part D answers, then students summarize the lecture to a "
         "partner, timed, and swap.",
     ] + STAGE4),
     # keep the Block 2 heading on the same page as Stage 6
@@ -973,9 +983,9 @@ steps = ws(
 # ── Answer Key ──
 key_2a = nlist([f"{w.split(' (')[0]} — {k}" for w, k in VOCAB])
 key_2b = nlist(PARA_KEY) + f'<div class="why">{KEY2B_WHY}</div>'
-frame_key = tbl(["Section", "Claim", "Evidence / example"],
-                [[f"{EX_ROW[0].replace('Example:<br>', '')} <i>(example)</i>", EX_ROW[1], EX_ROW[2]]] + FRAME_KEY,
-                widths=["20%", "30%", "50%"])
+frame_key = tbl(["#", "Answer", "What the professor says"],
+                [[str(i), f"<b>{a}</b>", f"<i>…{c}…</i>"] for i, (a, c) in enumerate(LISTEN_KEY, 1)],
+                widths=["6%", "22%", "72%"])
 key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              [[str(i), f"<b>{a}</b>", t, w] for i, (a, (t, w)) in enumerate(zip(KEY_3D, WHY_3D), 1)],
              widths=["5%", "7%", "13%", "75%"])
@@ -986,7 +996,7 @@ answer_key = ws(
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
     READ_KEYCARD,
     kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4C", "Listening — note completion", frame_key),
     kcard("4D", "Listening — questions", key_3d),
     kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
     kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),

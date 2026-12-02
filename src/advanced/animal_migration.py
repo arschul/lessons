@@ -6,6 +6,7 @@ Builds:
 
 Run from the repo root:  python3 src/advanced/animal_migration.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -70,13 +71,29 @@ CLUE = ("Point out the clues that decide each gap: <i>make ___ journeys between 
         "adjective (seasonal); <i>which ___ to take</i> needs a noun (route).")
 
 PRE_Q = "Before you listen. How do you think birds find their way during long migrations? Write two ideas."
-NOTE_ORDER = ("The lecture follows the order of the rows below: first a definition, then record holders, monarch "
-              "butterflies, three ways of navigating, threats, a solution and the conclusion.")
-PRONOUN = "she"
-EX_ROW = ("Example:<br>Definition", "regular seasonal journey, there and back", "for food, breeding or a better "
-          "climate")
-FRAME_ROWS = ["Record holders", "Monarch butterflies", "Navigation 1: sun and stars", "Navigation 2: magnetic field",
-              "Navigation 3: smell", "Threats", "Solution: wildlife crossings", "Professor's conclusion"]
+NOTES_EX = ("Definition", "migration = a regular, <b>seasonal</b> journey between two areas")
+NOTES = [
+    ("Record holders", "Arctic tern: from the Arctic to @1 and back<br>bar-tailed godwit: from @2 to New Zealand"),
+    ("Monarch butterflies", "spend the winter in the mountains of central @3<br>caterpillars eat only @4"),
+    ("Tool 1: the sky", "many birds use the @5 as a compass"),
+    ("Tool 2: magnetism", "example animal: sea @6"),
+    ("Tool 3: smell", "salmon; key experiments in the @7"),
+    ("Threats", "bright city @8 disorient birds that fly at night"),
+    ("Solutions", "Banff National Park, @9: bridges and tunnels for wildlife"),
+    ("Conclusion", "migration = instinct + remarkable @10"),
+]
+LISTEN_KEY = [
+    ("Antarctica", "flies from the Arctic to Antarctica and back every year"),
+    ("Alaska", "flies nonstop from Alaska to New Zealand"),
+    ("Mexico", "in the mountains of central Mexico"),
+    ("milkweed", "milkweed, the only plant monarch caterpillars eat"),
+    ("sun", "many birds use the sun as a compass"),
+    ("turtles", "sea turtles are a good example"),
+    ("1950s", "experiments in the 1950s showed that salmon…"),
+    ("lights", "bright city lights disorient birds that migrate at night"),
+    ("Canada", "in Banff National Park, in Canada"),
+    ("senses", "migration combines instinct with remarkable senses"),
+]
 QS = [
     ("What is the lecture mainly about?",
      ["Why some animals hibernate instead of migrating",
@@ -140,21 +157,6 @@ WHY_3D = [
 ]
 MAIN_IDEA = ("Migrating animals use instinct and several senses (the sun, the stars, the magnetic field and smell) to "
              "travel huge distances, but they need protection along their entire route.")
-FRAME_KEY = [
-    ["Record holders", "Incredible distances", "Arctic tern ~70,000 km/yr; godwit: Alaska → NZ nonstop, 11,000+ km"],
-    ["Monarch butterflies", "A multi-generation journey", "Up to 4,000 km to central Mexico; 3–4 generations to go "
-     "north; milkweed loss"],
-    ["Navigation 1: sun and stars", "The sky as a compass", "Sun by day; stars at night: Emlen, 1960s, indigo "
-     "buntings in a planetarium"],
-    ["Navigation 2: magnetic field", "Animals sense the field", "Birds, turtles, insects; sea turtles return to their "
-     "birth beach"],
-    ["Navigation 3: smell", "Smell leads salmon home", "1950s experiments: blocked smell → couldn't find home stream"],
-    ["Threats", "Modern obstacles", "Wetlands lost (stopovers); city lights → building collisions; roads"],
-    ["Solution: wildlife crossings", "Crossings work", "Banff, Canada: bridges + tunnels; collisions ↓ 80%+; lights "
-     "off in migration season"],
-    ["Conclusion", "Protect the whole route", "Instinct + senses; a chain of places: if one link breaks, the journey "
-     "fails"],
-]
 
 SPEAK_TITLE = "Wildlife agency meeting"
 SUMMARY_COVER = ("what migration is, one record holder, two ways animals navigate, one threat, and the professor's "
@@ -314,7 +316,7 @@ TOPIC_ROW = ("Animal migration: how do animals find their way across thousands o
              "their journeys?")
 GRAMMAR_ROW = ("Nominalization for academic style: verb or adjective → noun (<i>arrive → arrival, reduce → reduction, "
                "available → availability</i>); <i>the + noun + of + noun</i>")
-AIMS = ("By the end of the lesson, students can take structured notes on a 4-minute biology lecture, summarize it in "
+AIMS = ("By the end of the lesson, students can complete notes on a 4-minute biology lecture, summarize it in "
         "60 seconds, use 10 topic words with correct collocations, write in a more academic style by turning verbs "
         "and adjectives into nouns, and write a 100+ word academic discussion post in 10 minutes.")
 PREP_EXTRA = ""
@@ -686,22 +688,30 @@ ws2 = ws(
 )
 
 # 3 — Academic lecture (notes) + questions
+GN = '<b>{}</b>&nbsp;______________'
+
+
+def _gn(t):
+    return re.sub(r"@(\d+)", lambda m: GN.format(m.group(1)), t)
+
+
 ws3 = ws(
-    sec(4, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note completion"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
     L(2),
-    part("C", "Second listening. Complete the note frame."),
-    note("How to take notes", [
-        NOTE_ORDER,
-        "In <b>Claim</b>, write the professor's main point for that section in 2–5 words.",
-        f"In <b>Evidence / example</b>, write one fact, name, number or example {PRONOUN} gives to support it.",
-        "Write notes, not sentences. Abbreviations and symbols (↑, ↓, →, =, ~) are fine.",
+    part("C", "Second listening. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."),
+    note("How to complete the notes", [
+        "Before you listen, read the notes (1 minute). For each gap, decide what you need: a number, a noun "
+        "or an adjective.",
+        "Write ONE WORD AND/OR A NUMBER in each gap, exactly as you hear it. Spelling counts.",
+        "The gaps follow the order of the lecture. If you miss one, leave it and listen for the next.",
     ]),
-    tbl(["Section", "Claim", "Evidence / example"],
-        [[(EX_ROW[0], "ex"), (EX_ROW[1], "ex"), (EX_ROW[2], "ex")]] + [[r, "", ""] for r in FRAME_ROWS],
-        cls="tall frame", widths=["22%", "31%", "47%"]),
+    tbl(["Section", "Notes"],
+        [[(f"Example:<br>{NOTES_EX[0]}", "ex"), (NOTES_EX[1], "ex")]]
+        + [[f'<div style="line-height:2.3">{x}</div>' for x in (a, _gn(b))] for a, b in NOTES],
+        cls="tall", widths=["27%", "73%"]),
 )
 ws3q = ws(
     sec(4, "Academic lecture — questions", "Listening"),
@@ -719,7 +729,7 @@ cards_html = "".join(
 ws4 = ws(
     sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
-    f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
+    f"<p>Plan for 1 minute using your notes and your Part D answers, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
     note(HOW_TITLE, HOW_STEPS),
     ex(EX_PITCH),
@@ -860,7 +870,7 @@ overview = ws(
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
-        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}. Listening: note completion"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
@@ -909,15 +919,15 @@ steps = ws(
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
-        'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
-        "so students see the length of a note.",
-        "Second listening, notes (6 min): read or play it again. Students complete the note frame (Part C).",
+        'Notes set-up (2 min): read the three "How to complete the notes" steps aloud and go through the '
+        "example row. Students read the notes for 1 minute and predict the kind of word for each gap.",
+        "Second listening, notes (6 min): read or play it again. Students complete gaps 1–10 (Part C).",
         "Questions (7 min): students answer the 10 questions in Part D from their notes only. No third listening.",
-        "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
+        "Pair check (4 min): partners compare gaps 1–10 and check spelling, then Part D. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
     stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
-        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "60-second summary (3 min): 1 minute to plan from their notes and Part D answers, then students summarize the lecture to a "
         "partner, timed, and swap.",
     ] + STAGE4),
     # keep the Block 2 heading on the same page as Stage 6
@@ -951,9 +961,9 @@ steps = ws(
 # ── Answer Key ──
 key_2a = nlist([f"{w.split(' (')[0]} — {k}" for w, k in VOCAB])
 key_2b = nlist(PARA_KEY) + f'<div class="why">{KEY2B_WHY}</div>'
-frame_key = tbl(["Section", "Claim", "Evidence / example"],
-                [[f"{EX_ROW[0].replace('Example:<br>', '')} <i>(example)</i>", EX_ROW[1], EX_ROW[2]]] + FRAME_KEY,
-                widths=["20%", "30%", "50%"])
+frame_key = tbl(["#", "Answer", "What the professor says"],
+                [[str(i), f"<b>{a}</b>", f"<i>…{c}…</i>"] for i, (a, c) in enumerate(LISTEN_KEY, 1)],
+                widths=["6%", "22%", "72%"])
 key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              [[str(i), f"<b>{a}</b>", t, w] for i, (a, (t, w)) in enumerate(zip(KEY_3D, WHY_3D), 1)],
              widths=["5%", "7%", "13%", "75%"])
@@ -964,7 +974,7 @@ answer_key = ws(
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
     READ_KEYCARD,
     kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4C", "Listening — note completion", frame_key),
     kcard("4D", "Listening — questions", key_3d),
     kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
     kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),

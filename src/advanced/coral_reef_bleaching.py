@@ -6,6 +6,7 @@ Builds:
 
 Run from the repo root:  python3 src/advanced/coral_reef_bleaching.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -72,14 +73,30 @@ CLUE = ("Point out the clues that decide each gap: <i>a ___ relationship</i> nee
         "<i>protect coastlines from ___</i> needs a noun for gradual damage by water (erosion).")
 
 PRE_Q = "Before you listen. Why do you think coral reefs are in danger? Write two ideas."
-NOTE_ORDER = ("The lecture follows the order of the rows below: first why reefs matter, then the coral–algae "
-              "partnership, bleaching, its cause, recovery, an example, two solutions and the conclusion.")
-PRONOUN = "she"
-EX_ROW = ("Example:<br>Why reefs matter", "huge biodiversity, small area",
-          "under 1% of ocean floor; ~1/4 of marine species; ~97% less wave energy")
-FRAME_ROWS = ["Coral + algae partnership", "What bleaching is", "Main cause", "Recovery or death",
-              "Example: Great Barrier Reef", "Solution 1: coral nurseries", "Solution 2: heat-tolerant corals",
-              "Professor's conclusion"]
+NOTES_EX = ("Why reefs matter", "cover less than one percent of the ocean <b>floor</b>")
+NOTES = [
+    ("Why reefs matter", "support around a @1 of all marine species<br>reduce the energy of waves by about @2 %"),
+    ("Coral and algae", "the relationship is @3"),
+    ("Bleaching: the trigger", "water just @4 °C above the normal summer maximum, for several weeks"),
+    ("If the heat lasts", "the dead coral is soon covered by @5"),
+    ("Great Barrier Reef", "mass bleaching first recorded in @6"),
+    ("Solution 1: coral gardening", "small pieces grown in underwater @7, then attached to reefs<br>"
+     "example: @8"),
+    ("Solution 2: assisted evolution", "breeding tougher corals; testing heat-tolerant @9"),
+    ("Next lecture", "ocean @10"),
+]
+LISTEN_KEY = [
+    ("quarter", "they support around a quarter of all marine species"),
+    ("97 / ninety-seven", "reduce the energy of waves by about ninety-seven percent"),
+    ("symbiotic", "the relationship is symbiotic"),
+    ("1 / one", "water just one degree Celsius above the normal summer maximum"),
+    ("seaweed", "the coral dies, and it's soon covered by seaweed"),
+    ("1998", "mass bleaching was first recorded there in 1998"),
+    ("nurseries", "grown in underwater nurseries and then attached to damaged reefs"),
+    ("Florida", "in Florida, for example, restoration groups have planted hundreds of thousands of corals"),
+    ("algae", "breeding these tougher corals and testing heat-tolerant algae"),
+    ("acidification", "next week, we'll look at another threat to reefs: ocean acidification"),
+]
 QS = [
     ("What is the lecture mainly about?",
      ["How coral reefs formed millions of years ago",
@@ -143,21 +160,6 @@ WHY_3D = [
 ]
 MAIN_IDEA = ("Reefs bleach mainly because of rising water temperatures; restoration methods like nurseries and "
              "heat-tolerant corals can help, but only cutting emissions can save them in the long run.")
-FRAME_KEY = [
-    ["Coral + algae partnership", "Symbiotic: shelter ↔ food", "Coral = colony of polyps; algae (zooxanthellae) "
-     "give up to 90% of energy + color"],
-    ["What bleaching is", "Coral expels algae → white", "Tissue transparent; white skeleton shows"],
-    ["Main cause", "Heat", "~1 °C above normal summer max. for several weeks; pollution can add to it"],
-    ["Recovery or death", "Bleached ≠ dead; starving", "Cools in weeks → recovers; too long → dies, seaweed; "
-     "10–15 yrs to recover"],
-    ["Example: Great Barrier Reef", "Repeated mass bleaching", "1998, 2002, 2016, 2017, 2020, 2022, 2024; 2016: ~30% "
-     "of shallow corals died"],
-    ["Solution 1: coral nurseries", "Works, but small scale", "Florida: 100,000s planted; a few hectares vs 1,000s of "
-     "km²"],
-    ["Solution 2: heat-tolerant corals", "Promising but experimental", "Assisted evolution; breed survivors; some "
-     "worry about changing ecosystems"],
-    ["Conclusion", "Restoration buys time", "Only real solution: cut greenhouse gas emissions"],
-]
 
 SPEAK_TITLE = "Funding panel"
 SUMMARY_COVER = ("what coral is, what bleaching is and what causes it, the Great Barrier Reef example, one solution, "
@@ -316,7 +318,7 @@ EMAIL = ("You are planning a diving trip to a coral reef, and you have read that
 TOPIC_ROW = "Coral reef bleaching: why are reefs turning white, and can they be saved?"
 GRAMMAR_ROW = ("The passive in academic writing: present, past, perfect and continuous passives; <i>by</i> + agent; "
                "<i>It is estimated / believed that…</i>; <i>be known as</i>")
-AIMS = ("By the end of the lesson, students can take structured notes on a 4-minute marine biology lecture, summarize "
+AIMS = ("By the end of the lesson, students can complete notes on a 4-minute marine biology lecture, summarize "
         "it in 60 seconds, use 10 topic words with correct collocations, describe processes and findings with "
         "passive forms, and write a 100+ word academic discussion post in 10 minutes.")
 PREP_EXTRA = ""
@@ -702,22 +704,30 @@ ws2 = ws(
 )
 
 # 3 — Academic lecture (notes) + questions
+GN = '<b>{}</b>&nbsp;______________'
+
+
+def _gn(t):
+    return re.sub(r"@(\d+)", lambda m: GN.format(m.group(1)), t)
+
+
 ws3 = ws(
-    sec(4, "Academic lecture", "Listening · Note-taking"),
+    sec(4, "Academic lecture", "Listening · Note completion"),
     part("A", PRE_Q),
     nlist([L(1), L(1)]),
     part("B", "First listening. Write the main idea of the lecture in one sentence."),
     L(2),
-    part("C", "Second listening. Complete the note frame."),
-    note("How to take notes", [
-        NOTE_ORDER,
-        "In <b>Claim</b>, write the professor's main point for that section in 2–5 words.",
-        f"In <b>Evidence / example</b>, write one fact, name, number or example {PRONOUN} gives to support it.",
-        "Write notes, not sentences. Abbreviations and symbols (↑, ↓, →, =, ~) are fine.",
+    part("C", "Second listening. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."),
+    note("How to complete the notes", [
+        "Before you listen, read the notes (1 minute). For each gap, decide what you need: a number, a noun "
+        "or an adjective.",
+        "Write ONE WORD AND/OR A NUMBER in each gap, exactly as you hear it. Spelling counts.",
+        "The gaps follow the order of the lecture. If you miss one, leave it and listen for the next.",
     ]),
-    tbl(["Section", "Claim", "Evidence / example"],
-        [[(EX_ROW[0], "ex"), (EX_ROW[1], "ex"), (EX_ROW[2], "ex")]] + [[r, "", ""] for r in FRAME_ROWS],
-        cls="tall frame", widths=["22%", "31%", "47%"]),
+    tbl(["Section", "Notes"],
+        [[(f"Example:<br>{NOTES_EX[0]}", "ex"), (NOTES_EX[1], "ex")]]
+        + [[f'<div style="line-height:2.3">{x}</div>' for x in (a, _gn(b))] for a, b in NOTES],
+        cls="tall", widths=["27%", "73%"]),
 )
 ws3q = ws(
     sec(4, "Academic lecture — questions", "Listening"),
@@ -735,7 +745,7 @@ cards_html = "".join(
 ws4 = ws(
     sec(5, SPEAK_TITLE, "Speaking · Groups"),
     part("A", "60-second summary."),
-    f"<p>Plan for 1 minute using your notes, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
+    f"<p>Plan for 1 minute using your notes and your Part D answers, then summarize the lecture to your partner. Cover: {SUMMARY_COVER}</p>",
     part("B", "Role cards."),
     note(HOW_TITLE, HOW_STEPS),
     ex(EX_PITCH),
@@ -876,7 +886,7 @@ overview = ws(
         ["Grammar focus", GRAMMAR_ROW],
         ["TOEFL tasks practiced", "Take an Interview, Complete the Words, academic lecture listening, Build a "
          "Sentence, Academic Discussion, Listen and Repeat, Write an Email (homework)"],
-        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}"],
+        ["IELTS tasks practiced", f"Academic Reading: {READ_TYPES}. Listening: note completion"],
     ], widths=["24%", "76%"]),
     f"<p><b>Aims.</b> {AIMS}</p>",
     "<p><b>Materials.</b> One student pack per student, Script A to read aloud (or browser text-to-speech, see "
@@ -925,15 +935,15 @@ steps = ws(
         "Pre-listening (2 min): students write two ideas in Part A. Collect two or three guesses.",
         "First listening, gist (4 min): read Script A aloud once (or play it). Students write the main idea in one "
         "sentence (Part B).",
-        'Note-frame set-up (1 min): read the four "How to take notes" steps aloud and point to the example row '
-        "so students see the length of a note.",
-        "Second listening, notes (6 min): read or play it again. Students complete the note frame (Part C).",
+        'Notes set-up (2 min): read the three "How to complete the notes" steps aloud and go through the '
+        "example row. Students read the notes for 1 minute and predict the kind of word for each gap.",
+        "Second listening, notes (6 min): read or play it again. Students complete gaps 1–10 (Part C).",
         "Questions (7 min): students answer the 10 questions in Part D from their notes only. No third listening.",
-        "Pair check (5 min): partners compare notes and find one point one of them missed. Go through answers "
+        "Pair check (4 min): partners compare gaps 1–10 and check spelling, then Part D. Go through answers "
         "with the key, focusing on <i>why</i> distractors are wrong.",
     ]),
     stage(f"Stage 5 — Summary + {SPEAK_TITLE.lower()} (15 min)", [
-        "60-second summary (3 min): 1 minute to plan from notes, then students summarize the lecture to a "
+        "60-second summary (3 min): 1 minute to plan from their notes and Part D answers, then students summarize the lecture to a "
         "partner, timed, and swap.",
     ] + STAGE4),
     # keep the Block 2 heading on the same page as Stage 6
@@ -967,9 +977,9 @@ steps = ws(
 # ── Answer Key ──
 key_2a = nlist([f"{w.split(' (')[0]} — {k}" for w, k in VOCAB])
 key_2b = nlist(PARA_KEY) + f'<div class="why">{KEY2B_WHY}</div>'
-frame_key = tbl(["Section", "Claim", "Evidence / example"],
-                [[f"{EX_ROW[0].replace('Example:<br>', '')} <i>(example)</i>", EX_ROW[1], EX_ROW[2]]] + FRAME_KEY,
-                widths=["20%", "30%", "50%"])
+frame_key = tbl(["#", "Answer", "What the professor says"],
+                [[str(i), f"<b>{a}</b>", f"<i>…{c}…</i>"] for i, (a, c) in enumerate(LISTEN_KEY, 1)],
+                widths=["6%", "22%", "72%"])
 key_3d = tbl(["#", "Ans.", "Type", "Why the distractors are wrong"],
              [[str(i), f"<b>{a}</b>", t, w] for i, (a, (t, w)) in enumerate(zip(KEY_3D, WHY_3D), 1)],
              widths=["5%", "7%", "13%", "75%"])
@@ -980,7 +990,7 @@ answer_key = ws(
     kgrid(kcard("2A", "Vocabulary — matching", key_2a), kcard("2B", "Vocabulary — paragraph", key_2b)),
     READ_KEYCARD,
     kcard("4B", "Listening — main idea (sample)", f"<p style='margin:0'>{MAIN_IDEA}</p>"),
-    kcard("4C", "Listening — note frame (sample)", frame_key),
+    kcard("4C", "Listening — note completion", frame_key),
     kcard("4D", "Listening — questions", key_3d),
     kgrid(kcard("6A", f"{GRAM_SHORT} — discovery", nlist(KEY_5A)), kcard("6C", "Build a Sentence", nlist(KEY_5C))),
     kcard("6B", f"{GRAM_SHORT} — sample answers (accept any accurate structure)", nlist(KEY_5B)),
