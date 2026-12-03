@@ -75,25 +75,25 @@ CLUE = ("Point out the clues that decide each gap: <i>Every ___, with its sound 
 PRE_Q = "Before you listen. How do phones and apps affect our ability to concentrate? Write two ideas."
 NOTES_EX = ("The attention economy", "apps compete for one limited <b>resource</b>: our attention")
 NOTES = [
-    ("Shorter attention?", "measured by the psychologist Gloria @1"),
+    ("Shorter attention?", "how long people focus on a single @1 before switching"),
     ("Design 1: notifications", "sounds, vibrations and red @2"),
     ("Design 2: infinite scrolling", "the @3 never ends, so there's no natural moment to stop"),
     ("The 2017 phone study", "tests of memory and @4<br>phones on the desk, in a pocket or bag, or in another @5"),
     ("Teenagers", "almost @6 of American teens are online almost constantly<br>nearly double the figure from @7"),
-    ("Governments", "end of 2024: around @8 % of education systems had some kind of ban<br>"
-     "@9 introduced national restrictions in 2025"),
+    ("Governments", "phone restrictions in schools have risen @8 in the last few years<br>"
+     "end of 2024: around @9 % of education systems had some kind of ban"),
     ("Conclusion", "protecting focus = e.g. turning off @10"),
 ]
 LISTEN_KEY = [
-    ("Mark", "the psychologist Gloria Mark has measured…"),
+    ("screen", "how long people focus on a single screen before switching"),
     ("dots", "notifications use sounds, vibrations and red dots"),
     ("feed", "the feed never ends"),
     ("reasoning", "tests of memory and reasoning"),
     ("room", "others in another room"),
     ("half", "almost half of American teenagers now say they are online almost constantly"),
     ("2015", "nearly double the figure from 2015"),
+    ("sharply", "has risen sharply in the last few years"),
     ("40 / forty", "around forty percent of education systems worldwide had some kind of ban"),
-    ("Brazil", "Brazil introduced national restrictions in 2025"),
     ("notifications", "turning off notifications"),
 ]
 QS = [

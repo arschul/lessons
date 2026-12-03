@@ -88,7 +88,7 @@ NOTES = [
     ("Surgery", "2002 study: patients with @7 pain"),
     ("Nocebo effect", "doctors face a real @8"),
     ("Ethics", "about @9 of American doctors admitted prescribing treatments for their psychological effect<br>"
-     "2010: a team at @10 tried open-label placebos"),
+     "2010: patients given @10 pills and told exactly what they were"),
 ]
 LISTEN_KEY = [
     ("please", "the word placebo comes from Latin and means \"I shall please\""),
@@ -100,7 +100,7 @@ LISTEN_KEY = [
     ("knee", "patients with knee pain were divided into groups"),
     ("dilemma", "doctors face a real dilemma"),
     ("half", "about half admitted prescribing treatments such as vitamins"),
-    ("Harvard", "a team led by Ted Kaptchuk at Harvard"),
+    ("sugar", "they gave patients with irritable bowel syndrome sugar pills"),
 ]
 QS = [
     ("What is the lecture mainly about?",

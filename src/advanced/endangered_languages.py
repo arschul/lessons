@@ -83,7 +83,7 @@ NOTES = [
     ("Revival 2: language nests", "first opened by Māori communities in New Zealand in @7<br>"
      "Hawaii, 1980s: fewer than @8 children could speak Hawaiian"),
     ("Revival 3: schools and the law", "2021 census: around @9 % of people in Wales can speak Welsh"),
-    ("Technology", "Hawaiian and @10 are on major language-learning apps"),
+    ("Technology", "communities use apps and social @10"),
 ]
 LISTEN_KEY = [
     ("thousand", "many have fewer than a thousand speakers"),
@@ -95,7 +95,7 @@ LISTEN_KEY = [
     ("1982", "opened by Māori communities in New Zealand in 1982"),
     ("50 / fifty", "fewer than fifty children could speak Hawaiian"),
     ("18 / eighteen", "around eighteen percent of people in Wales said they could speak Welsh"),
-    ("Navajo", "Hawaiian and Navajo are both available on major language-learning apps"),
+    ("media", "communities trying to save their languages now use apps and social media"),
 ]
 QS = [
     ("What is the lecture mainly about?",
@@ -245,7 +245,7 @@ PARTB = [
 BUILD_EX = ("Example: that / the language / is dying / children don't learn → <b>The language that children don't "
             "learn is dying.</b>")
 BUILD = [
-    "my grandmother, / who / still speaks Manx, / is ninety",
+    "is ninety / who / my grandmother, / still speaks Manx,",
     "whose / the man / parents spoke Welsh / taught me",
     "where / this is / the school / I learned Welsh",
     "called / a program / language nests / started in 1982",

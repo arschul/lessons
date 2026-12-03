@@ -73,25 +73,25 @@ CLUE = ("Point out the clues that decide each gap: <i>make ___ journeys between 
 PRE_Q = "Before you listen. How do you think birds find their way during long migrations? Write two ideas."
 NOTES_EX = ("Definition", "migration = a regular, <b>seasonal</b> journey between two areas")
 NOTES = [
-    ("Record holders", "Arctic tern: from the Arctic to @1 and back<br>bar-tailed godwit: from @2 to New Zealand"),
-    ("Monarch butterflies", "spend the winter in the mountains of central @3<br>caterpillars eat only @4"),
+    ("Record holders", "Arctic tern: a small @1<br>bar-tailed godwit: the trip takes a little over a @2"),
+    ("Monarch butterflies", "fly up to @3 km<br>survival depends on @4 along the route"),
     ("Tool 1: the sky", "many birds use the @5 as a compass"),
     ("Tool 2: magnetism", "example animal: sea @6"),
     ("Tool 3: smell", "salmon; key experiments in the @7"),
     ("Threats", "bright city @8 disorient birds that fly at night"),
-    ("Solutions", "Banff National Park, @9: bridges and tunnels for wildlife"),
+    ("Solutions", "Banff National Park: bridges and @9 for wildlife"),
     ("Conclusion", "migration = instinct + remarkable @10"),
 ]
 LISTEN_KEY = [
-    ("Antarctica", "flies from the Arctic to Antarctica and back every year"),
-    ("Alaska", "flies nonstop from Alaska to New Zealand"),
-    ("Mexico", "in the mountains of central Mexico"),
-    ("milkweed", "milkweed, the only plant monarch caterpillars eat"),
+    ("seabird", "the Arctic tern, a small seabird"),
+    ("week", "in a little over a week"),
+    ("4,000 / four thousand", "fly up to four thousand kilometers"),
+    ("food", "their survival depends on the availability of food along the route"),
     ("sun", "many birds use the sun as a compass"),
     ("turtles", "sea turtles are a good example"),
     ("1950s", "experiments in the 1950s showed that salmon…"),
     ("lights", "bright city lights disorient birds that migrate at night"),
-    ("Canada", "in Banff National Park, in Canada"),
+    ("tunnels", "engineers built bridges and tunnels for wildlife"),
     ("senses", "migration combines instinct with remarkable senses"),
 ]
 QS = [
@@ -241,9 +241,9 @@ PARTB = [
 BUILD_EX = ("Example: of the birds / the departure / in October / takes place → <b>The departure of the birds takes "
             "place in October.</b>")
 BUILD = [
-    "the arrival / of spring / triggers / migration",
+    "triggers / migration / the arrival / of spring",
     "depends on / their survival / the availability / of food",
-    "the destruction / of habitat / threatens / many species",
+    "many species / threatens / of habitat / the destruction",
     "led to / the construction / of crossings / a reduction in collisions",
     "growing / there is / of their magnetic sense / evidence",
 ]

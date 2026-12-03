@@ -83,7 +83,7 @@ NOTES = [
     ("Tool 1: defaults", "organ donation study from @3<br>Germany: only about @4 % donors; Austria: over @5 %"),
     ("Defaults and saving", "automatic enrollment: participation before = under @6 %"),
     ("Tool 2: social norms", "2011: British letters to people who hadn't paid their @7"),
-    ("Tool 3: easy or noticeable", "Schiphol Airport, @8"),
+    ("Tool 3: easy or noticeable", "an image of a @8 printed inside urinals"),
     ("Criticism", "2022 study: average effect about @9 percentage points"),
     ("Conclusion", "nudges are @10 and respect freedom of choice"),
 ]
@@ -95,7 +95,7 @@ LISTEN_KEY = [
     ("99 / ninety-nine", "compared with over ninety-nine percent of Austrians"),
     ("40 / forty", "participation among new employees jumped from under forty percent"),
     ("taxes", "letters to people who hadn't paid their taxes"),
-    ("Amsterdam", "Amsterdam's Schiphol Airport"),
+    ("fly", "an image of a fly was printed inside the men's urinals"),
     ("1.5 / one and a half", "about one and a half percentage points"),
     ("cheap", "nudges are cheap, they respect freedom of choice"),
 ]
@@ -248,7 +248,7 @@ BUILD = [
     "if I were richer, / would / I / save more",
     "if they had / chosen differently, / would have / they / saved more",
     "if she had joined at 25, / have / she / would / more money now",
-    "if the default were different, / more people / would / donate",
+    "would / more people / donate / if the default were different,",
     "if the letter had been clearer, / would have / more people / paid on time",
 ]
 KEY_5A = [

@@ -76,10 +76,9 @@ PRE_Q = "Before you listen. What problems could old satellites and rocket parts 
 NOTES_EX = ("Definition", "space debris = human-made objects in orbit with no <b>purpose</b>")
 NOTES = [
     ("How much debris", "working satellites: more than @1<br>tracked pieces over 10 cm: more than @2"),
-    ("Why it is dangerous", "the space station has changed orbit more than @3 times<br>"
-     "below about @4 km → most objects burn up within a few years"),
-    ("Kessler syndrome", "1978 warning from a @5 scientist"),
-    ("2009 collision", "Iridium 33 hit an old Russian satellite over @6"),
+    ("Why it is dangerous", "a fragment the size of a @3 can destroy a satellite<br>the space station has changed orbit more than @4 times<br>"
+     "below about @5 km → most objects burn up within a few years"),
+    ("2009 collision", "the first accidental collision between two whole @6"),
     ("Weapons tests", "2021: astronauts had to shelter in their @7"),
     ("Current rules", "US: low satellites must come down within @8 years after the mission"),
     ("Clean-up technology", "nets, @9, robotic arms, magnetic plates"),
@@ -88,10 +87,10 @@ NOTES = [
 LISTEN_KEY = [
     ("10,000 / ten thousand", "more than ten thousand working satellites around the Earth"),
     ("30,000 / thirty thousand", "track more than thirty thousand pieces larger than about ten centimeters"),
+    ("marble", "even a fragment the size of a marble can destroy a satellite"),
     ("30 / thirty", "has had to change its orbit more than thirty times"),
     ("500 / five hundred", "below about five hundred kilometers"),
-    ("NASA", "a NASA scientist named Donald Kessler"),
-    ("Siberia", "collided with an old Russian military satellite, Kosmos 2251, over Siberia"),
+    ("satellites", "the first accidental collision between two whole satellites"),
     ("spacecraft", "astronauts had to shelter in their spacecraft"),
     ("5 / five", "bring low satellites down within five years after their missions end"),
     ("harpoons", "nets, harpoons, robotic arms, and magnetic plates"),

@@ -79,9 +79,9 @@ NOTES = [
     ("Cost 1: water", "one cotton T-shirt: around @2 liters"),
     ("Cost 2: emissions and plastic", "fashion = 2 to @3 % of global greenhouse gas emissions<br>"
      "over half of our clothes: synthetic fibers like @4"),
-    ("Cost 3: waste", "huge piles of unwanted clothes in Chile's @5 Desert"),
-    ("Human cost", "many garments made in Bangladesh, @6 and Cambodia<br>"
-     "Rana Plaza, near @7, April 2013: more than @8 workers killed"),
+    ("Cost 3: waste", "most of it is buried in @5 or burned"),
+    ("Human cost", "many garments made in countries where @6 are low<br>"
+     "Rana Plaza, April 2013: a building with @7 stories; more than @8 workers killed"),
     ("What can be done", "some brands offer @9 services and take back old clothes<br>"
      "@10 clothing: one of the fastest-growing parts of the market"),
 ]
@@ -90,9 +90,9 @@ LISTEN_KEY = [
     ("2,700 / two thousand seven hundred", "around two thousand seven hundred liters of water"),
     ("8 / eight", "between two and eight percent of global greenhouse gas emissions"),
     ("polyester", "synthetic fibers like polyester"),
-    ("Atacama", "in Chile's Atacama Desert"),
-    ("Vietnam", "countries like Bangladesh, Vietnam and Cambodia"),
-    ("Dhaka", "Rana Plaza, near Dhaka, collapsed"),
+    ("landfills", "most of it is buried in landfills or burned"),
+    ("wages", "countries like Bangladesh, Vietnam and Cambodia, where wages are low"),
+    ("eight / 8", "an eight-story building called Rana Plaza"),
     ("1,100 / eleven hundred", "more than eleven hundred workers were killed"),
     ("repair", "some brands now offer repair services and take back old clothes"),
     ("second-hand", "second-hand clothing is one of the fastest-growing parts of the market"),
@@ -244,8 +244,8 @@ BUILD = [
     "what / is / the speed / has changed",
     "it was / that / the collapse / changed everything",
     "the reason / is that / we buy more / it's cheap",
-    "all / we need to do / is / buy less",
-    "it's / polyester / that / causes microplastics",
+    "is / buy less / all / we need to do",
+    "that / causes microplastics / it's / polyester",
 ]
 KEY_5A = [
     "<i>What… is</i>; focus: <i>the speed</i>",

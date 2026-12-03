@@ -81,9 +81,8 @@ NOTES = [
     ("If the heat lasts", "the dead coral is soon covered by @5"),
     ("Great Barrier Reef", "mass bleaching first recorded in @6"),
     ("Solution 1: coral gardening", "small pieces grown in underwater @7, then attached to reefs<br>"
-     "example: @8"),
-    ("Solution 2: assisted evolution", "breeding tougher corals; testing heat-tolerant @9"),
-    ("Next lecture", "ocean @10"),
+     "Florida: hundreds of @8 of corals planted"),
+    ("Solution 2: assisted evolution", "corals that survive heat waves studied in @9<br>testing heat-tolerant @10"),
 ]
 LISTEN_KEY = [
     ("quarter", "they support around a quarter of all marine species"),
@@ -93,9 +92,9 @@ LISTEN_KEY = [
     ("seaweed", "the coral dies, and it's soon covered by seaweed"),
     ("1998", "mass bleaching was first recorded there in 1998"),
     ("nurseries", "grown in underwater nurseries and then attached to damaged reefs"),
-    ("Florida", "in Florida, for example, restoration groups have planted hundreds of thousands of corals"),
+    ("thousands", "restoration groups have planted hundreds of thousands of corals"),
+    ("laboratories", "corals that survive heat waves are being studied in laboratories"),
     ("algae", "breeding these tougher corals and testing heat-tolerant algae"),
-    ("acidification", "next week, we'll look at another threat to reefs: ocean acidification"),
 ]
 QS = [
     ("What is the lecture mainly about?",

@@ -243,7 +243,7 @@ BUILD_EX = ("Example: than / is / delivery work / more flexible / office work â†
             "office work.</b>")
 BUILD = [
     "far / gig income / less stable / is / than a salary",
-    "the more / you work, / the more / you earn",
+    "you earn / the more / you work, / the more",
     "unlike / gig workers / employees, / have no sick pay",
     "not nearly / as secure / is / as a salary / delivery work",
     "much / riders / earn / less / than designers",
